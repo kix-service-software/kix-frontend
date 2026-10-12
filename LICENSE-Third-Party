@@ -4716,7 +4716,7 @@
 │  ├─ repository: https://github.com/postcss/postcss-selector-parser
 │  ├─ path: node_modules/postcss-selector-parser
 │  └─ licenseFile: node_modules/postcss-selector-parser/LICENSE-MIT
-├─ postcss@8.5.29
+├─ postcss@8.5.30
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss
 │  ├─ publisher: Andrey Sitnik
