@@ -247,6 +247,8 @@ describe('Server / Services / HttpService', () => {
         (ConfigurationService as any).getBackendAPIToken = () => backendApiToken;
         (LoggingService as any).getInstance = () => ({
             error: (...args: any[]) => { logErrors.push(args); },
+            warning: () => { /* no-op — real service has it, async callers may hit it */ },
+            info: () => { /* no-op — RedisCache retry timer calls this (CI 143439) */ },
             debug: (...args: any[]) => { logDebugs.push(args); },
             isDebug: () => debugEnabled
         });
