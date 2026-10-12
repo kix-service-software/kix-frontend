@@ -2993,7 +2993,7 @@
 │  ├─ url: https://cure53.de/
 │  ├─ path: node_modules/dompurify
 │  └─ licenseFile: node_modules/tui-calendar/node_modules/dompurify/LICENSE
-├─ dompurify@3.4.16
+├─ dompurify@3.4.17
 │  ├─ licenses: (MPL-2.0 OR Apache-2.0)
 │  ├─ repository: https://github.com/cure53/DOMPurify
 │  ├─ publisher: Dr.-Ing. Mario Heiderich, Cure53
@@ -6052,7 +6052,7 @@
 │  ├─ email: eemeli@gmail.com
 │  ├─ path: node_modules/yaml
 │  └─ licenseFile: node_modules/yaml/LICENSE
-└─ zod@4.6.5
+└─ zod@4.6.6
    ├─ licenses: MIT
    ├─ repository: https://github.com/colinhacks/zod
    ├─ publisher: Colin McDonnell
