@@ -1210,12 +1210,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/core
 │  └─ licenseFile: node_modules/@tiptap/core/LICENSE.md
-├─ @tiptap/core@3.31.4
+├─ @tiptap/core@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/core
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/core/LICENSE.md
-├─ @tiptap/extension-blockquote@3.31.4
+├─ @tiptap/extension-blockquote@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-blockquote
@@ -1235,12 +1235,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-bullet-list
 │  └─ licenseFile: node_modules/@tiptap/extension-bullet-list/LICENSE.md
-├─ @tiptap/extension-code-block@3.31.4
+├─ @tiptap/extension-code-block@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-code-block
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-code-block/LICENSE.md
-├─ @tiptap/extension-code@3.31.4
+├─ @tiptap/extension-code@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-code
@@ -1250,12 +1250,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-color
 │  └─ licenseFile: node_modules/@tiptap/extension-color/LICENSE.md
-├─ @tiptap/extension-document@3.31.4
+├─ @tiptap/extension-document@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-document
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-document/LICENSE.md
-├─ @tiptap/extension-dropcursor@3.31.4
+├─ @tiptap/extension-dropcursor@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-dropcursor
@@ -1265,12 +1265,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-floating-menu
 │  └─ licenseFile: node_modules/@tiptap/extension-floating-menu/LICENSE.md
-├─ @tiptap/extension-gapcursor@3.31.4
+├─ @tiptap/extension-gapcursor@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-gapcursor
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-gapcursor/LICENSE.md
-├─ @tiptap/extension-hard-break@3.31.4
+├─ @tiptap/extension-hard-break@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-hard-break
@@ -1285,7 +1285,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-highlight
 │  └─ licenseFile: node_modules/@tiptap/extension-highlight/LICENSE.md
-├─ @tiptap/extension-horizontal-rule@3.31.4
+├─ @tiptap/extension-horizontal-rule@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-horizontal-rule
@@ -1300,12 +1300,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-link
 │  └─ licenseFile: node_modules/@tiptap/extension-link/LICENSE.md
-├─ @tiptap/extension-list-item@3.31.4
+├─ @tiptap/extension-list-item@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list-item
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-list-item/LICENSE.md
-├─ @tiptap/extension-list-keymap@3.31.4
+├─ @tiptap/extension-list-keymap@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list-keymap
@@ -1315,7 +1315,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list
 │  └─ licenseFile: node_modules/@tiptap/extension-list/LICENSE.md
-├─ @tiptap/extension-list@3.31.4
+├─ @tiptap/extension-list@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list
@@ -1340,7 +1340,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-placeholder
 │  └─ licenseFile: node_modules/@tiptap/extension-placeholder/LICENSE.md
-├─ @tiptap/extension-strike@3.31.4
+├─ @tiptap/extension-strike@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-strike
@@ -1385,7 +1385,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-text-style
 │  └─ licenseFile: node_modules/@tiptap/extension-text-style/LICENSE.md
-├─ @tiptap/extension-text@3.31.4
+├─ @tiptap/extension-text@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-text
@@ -1400,7 +1400,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extensions
 │  └─ licenseFile: node_modules/@tiptap/extensions/LICENSE.md
-├─ @tiptap/extensions@3.31.4
+├─ @tiptap/extensions@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extensions
@@ -1410,7 +1410,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/pm
 │  └─ licenseFile: node_modules/@tiptap/pm/LICENSE.md
-├─ @tiptap/pm@3.31.4
+├─ @tiptap/pm@3.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/pm
@@ -2309,7 +2309,7 @@
 │  ├─ email: ljharb@gmail.com
 │  ├─ path: node_modules/call-bound
 │  └─ licenseFile: node_modules/call-bound/LICENSE
-├─ caniuse-lite@1.0.30001815
+├─ caniuse-lite@1.0.30001816
 │  ├─ licenses: CC-BY-4.0
 │  ├─ repository: https://github.com/browserslist/caniuse-lite
 │  ├─ publisher: Ben Briggs
@@ -3035,7 +3035,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.452
+├─ electron-to-chromium@1.5.454
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
