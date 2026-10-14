@@ -65,6 +65,8 @@ export class FormFieldConfiguration implements IConfiguration {
             this.required = BrowserUtil.isBooleanTrue(required);
         }
 
+        // SUSPECTED BUG: Inconsistent cloning strategy: options is deep-cloned (JSON),
+        //                but fieldConfigurationIds, children, and fieldDependencies keep the original reference
         if (options) {
             this.options = JSON.parse(JSON.stringify(options));
         }
