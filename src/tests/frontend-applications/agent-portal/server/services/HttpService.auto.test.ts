@@ -51,6 +51,7 @@ describe('Server / Services / HttpService', () => {
 
     let loggingStub: any;
     let errorLogs: any[][];
+    let infoLogs: any[][];
     let debugLogs: any[][];
     let isDebugResult: boolean;
 
@@ -137,11 +138,15 @@ describe('Server / Services / HttpService', () => {
         (AuthenticationService as any).getInstance = () => authStub;
 
         errorLogs = [];
+        infoLogs = [];
         debugLogs = [];
         isDebugResult = false;
         loggingStub = {
             error: (...args: any[]) => {
                 errorLogs.push(args);
+            },
+            info: (...args: any[]) => {
+                infoLogs.push(args);
             },
             debug: (...args: any[]) => {
                 debugLogs.push(args);
