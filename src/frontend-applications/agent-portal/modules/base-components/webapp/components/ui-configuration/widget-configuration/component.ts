@@ -34,7 +34,14 @@ class Component extends AbstractMarkoComponent<ComponentState> {
     public async onMount(): Promise<void> {
         await super.onMount();
         this.state.translations = await TranslationService.createTranslationObject(
-            ['Translatable#Small Widget', 'Translatable#Advanced', 'Translatable#Standard']
+            [
+                'Translatable#Small Widget',
+                'Translatable#Advanced',
+                'Translatable#Standard',
+                'Translatable#Title',
+                'Translatable#Remove Widget',
+                'Translatable#Actions'
+            ]
         );
 
         this.state.settingsLabel = this.state.translations['Translatable#Advanced'];
