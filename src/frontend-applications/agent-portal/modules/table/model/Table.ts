@@ -88,6 +88,7 @@ export class Table implements Table {
     }
 
     public destroy(): void {
+        // SUSPECTED BUG: crashes without a content provider
         this.contentProvider.destroy();
         EventService.getInstance().unsubscribe(TableEvent.ROW_TOGGLED, this.subscriber);
         EventService.getInstance().unsubscribe(TableEvent.ROW_SELECTION_CHANGED, this.subscriber);
@@ -512,6 +513,7 @@ export class Table implements Table {
 
     public getRows(all: boolean = false): Row[] {
         if (all) {
+            // SUSPECTED BUG: returns live internal array instead of defensive copy => possible corruption
             return this.rows;
         }
         return this.filteredRows ? [...this.filteredRows] : [...this.rows];
@@ -1096,6 +1098,7 @@ export class Table implements Table {
 
     public getRowByObjectId(objectId: string | number): Row {
         const row = this.rows.find((r) => {
+            // SUSPECTED BUG: `getRowObject().getObject()` lacks null-safety when `r.getRowObject()` returns `null`
             const object = r.getRowObject().getObject();
             return object && object.ObjectId === objectId;
         });
