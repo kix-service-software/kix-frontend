@@ -213,6 +213,7 @@ export class RecipientFormValue extends SelectObjectFormValue<any> {
         loadingOptions.limit = 1;
         loadingOptions.searchLimit = 1;
 
+        // SUSPECTED BUG: call of loadObjects on empty searchMailAddresses
         const mailContacts = await KIXObjectService.loadObjects<Contact>(
             KIXObjectType.CONTACT, null, loadingOptions, null, true
         );
