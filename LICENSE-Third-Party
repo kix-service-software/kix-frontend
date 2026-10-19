@@ -1150,42 +1150,42 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/@remirror/core-constants
 │  └─ licenseFile: node_modules/@remirror/core-constants/LICENSE
-├─ @scalar/client-side-rendering@0.4.11
+├─ @scalar/client-side-rendering@0.4.12
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/client-side-rendering
 │  └─ licenseFile: node_modules/@scalar/client-side-rendering/LICENSE
-├─ @scalar/fastify-api-reference@1.74.0
+├─ @scalar/fastify-api-reference@1.75.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/fastify-api-reference
 │  └─ licenseFile: node_modules/@scalar/fastify-api-reference/LICENSE
-├─ @scalar/helpers@0.16.3
+├─ @scalar/helpers@0.16.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/helpers
 │  └─ licenseFile: node_modules/@scalar/helpers/LICENSE
-├─ @scalar/json-magic@0.15.7
+├─ @scalar/json-magic@0.16.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/json-magic
 │  └─ licenseFile: node_modules/@scalar/json-magic/LICENSE
-├─ @scalar/schemas@0.13.2
+├─ @scalar/schemas@0.14.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/schemas
 │  └─ licenseFile: node_modules/@scalar/schemas/README.md
-├─ @scalar/types@0.23.2
+├─ @scalar/types@0.24.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -2247,7 +2247,7 @@
 │  ├─ email: andrey@sitnik.ru
 │  ├─ path: node_modules/browserslist
 │  └─ licenseFile: node_modules/babel-preset-env/node_modules/browserslist/LICENSE
-├─ browserslist@4.29.3
+├─ browserslist@4.29.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserslist/browserslist
 │  ├─ publisher: Andrey Sitnik
@@ -2538,7 +2538,7 @@
 │  ├─ publisher: Luca Ban - Mesqueeb
 │  ├─ path: node_modules/copy-anything
 │  └─ licenseFile: node_modules/copy-anything/LICENSE
-├─ core-js-compat@3.50.0
+├─ core-js-compat@3.51.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/zloirock/core-js
 │  ├─ publisher: Denis Pushkarev
@@ -3035,7 +3035,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.458
+├─ electron-to-chromium@1.5.459
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -4716,7 +4716,7 @@
 │  ├─ repository: https://github.com/postcss/postcss-selector-parser
 │  ├─ path: node_modules/postcss-selector-parser
 │  └─ licenseFile: node_modules/postcss-selector-parser/LICENSE-MIT
-├─ postcss@8.5.30
+├─ postcss@8.5.31
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss
 │  ├─ publisher: Andrey Sitnik
