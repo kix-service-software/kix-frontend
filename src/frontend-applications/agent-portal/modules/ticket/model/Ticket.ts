@@ -114,8 +114,11 @@ export class Ticket extends KIXObject {
             this.TicketID = Number(ticket.TicketID) || null;
 
             this.ObjectId = this.TicketID;
+
+            // SUSPECTED BUG: When undefined, will set NaN instead of null. Not consistent to TicketID
             this.Unseen = Number(ticket.Unseen);
             this.WatcherID = Number(ticket.WatcherID);
+
             this.Articles = ticket.Articles
                 ? ticket.Articles.map((a) => new Article(a, this))
                 : [];
@@ -187,6 +190,7 @@ export class Ticket extends KIXObject {
             this.CreateTime = ticket.Created;
             this.ChangeTime = ticket.Changed;
         } else {
+            // SUSPECTED BUG: missing hadnling for ObjectId, WatcherID, ArticleIDs, UntilTime
             this.TicketNumber = null;
             this.Title = null;
             this.TicketID = null;
