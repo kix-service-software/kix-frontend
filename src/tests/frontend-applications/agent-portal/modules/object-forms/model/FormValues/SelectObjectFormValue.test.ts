@@ -411,6 +411,7 @@ describe('ObjectForms / Model / FormValues / SelectObjectFormValue', () => {
             expect(instance.structureOption, 'structure option is enabled by default').to.be.true;
             expect(instance.hasFilter, 'filter flag is enabled by default').to.be.true;
             expect(instance.isEmpty, 'empty flag is false by default').to.be.false;
+            expect(instance.preloadPattern, 'preload pattern is undefined by default').to.be.undefined;
         });
 
     });
@@ -448,14 +449,15 @@ describe('ObjectForms / Model / FormValues / SelectObjectFormValue', () => {
                 structureOption: false,
                 fieldOptions: [{ option: 'x', value: 'y' }],
                 minSelectCount: 1,
-                maxSelectCount: 5
+                maxSelectCount: 5,
+                preloadPattern: 'someValue'
             });
 
             instance.setInitialState();
             const state = instance.initialState;
 
             expect(state, 'initial state map must exist').to.be.an.instanceOf(Map);
-            expect(state.size, 'all select properties are pinned').to.equal(16);
+            expect(state.size, 'all select properties are pinned').to.equal(17);
             expect(state.get('autoCompleteConfiguration'), 'autocomplete configuration is pinned').to.deep.equal({ charCount: 2 });
             expect(state.get('isAutoComplete'), 'autocomplete flag is pinned').to.be.true;
             expect(state.get('loadingOptions'), 'loading options are pinned').to.deep.equal({ limit: 3 });
@@ -472,6 +474,7 @@ describe('ObjectForms / Model / FormValues / SelectObjectFormValue', () => {
             expect(state.get('fieldOptions'), 'field options are pinned').to.deep.equal([{ option: 'x', value: 'y' }]);
             expect(state.get('minSelectCount'), 'min select count is pinned').to.equal(1);
             expect(state.get('maxSelectCount'), 'max select count is pinned').to.equal(5);
+            expect(state.get('preloadPattern'), 'preload pattern is pinned').to.equal('someValue');
         });
 
     });
