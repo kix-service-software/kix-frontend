@@ -69,6 +69,7 @@ export class AuthenticationService {
     }
 
     public createToken(userLogin: string, backendToken: string): string {
+        // SUSPECTED BUG: issues JWTs with no expiry
         const token = jwt.sign({ userLogin, backendToken, created: Date.now() }, this.tokenSecret);
         return token;
     }
@@ -84,6 +85,7 @@ export class AuthenticationService {
     }
 
     public decodeToken(token: string, secret: string = this.tokenSecret): any {
+        // SUSPECTED BUG: jwt.decode ignores the secret parameter (it does not verify)
         return jwt.decode(token, secret);
     }
 
@@ -111,6 +113,7 @@ export class AuthenticationService {
 
         if (additionalData) {
             for (const key in additionalData) {
+                // SUSPECTED BUG: missing Object.hasOwn / hasOwnProperty guard -> potential prototype-pollution
                 if (additionalData[key]) {
                     userLogin[key] = additionalData[key];
                 }
@@ -144,6 +147,9 @@ export class AuthenticationService {
     }
 
     public getUsageContext(token: string): string {
+        // SUSPECTED BUG: fast path of `getBackendToken` does not provide JWT-string
+        //  -> decodeToken retruns null
+        //  -> `tokenValue.UserType` throws TypeError
         const backendToken = this.getBackendToken(token);
         const tokenValue = this.decodeToken(backendToken);
         return tokenValue.UserType;
@@ -205,6 +211,7 @@ export class AuthenticationService {
         let pwResetState = PasswordResetState.ERROR;
 
         if (resetToken) {
+            // SUSPECTED BUG: unsanitized URL interpolation. resetToken is concatenated directly into the request path
             const response = await HttpService.getInstance().patch<any>('auth/password-reset/' + resetToken,
                 { UserType: userType }, undefined, undefined, undefined, undefined
             ).catch(() => undefined);
