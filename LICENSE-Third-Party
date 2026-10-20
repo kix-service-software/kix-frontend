@@ -630,7 +630,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/types
 │  └─ licenseFile: node_modules/@babel/types/LICENSE
-├─ @codemirror/autocomplete@6.20.3
+├─ @codemirror/autocomplete@6.20.4
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/autocomplete
 │  ├─ publisher: Marijn Haverbeke
@@ -758,7 +758,7 @@
 │  ├─ url: http://marijnhaverbeke.nl
 │  ├─ path: node_modules/@codemirror/streamparser
 │  └─ licenseFile: node_modules/@codemirror/streamparser/LICENSE
-├─ @codemirror/view@6.43.14
+├─ @codemirror/view@6.43.15
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/view
 │  ├─ publisher: Marijn Haverbeke
@@ -1064,7 +1064,7 @@
 │  ├─ email: marijn@haverbeke.berlin
 │  ├─ path: node_modules/@lezer/lr
 │  └─ licenseFile: node_modules/@lezer/lr/LICENSE
-├─ @lezer/markdown@1.8.0
+├─ @lezer/markdown@1.8.1
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/lezer/markdown
 │  ├─ publisher: Marijn Haverbeke
@@ -1157,7 +1157,7 @@
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/client-side-rendering
 │  └─ licenseFile: node_modules/@scalar/client-side-rendering/LICENSE
-├─ @scalar/fastify-api-reference@1.75.0
+├─ @scalar/fastify-api-reference@1.75.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -1171,7 +1171,7 @@
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/helpers
 │  └─ licenseFile: node_modules/@scalar/helpers/LICENSE
-├─ @scalar/json-magic@0.16.0
+├─ @scalar/json-magic@0.16.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -2180,7 +2180,7 @@
 │  ├─ email: t.jameson.little@gmail.com
 │  ├─ path: node_modules/base64-js
 │  └─ licenseFile: node_modules/base64-js/LICENSE
-├─ baseline-browser-mapping@2.11.29
+├─ baseline-browser-mapping@2.11.30
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/web-platform-dx/baseline-browser-mapping
 │  ├─ path: node_modules/baseline-browser-mapping
@@ -2309,7 +2309,7 @@
 │  ├─ email: ljharb@gmail.com
 │  ├─ path: node_modules/call-bound
 │  └─ licenseFile: node_modules/call-bound/LICENSE
-├─ caniuse-lite@1.0.30001816
+├─ caniuse-lite@1.0.30001817
 │  ├─ licenses: CC-BY-4.0
 │  ├─ repository: https://github.com/browserslist/caniuse-lite
 │  ├─ publisher: Ben Briggs
@@ -3035,7 +3035,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.459
+├─ electron-to-chromium@1.5.461
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -3283,7 +3283,7 @@
 │  ├─ email: yagiz@nizipli.com
 │  ├─ path: node_modules/fast-querystring
 │  └─ licenseFile: node_modules/fast-querystring/LICENSE
-├─ fast-uri@2.4.7
+├─ fast-uri@2.4.8
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/fastify/fast-uri
 │  ├─ publisher: Vincent Le Goff
@@ -3291,7 +3291,7 @@
 │  ├─ url: https://github.com/zekth
 │  ├─ path: node_modules/fast-uri
 │  └─ licenseFile: node_modules/fast-uri/LICENSE
-├─ fast-uri@3.1.8
+├─ fast-uri@3.1.9
 │  ├─ licenses: BSD-3-Clause
 │  ├─ repository: https://github.com/fastify/fast-uri
 │  ├─ publisher: Vincent Le Goff
@@ -4711,7 +4711,7 @@
 │  ├─ email: andrey@sitnik.es
 │  ├─ path: node_modules/postcss-safe-parser
 │  └─ licenseFile: node_modules/juice/node_modules/postcss-safe-parser/LICENSE
-├─ postcss-selector-parser@7.1.6
+├─ postcss-selector-parser@7.1.7
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss-selector-parser
 │  ├─ path: node_modules/postcss-selector-parser
@@ -5790,7 +5790,7 @@
 │  ├─ repository: https://github.com/nodejs/undici
 │  ├─ path: node_modules/undici-types
 │  └─ licenseFile: node_modules/undici-types/LICENSE
-├─ undici@7.29.1
+├─ undici@7.30.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nodejs/undici
 │  ├─ path: node_modules/undici
