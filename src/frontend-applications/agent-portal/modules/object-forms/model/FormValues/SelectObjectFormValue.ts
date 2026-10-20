@@ -36,6 +36,7 @@ export class SelectObjectFormValue<T = Array<string | number>> extends ObjectFor
 
     public objectType: KIXObjectType | string;
     public autoCompleteConfiguration: AutoCompleteConfiguration;
+    public preloadPattern: string;
     public isAutoComplete: boolean = false;
     public searchTimeout: any;
     public loadingOptions: KIXObjectLoadingOptions;
@@ -93,6 +94,7 @@ export class SelectObjectFormValue<T = Array<string | number>> extends ObjectFor
     public setInitialState(): void {
         super.setInitialState();
         this.initialState.set('autoCompleteConfiguration', this.autoCompleteConfiguration);
+        this.initialState.set('preloadPattern', this.preloadPattern);
         this.initialState.set('isAutoComplete', this.isAutoComplete);
         this.initialState.set('loadingOptions', this.loadingOptions);
         this.initialState.set('specificLoadingOptions', this.specificLoadingOptions);
@@ -297,6 +299,12 @@ export class SelectObjectFormValue<T = Array<string | number>> extends ObjectFor
                         ? autocompleteOption.value
                         : new AutoCompleteConfiguration();
                 }
+            }
+            const preloadPatternOption = field?.options?.find(
+                (o) => o.option === ObjectReferenceOptions.AUTOCOMPLETE_PRELOAD_PATTERN
+            );
+            if (typeof preloadPatternOption?.value === 'string') {
+                this.preloadPattern = preloadPatternOption.value;
             }
 
             const isMultiselectOption = field?.options?.find(
@@ -504,19 +512,24 @@ export class SelectObjectFormValue<T = Array<string | number>> extends ObjectFor
 
     protected async searchObjects(): Promise<T[]> {
         let objects = [];
-        if (
-            this.searchValue?.length >= this.autoCompleteConfiguration?.charCount &&
-            // do not search with placeholder
-            !this.searchValue.match(/<KIX/)
-        ) {
-            const service = ServiceRegistry.getServiceInstance<IKIXObjectService>(this.objectType);
-            const loadingOptions = await this.cloneLoadingOptions();
 
-            if (service) {
-                objects = await KIXObjectService.loadObjects<KIXObject>(
-                    this.objectType, null, loadingOptions, this.specificLoadingOptions, false,
-                    true, undefined, this.instanceId
-                ).catch(() => []);
+        if (
+            this.searchValue?.length >= this.autoCompleteConfiguration?.charCount ||
+            (!this.searchValue && this.preloadPattern)
+        ) {
+            if (!this.searchValue) {
+                this.searchValue = this.preloadPattern;
+            }
+            if (!this.searchValue.match(/<KIX/)) {
+                const service = ServiceRegistry.getServiceInstance<IKIXObjectService>(this.objectType);
+                const loadingOptions = await this.cloneLoadingOptions();
+
+                if (service) {
+                    objects = await KIXObjectService.loadObjects<KIXObject>(
+                        this.objectType, null, loadingOptions, this.specificLoadingOptions, false,
+                        true, undefined, this.instanceId
+                    ).catch(() => []);
+                }
             }
         }
 

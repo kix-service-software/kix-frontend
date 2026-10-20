@@ -73,6 +73,7 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
                 if (this.isMouseOnNodeRemove && this.state.multiselect && this.state.selectedNodes.length > 1) {
                     this.stopPropagation(event);
                 }
+                this.state.noResult = !this.formValue.getSelectableTreeNodeValues()?.length;
                 this.setSelectAllButtonValue();
             });
 
