@@ -299,6 +299,7 @@ export class Article extends KIXObject {
     }
 
     public static isArticleProperty(property: string): boolean {
+        // SUSPECTED BUG: [Performance] rebuild of articleProperty on every call
         const articleProperty = Object.keys(ArticleProperty).map((p) => ArticleProperty[p]);
         return articleProperty.some((p) => p === property);
     }
