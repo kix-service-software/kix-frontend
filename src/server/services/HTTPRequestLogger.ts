@@ -51,6 +51,7 @@ export class HTTPRequestLogger {
             const end = Date.now();
             const duration = end - entry.startTime;
 
+            // SUSPECTED BUG: TypeError when response is undefined
             if (response.isAxiosError) {
                 response = response.response;
             }
@@ -152,9 +153,11 @@ class RequestEntry {
         public parameter: string,
         public clientId: string
     ) {
+        // SUSPECTED BUG: possible id collision overrides metric entires
         this.id = `${Date.now()} - ${method} - ${resource}`;
         this.parameter = this.parameter.replace(/"((?:\\"|[^"]){100})(?:\\"|[^"])*?"/sg, '"$1..."');
 
+        // SUSPECTED BUG: insufficient clearing of Secrets/PII
         if (resource === 'clientregistrations' && method === 'POST') {
             this.parameter = '';
         }
