@@ -117,6 +117,8 @@ export class CacheService {
     }
 
     public async waitFor(key: string, cacheType: string): Promise<any> {
+        // SUSPECTED BUG: get() and set() both md5-hash the key before delegating,
+        //  but waitFor() passes the raw key through
         return this.getCacheBackendInstance()?.waitFor(key, cacheType);
     }
 
@@ -168,6 +170,7 @@ export class CacheService {
         switch (types[0]) {
             case KIXObjectType.TICKET:
                 types.push(KIXObjectType.ARTICLE);
+                // SUSPECTED BUG: magic strings
                 types.push('ORGANISATION_TICKET_STATS');
                 types.push('CONTACT_TICKET_STATS');
                 types.push(KIXObjectType.TICKET_HISTORY);
@@ -224,11 +227,13 @@ export class CacheService {
                 break;
             case KIXObjectType.ORGANISATION:
                 types.push(KIXObjectType.OBJECT_ICON);
+                // SUSPECTED BUG: magic string
                 types.push('ORGANISATION_TICKET_STATS');
                 break;
             case KIXObjectType.CONTACT:
                 types.push(KIXObjectType.USER);
                 types.push(KIXObjectType.OBJECT_ICON);
+                // SUSPECTED BUG: magic string
                 types.push('CONTACT_TICKET_STATS');
                 break;
             case KIXObjectType.PERMISSION:
@@ -252,14 +257,17 @@ export class CacheService {
                 break;
             case KIXObjectType.SYS_CONFIG_OPTION_DEFINITION:
                 types.push(KIXObjectType.SYS_CONFIG_OPTION);
+                // SUSPECTED BUG: self push is redundant
                 types.push(KIXObjectType.SYS_CONFIG_OPTION_DEFINITION);
                 break;
             case KIXObjectType.SYS_CONFIG_OPTION:
+                // SUSPECTED BUG: self push is redundant
                 types.push(KIXObjectType.SYS_CONFIG_OPTION);
                 types.push(KIXObjectType.SYS_CONFIG_OPTION_DEFINITION);
                 types.push(KIXObjectType.REPORT_DEFINITION);
                 break;
             case KIXObjectType.QUEUE:
+                // SUSPECTED BUG: magic string
                 types.push('QUEUE_HIERARCHY');
                 types.push(KIXObjectType.QUEUE_TICKET_STATS);
                 break;
@@ -274,6 +282,7 @@ export class CacheService {
                 types.push(KIXObjectType.JOB_RUN_LOG);
                 break;
             case KIXObjectType.REPORT_DEFINITION:
+                // SUSPECTED BUG: self push is redundant
                 types.push(KIXObjectType.REPORT_DEFINITION);
                 types.push(KIXObjectType.REPORT);
                 types.push(KIXObjectType.REPORT_RESULT);
@@ -302,6 +311,7 @@ export class CacheService {
         await this.getCacheBackendInstance()?.clear(this.ignorePrefixes);
     }
 
+    // SUSPECTED BUG: [Typo] three `d` in addd
     public adddIgnorePrefixes(ignoreList: string[]): void {
         this.ignorePrefixes = [...this.ignorePrefixes, ...ignoreList];
     }
