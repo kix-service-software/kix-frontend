@@ -24,6 +24,9 @@ export class ServerUtil {
 
     public static isProductionMode(): boolean {
         const environment = this.getEnvironment();
+        // SUSPECTED BUG: overly permissive. Any unknown NODE_ENV value
+        //  ("staging", "qa", "prodction", "123", " development " with spaces)
+        //  defaults to production mode
         return environment === Environment.PRODUCTION ||
             (environment !== Environment.DEVELOPMENT && environment !== Environment.TEST);
     }
@@ -80,6 +83,7 @@ export class ServerUtil {
         LoggingService.getInstance().info(`[SERVER] Initialize ${serviceExtensions.length} service extensions`);
 
         for (const extension of serviceExtensions) {
+            // SUSPECTED BUG: no per-extension error isolation like importInitialData()
             await extension.initServices();
         }
 
