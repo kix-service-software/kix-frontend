@@ -56,6 +56,7 @@ export class ConfigurationService {
     public getDataFileContent<T = any>(fileName: string, defaultContent: any = {}): T {
         const filePath = path.join(this.dataDir, fileName);
         let fileContent = this.getJSONFileContent(filePath);
+        // SUSPECTED BUG: where file content is JSON null, returns default {} and overwrites the file on disk
         if (!fileContent && defaultContent) {
             this.saveDataFileContent(fileName, defaultContent);
             fileContent = defaultContent;
@@ -96,11 +97,14 @@ export class ConfigurationService {
 
     public static isEnvSetTrue(env: string): boolean {
         this.logEnv(env);
+        // SUSPECTED BUG: Number(' 1') === 1 is true, but 'true ' (trailing space) is false
+        //  because the string branch uses strict === 'true'
         return process.env[env] === 'true' || Number(process.env[env]) === 1;
     }
 
     public static getEnvNumber(env: string, defaultValue?: number): number {
         this.logEnv(env);
+        // SUSPECTED BUG: provides NaN instead of defaultValue wenn env has truthish value but not a number
         if (!process.env[env] && defaultValue)
             return defaultValue;
         return Number(process.env[env]);
@@ -108,6 +112,8 @@ export class ConfigurationService {
 
     public static getEnvString(env: string, defaultValue?: string): string {
         this.logEnv(env);
+        // SUSPECTED BUG: unset env returns `undefined` instead of ''
+        // SUSPECTED BUG: with env = '' returns 'default' instead of ''
         if (!process.env[env] && defaultValue)
             return defaultValue;
         return process.env[env];
@@ -119,6 +125,7 @@ export class ConfigurationService {
 
     private static logEnv(env: string): void {
         if (!this.loggedEnv.has(env)) {
+            // SUSPECTED BUG: secrets logged in plain application log
             LoggingService.getInstance().info(`[SERVER] READ ENV: ${env} (${process.env[env]})`);
             this.loggedEnv.set(env, true);
         }
