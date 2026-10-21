@@ -30,6 +30,7 @@ export class CustomerVisibleFormValue extends BooleanFormValue {
         }
 
         if (this.defaultValue) {
+            // SUSPECTED BUG: defaultValue = [] uses else branch > calls setFormValue([])
             if (Array.isArray(this.defaultValue) && this.defaultValue?.length) {
                 await this.setFormValue(this.defaultValue[0]);
             } else {
@@ -48,6 +49,7 @@ export class CustomerVisibleFormValue extends BooleanFormValue {
     }
 
     public async postInitFormValue(): Promise<void> {
+        // SUSPECTED BUG: `handleEnable` rejects > unhandled Promise rejection
         this.objectBindingId = this.object?.addBinding(ArticleProperty.CHANNEL_ID, async (value: number) => {
             this.handleEnable(value);
         });
@@ -55,6 +57,7 @@ export class CustomerVisibleFormValue extends BooleanFormValue {
 
     public destroy(): void {
         if (this.objectBindingId) {
+            // SUSPECTED BUG: missing guards on undefined objectValueMapper or object
             this.objectValueMapper.object.removeBindings([this.objectBindingId]);
         }
         super.destroy();
