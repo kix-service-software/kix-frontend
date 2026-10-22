@@ -60,6 +60,7 @@ export class TableFactoryService {
     public deleteContextTables(
         contextInstanceId: string, objectType?: KIXObjectType | string, keepState?: boolean
     ): void {
+        // SUSPECTED BUG: does not clear tableDeps
         if (this.contextTableInstances.has(contextInstanceId)) {
             let destroyCount = this.contextTableInstances.get(contextInstanceId).size;
             this.contextTableInstances.get(contextInstanceId).forEach((table) => {
@@ -101,6 +102,7 @@ export class TableFactoryService {
 
     public registerFactory(factory: TableFactory): void {
         if (this.factories.some((f) => f.isFactoryFor(factory.objectType))) {
+            // SUSPECTED BUG: [Typo] 'Redudant' => 'Redundant' (missing n)
             console.warn(`Redudant TableFactory for type ${factory.objectType}`);
         }
 
@@ -143,6 +145,8 @@ export class TableFactoryService {
                 dependency = dependency.toString();
             }
             if (dependency !== this.tableDeps.get(tableKey)) {
+                // SUSPECTED BUG: flat map, does not consider context.
+                //  Possible collision when two contexts are using the same tableKey
                 this.tableDeps.set(tableKey, dependency);
                 recreate = true;
             }
@@ -161,6 +165,8 @@ export class TableFactoryService {
         if (!table) {
             const factory = this.factories.find((f) => f.isFactoryFor(objectType));
             if (factory) {
+                // SUSPECTED BUG: uses given contextInstanceId instead of checked context.instanceId
+                //  when contextInstanceId is "dead"
                 table = await factory.createTable(
                     tableKey, tableConfiguration, objectIds, contextInstanceId,
                     defaultRouting, defaultToggle, short, objectType, objects
@@ -212,6 +218,7 @@ export class TableFactoryService {
     }
 
     public destroyTable(tableKey: string, asRegEx: boolean = false): void {
+        // SUSPECTED BUG: does not clear tableDeps
         for (const contextTableList of this.contextTableInstances) {
             if (contextTableList[1]) {
                 if (asRegEx) {
@@ -225,6 +232,7 @@ export class TableFactoryService {
                 } else if (contextTableList[1].has(tableKey)) {
                     contextTableList[1].get(tableKey).destroy();
                     contextTableList[1].delete(tableKey);
+                    // SUSPECTED BUG: break prevents handling of tables in other contexts
                     break;
                 }
             }
@@ -232,12 +240,15 @@ export class TableFactoryService {
     }
 
     public getDefaultColumnConfiguration(objectType: KIXObjectType | string, property: string): IColumnConfiguration {
+        // SUSPECTED BUG: use f.isFactoryFor(objectType) as consitent check
         const factory = this.factories.find((f) => f.objectType === objectType);
         return factory ? factory.getDefaultColumnConfiguration(property) : null;
     }
 
     public async prepareTableLoadingOptions(loadingOptions: KIXObjectLoadingOptions, table: Table): Promise<void> {
+        // SUSPECTED BUG: use f.isFactoryFor(objectType) as consitent check
         const factory = this.factories.find((f) => f.objectType === table.getObjectType());
+        // SUSPECTED BUG: missing handling, when no factory for objectType is registered
         await factory.prepareTableLoadingOptions(loadingOptions, table);
     }
 }
