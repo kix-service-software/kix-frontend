@@ -48,6 +48,7 @@ describe('Ticket / Webapp / Core / Form / FormValues / IncomingTimeFormValue', (
     let setNewInitialStateCalls: Array<{ property: any; value: any }>;
 
     function createInstance(): IncomingTimeFormValue {
+        // SUSPECTED BUG: avoids real constructor
         const inst = Object.create(IncomingTimeFormValue.prototype) as IncomingTimeFormValue;
         (inst as any).objectValueMapper = mockObjectValueMapper;
         (inst as any).context = mockContext;
@@ -193,6 +194,7 @@ describe('Ticket / Webapp / Core / Form / FormValues / IncomingTimeFormValue', (
             expect(superSetFormValueCalls[0].value, 'value should be undefined').to.be.undefined;
         });
 
+        // SUSPECTED BUG: test title does not match assertion
         it('Should pass null value directly to super', async () => {
             await instance.setFormValue(null);
 
