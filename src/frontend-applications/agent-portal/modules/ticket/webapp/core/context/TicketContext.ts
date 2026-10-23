@@ -56,13 +56,16 @@ export class TicketContext extends Context {
 
     private handleURLParams(urlParams: URLSearchParams): void {
         if (urlParams) {
+            // SUSPECTED BUG: missing handling, when queueId is not a number (abc)
             this.setQueue(urlParams.has('queueId') ? Number(urlParams.get('queueId')) : null, false);
+            // SUSPECTED BUG: urlParams are already decoded => double decoding necesary?
             this.setFilterValue(urlParams.has('filter') ? decodeURI(urlParams.get('filter')) : null, false);
         }
     }
 
     public async getUrl(): Promise<string> {
         let url: string = '';
+        // SUSPECTED BUG: missing guard for this.descriptor === undefined
         if (Array.isArray(this.descriptor.urlPaths) && this.descriptor.urlPaths.length) {
             url = this.descriptor.urlPaths[0];
             const params = [];
@@ -87,6 +90,7 @@ export class TicketContext extends Context {
             this.queueId = queueId;
             EventService.getInstance().publish(ContextEvents.CONTEXT_PARAMETER_CHANGED, this);
 
+            // SUSPECTED BUG: loadTickets is async => updateStorage may store obsolete state
             this.loadTickets();
 
             if (history) {
@@ -103,9 +107,11 @@ export class TicketContext extends Context {
     }
 
     public async setFilterValue(filterValue: string, history: boolean = true): Promise<void> {
+        // SUSPECTED BUG: [Performance] missing check for changed filter
         this.filterValue = filterValue;
         EventService.getInstance().publish(ContextEvents.CONTEXT_PARAMETER_CHANGED, this);
 
+        // SUSPECTED BUG: loadTickets is async => updateStorage may store obsolete state
         this.loadTickets();
 
         if (history) {
