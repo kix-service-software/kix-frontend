@@ -56,6 +56,7 @@ export class Row extends BindableObject {
     }
 
     private updateChildren(children: RowObject[]): void {
+        // SUSPECTED BUG: does not update this.filteredChildren
         this.children = [];
         children?.forEach((c) => this.children.push(new Row(this.table, c)));
     }
@@ -105,6 +106,7 @@ export class Row extends BindableObject {
     public async filter(filterValue?: string, criteria?: UIFilterCriterion[]): Promise<boolean> {
         if (!this.isFilterDefined(filterValue, criteria)) {
             this.filteredChildren = null;
+            // SUSPECTED BUG: racing condition, subcall of filter is async without await
             this.children.forEach((cr) => cr.filter(filterValue, criteria));
             this.filterMatch = true;
             return true;
@@ -125,6 +127,8 @@ export class Row extends BindableObject {
             const children = [...this.children];
 
             for (const child of children) {
+                // SUSPECTED BUG: [Performance] await per child
+                //  instead of async call with Promise.all
                 const childMatch = await child.filter(filterValue, criteria);
 
                 if (childMatch) {
@@ -296,6 +300,7 @@ export class Row extends BindableObject {
 
     public updateValues(): void {
         const newCells: Cell[] = [];
+        // SUSPECTED BUG: missing guard for this.rowObject = null
         this.rowObject.getValues().forEach(
             (v) => newCells.push(new Cell(this, v))
         );
