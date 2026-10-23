@@ -113,6 +113,7 @@ export class TicketObjectFormValueMapper extends ObjectFormValueMapper<Ticket> {
         if (field.property === 'USE_REFERENCED_ATTACHMENTS') {
             const value = field.defaultValue?.value;
 
+            // SUSPECTED BUG: 'false' is handled as true
             const explicitlyDisabled =
                 value === false ||
                 value === 0 ||
@@ -176,6 +177,7 @@ export class TicketObjectFormValueMapper extends ObjectFormValueMapper<Ticket> {
             formValue = channelFormValue?.formValues.find((fv) => fv.property === KIXObjectProperty.DYNAMIC_FIELDS);
         }
 
+        // SUSPECTED BUG: Blind-Cast: formValue = undefined => undefined as DynamicFieldObjectFormValue
         return formValue as DynamicFieldObjectFormValue;
     }
 
@@ -218,6 +220,7 @@ export class TicketObjectFormValueMapper extends ObjectFormValueMapper<Ticket> {
                 this.formFieldOrder.splice(stateIndex + 1, 0, ...propOrderElement);
             } else {
                 this.formFieldOrder.splice(stateIndex + 1, 0, new FormConfigurationObject(
+                    // SUSPECTED BUG: wrong index used. stateIndex instead of channelIndex
                     null, this.formFieldOrder[channelIndex].pageId, this.formFieldOrder[channelIndex].groupId,
                     null, TicketProperty.PENDING_TIME
                 ));
