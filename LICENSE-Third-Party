@@ -1150,14 +1150,14 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/@remirror/core-constants
 │  └─ licenseFile: node_modules/@remirror/core-constants/LICENSE
-├─ @scalar/client-side-rendering@0.4.12
+├─ @scalar/client-side-rendering@0.4.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/client-side-rendering
 │  └─ licenseFile: node_modules/@scalar/client-side-rendering/LICENSE
-├─ @scalar/fastify-api-reference@1.75.1
+├─ @scalar/fastify-api-reference@1.76.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -1171,21 +1171,21 @@
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/helpers
 │  └─ licenseFile: node_modules/@scalar/helpers/LICENSE
-├─ @scalar/json-magic@0.16.1
+├─ @scalar/json-magic@0.17.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/json-magic
 │  └─ licenseFile: node_modules/@scalar/json-magic/LICENSE
-├─ @scalar/schemas@0.14.0
+├─ @scalar/schemas@0.15.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/schemas
 │  └─ licenseFile: node_modules/@scalar/schemas/README.md
-├─ @scalar/types@0.24.0
+├─ @scalar/types@0.25.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -2180,7 +2180,7 @@
 │  ├─ email: t.jameson.little@gmail.com
 │  ├─ path: node_modules/base64-js
 │  └─ licenseFile: node_modules/base64-js/LICENSE
-├─ baseline-browser-mapping@2.11.30
+├─ baseline-browser-mapping@2.11.31
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/web-platform-dx/baseline-browser-mapping
 │  ├─ path: node_modules/baseline-browser-mapping
@@ -4088,7 +4088,7 @@
 │  ├─ repository: https://github.com/markdown-it/linkify-it
 │  ├─ path: node_modules/linkify-it
 │  └─ licenseFile: node_modules/linkify-it/LICENSE
-├─ linkifyjs@4.3.3
+├─ linkifyjs@4.4.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nfrasser/linkifyjs
 │  ├─ publisher: Nick Frasser
@@ -4851,7 +4851,7 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/prosemirror-trailing-node
 │  └─ licenseFile: node_modules/prosemirror-trailing-node/LICENSE
-├─ prosemirror-transform@1.12.3
+├─ prosemirror-transform@1.12.4
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-transform
 │  ├─ path: node_modules/prosemirror-transform
@@ -5796,6 +5796,11 @@
 │  ├─ path: node_modules/undici-types
 │  └─ licenseFile: node_modules/undici-types/LICENSE
 ├─ undici@7.30.1
+│  ├─ licenses: MIT
+│  ├─ repository: https://github.com/nodejs/undici
+│  ├─ path: node_modules/undici
+│  └─ licenseFile: node_modules/cheerio/node_modules/undici/LICENSE
+├─ undici@8.12.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nodejs/undici
 │  ├─ path: node_modules/undici
