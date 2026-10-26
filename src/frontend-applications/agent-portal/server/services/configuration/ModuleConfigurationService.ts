@@ -71,7 +71,11 @@ export class ModuleConfigurationService {
 
         const options = objectResponse?.objects || [];
         if (options && options.length && options[0].Value) {
-            configuration = JSON.parse(options[0].Value);
+            try {
+                configuration = JSON.parse(options[0].Value);
+            } catch (e) {
+                LoggingService.getInstance().warning(e);
+            }
         }
 
         return configuration;
@@ -89,7 +93,13 @@ export class ModuleConfigurationService {
         ).catch(() => new ObjectResponse<SysConfigOption>());
 
         const options = objectResponse?.objects || [];
-        const configurations = options.filter((o) => o.Value).map((o) => JSON.parse(o.Value));
+        const configurations = options.filter((o) => o.Value).map((o) => {
+            try {
+                return JSON.parse(o.Value);
+            } catch (e) {
+                LoggingService.getInstance().warning(e);
+            }
+        }).filter((c) => c);
         return configurations;
     }
 
@@ -198,7 +208,7 @@ export class ModuleConfigurationService {
 
         const result = [];
         for (const formId of forms) {
-            const form = this.loadConfiguration(token, formId);
+            const form = await this.loadConfiguration(token, formId);
             if (form) {
                 result.push(form);
             }
