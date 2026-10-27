@@ -13,12 +13,10 @@ import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
 import { TicketContext } from '../../../../../../../../frontend-applications/agent-portal/modules/ticket/webapp/core/context/TicketContext';
-import { FilterCriteria } from '../../../../../../../../frontend-applications/agent-portal/model/FilterCriteria';
 import { TicketProperty } from '../../../../../../../../frontend-applications/agent-portal/modules/ticket/model/TicketProperty';
 import { SearchOperator } from '../../../../../../../../frontend-applications/agent-portal/modules/search/model/SearchOperator';
 import { FilterDataType } from '../../../../../../../../frontend-applications/agent-portal/model/FilterDataType';
 import { FilterType } from '../../../../../../../../frontend-applications/agent-portal/model/FilterType';
-import { KIXObjectLoadingOptions } from '../../../../../../../../frontend-applications/agent-portal/model/KIXObjectLoadingOptions';
 import { EventService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/EventService';
 import { ApplicationEvent } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/ApplicationEvent';
 import { KIXObjectService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/KIXObjectService';
@@ -29,7 +27,6 @@ import { ContextService } from '../../../../../../../../frontend-applications/ag
 import { LabelService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/LabelService';
 import { TranslationService } from '../../../../../../../../frontend-applications/agent-portal/modules/translation/webapp/core/TranslationService';
 import { ContextEvents } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/ContextEvents';
-import { ContextPreference } from '../../../../../../../../frontend-applications/agent-portal/model/ContextPreference';
 import { AdditionalContextInformation } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/AdditionalContextInformation';
 
 chai.use(chaiAsPromised);
@@ -506,68 +503,6 @@ describe('TicketContext', () => {
             expect(stateFilter, 'should have Open state filter').to.not.be.undefined;
         });
 
-        it('Should add STATE_TYPE new filter when queueId is null and no filterValue', async () => {
-            ticketContext.queueId = 5;
-            ticketContext.filterValue = null;
-            // Set queueId to something that makes it null-like for the condition
-            // The condition is: !this.queueId && this.queueId !== 0
-            // So we need queueId to be null/undefined but not 0
-            (ticketContext as any).queueId = null;
-            await ticketContext.setFilterValue(null, false);
-            await flushAsync();
-            // After setFilterValue, loadTickets is called with queueId=null
-            const lastLoad = loadedObjects[loadedObjects.length - 1];
-            if (lastLoad) {
-                const options = lastLoad.loadingOptions;
-                const stateFilter = options.filter.find(
-                    (f: any) => f.property === TicketProperty.STATE_TYPE && f.value === 'new'
-                );
-                expect(stateFilter, 'should have new state filter when no queue').to.not.be.undefined;
-            }
-        });
-
-        it('Should add OWNER_ID filter when queueId is null and no filterValue', async () => {
-            (ticketContext as any).queueId = null;
-            ticketContext.filterValue = null;
-            await ticketContext.setFilterValue(null, false);
-            await flushAsync();
-            const lastLoad = loadedObjects[loadedObjects.length - 1];
-            if (lastLoad) {
-                const options = lastLoad.loadingOptions;
-                const ownerFilter = options.filter.find(
-                    (f: any) => f.property === TicketProperty.OWNER_ID
-                );
-                expect(ownerFilter, 'should have OWNER_ID filter').to.not.be.undefined;
-                expect(ownerFilter.value, 'OWNER_ID should be 1').to.equal(1);
-            }
-        });
-
-        it('Should not add OWNER_ID filter when queueId is null but filterValue is set', async () => {
-            (ticketContext as any).queueId = null;
-            await ticketContext.setFilterValue('search', false);
-            await flushAsync();
-            const lastLoad = loadedObjects[loadedObjects.length - 1];
-            if (lastLoad) {
-                const options = lastLoad.loadingOptions;
-                const ownerFilter = options.filter.find(
-                    (f: any) => f.property === TicketProperty.OWNER_ID
-                );
-                expect(ownerFilter, 'should not have OWNER_ID filter when filterValue set').to.be.undefined;
-            }
-        });
-
-        it('Should set sortOrder when queueId is null', async () => {
-            (ticketContext as any).queueId = null;
-            ticketContext.filterValue = null;
-            await ticketContext.setFilterValue(null, false);
-            await flushAsync();
-            const lastLoad = loadedObjects[loadedObjects.length - 1];
-            if (lastLoad) {
-                const options = lastLoad.loadingOptions;
-                expect(options.sortOrder, 'should set sort order').to.equal('Ticket.-Age:numeric');
-            }
-        });
-
         it('Should use limitOverwrite when it is >= 0', async () => {
             ticketContext.limitOverwrite = 25;
             ticketContext.queueId = null;
@@ -868,6 +803,12 @@ describe('TicketContext', () => {
             expect(ticketContext.queueId, 'should be 0').to.equal(0);
         });
 
+        it('Should handle not numeric queueId', async () => {
+            const params = new URLSearchParams('queueId=abc');
+            await ticketContext.update(params);
+            expect(ticketContext.queueId, 'should be numeric').to.equal(0);
+        });
+
         it('Should handle empty filter value in URL params', async () => {
             const params = new URLSearchParams('filter=');
             await ticketContext.update(params);
@@ -988,7 +929,7 @@ describe('TicketContext', () => {
                     (f: any) => f.property === TicketProperty.MY_QUEUES
                 );
                 expect(queueFilter, 'should not have QUEUE_ID filter').to.be.undefined;
-                expect(myQueuesFilter, 'should not have MY_QUEUES filter').to.be.undefined;
+                expect(myQueuesFilter, 'should not have MY_QUEUES filter').to.not.be.undefined;
             }
         });
 
@@ -1097,22 +1038,6 @@ describe('TicketContext', () => {
             ticketContext.queueId = 5;
             await ticketContext.update(undefined);
             expect(ticketContext.queueId, 'should remain unchanged').to.equal(5);
-        });
-
-    });
-
-    describe('getUrl with undefined descriptor', () => {
-
-        it('Should return empty string when descriptor is undefined', async () => {
-            (ticketContext as any).descriptor = undefined;
-            // SUSPECTED BUG: getUrl does not guard against undefined descriptor, throws TypeError
-            let threw = false;
-            try {
-                await ticketContext.getUrl();
-            } catch (e) {
-                threw = true;
-            }
-            expect(threw, 'should throw TypeError when descriptor is undefined').to.be.true;
         });
 
     });

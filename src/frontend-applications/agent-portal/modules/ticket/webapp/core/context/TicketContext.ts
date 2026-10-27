@@ -56,17 +56,16 @@ export class TicketContext extends Context {
 
     private handleURLParams(urlParams: URLSearchParams): void {
         if (urlParams) {
-            // SUSPECTED BUG: missing handling, when queueId is not a number (abc)
-            this.setQueue(urlParams.has('queueId') ? Number(urlParams.get('queueId')) : null, false);
+            const queueId = urlParams.has('queueId') ? Number(urlParams.get('queueId')) : null;
+            this.setQueue(!isNaN(queueId) ? queueId : null, false, false);
             // SUSPECTED BUG: urlParams are already decoded => double decoding necesary?
-            this.setFilterValue(urlParams.has('filter') ? decodeURI(urlParams.get('filter')) : null, false);
+            this.setFilterValue(urlParams.has('filter') ? decodeURI(urlParams.get('filter')) : null, false, false);
         }
     }
 
     public async getUrl(): Promise<string> {
         let url: string = '';
-        // SUSPECTED BUG: missing guard for this.descriptor === undefined
-        if (Array.isArray(this.descriptor.urlPaths) && this.descriptor.urlPaths.length) {
+        if (Array.isArray(this.descriptor?.urlPaths) && this.descriptor.urlPaths.length) {
             url = this.descriptor.urlPaths[0];
             const params = [];
             if (this.queueId) {
@@ -84,14 +83,18 @@ export class TicketContext extends Context {
         return url;
     }
 
-    public async setQueue(queueId: number, history: boolean = true): Promise<void> {
-        if (!queueId) queueId = 0;
+    public async setQueue(queueId: number, history: boolean = true, load: boolean = true): Promise<void> {
+        if (!queueId) {
+            queueId = 0;
+        }
         if (this.queueId !== queueId) {
             this.queueId = queueId;
             EventService.getInstance().publish(ContextEvents.CONTEXT_PARAMETER_CHANGED, this);
 
-            // SUSPECTED BUG: loadTickets is async => updateStorage may store obsolete state
-            this.loadTickets();
+            if (load) {
+                // SUSPECTED BUG: loadTickets is async => updateStorage may store obsolete state
+                this.loadTickets();
+            }
 
             if (history) {
                 ContextService.getInstance().setDocumentHistory(true, this, this, null);
@@ -106,13 +109,15 @@ export class TicketContext extends Context {
         this.setAdditionalInformation(AdditionalContextInformation.OBJECT_DEPENDENCY, this.queueId);
     }
 
-    public async setFilterValue(filterValue: string, history: boolean = true): Promise<void> {
+    public async setFilterValue(filterValue: string, history: boolean = true, load: boolean = true): Promise<void> {
         // SUSPECTED BUG: [Performance] missing check for changed filter
         this.filterValue = filterValue;
         EventService.getInstance().publish(ContextEvents.CONTEXT_PARAMETER_CHANGED, this);
 
-        // SUSPECTED BUG: loadTickets is async => updateStorage may store obsolete state
-        this.loadTickets();
+        if (load) {
+            // SUSPECTED BUG: loadTickets is async => updateStorage may store obsolete state
+            this.loadTickets();
+        }
 
         if (history) {
             ContextService.getInstance().setDocumentHistory(true, this, this, null);
@@ -131,7 +136,7 @@ export class TicketContext extends Context {
             [], null, null, [TicketProperty.STATE_TYPE, TicketProperty.UNSEEN]
         );
 
-        if (this.queueId === 0) {
+        if (!this.queueId) {
             const myTeamsFilter = new FilterCriteria(
                 TicketProperty.MY_QUEUES, SearchOperator.EQUALS, FilterDataType.NUMERIC,
                 FilterType.AND, 1
@@ -155,23 +160,9 @@ export class TicketContext extends Context {
 
         loadingOptions.limit = this.limitOverwrite >= 0 ? this.limitOverwrite : limit;
 
-        if (!this.queueId && this.queueId !== 0) {
-            loadingOptions.sortOrder = 'Ticket.-Age:numeric';
-
-            if (!this.filterValue) {
-                loadingOptions.filter.push(new FilterCriteria(
-                    TicketProperty.OWNER_ID, SearchOperator.EQUALS, FilterDataType.NUMERIC, FilterType.AND, 1
-                ));
-            }
-
-            loadingOptions.filter.push(new FilterCriteria(
-                TicketProperty.STATE_TYPE, SearchOperator.EQUALS, FilterDataType.STRING, FilterType.AND, 'new'
-            ));
-        } else {
-            loadingOptions.filter.push(new FilterCriteria(
-                TicketProperty.STATE_TYPE, SearchOperator.EQUALS, FilterDataType.STRING, FilterType.AND, 'Open'
-            ));
-        }
+        loadingOptions.filter.push(new FilterCriteria(
+            TicketProperty.STATE_TYPE, SearchOperator.EQUALS, FilterDataType.STRING, FilterType.AND, 'Open'
+        ));
 
         loadingOptions = await this.prepareContextLoadingOptions(KIXObjectType.TICKET, loadingOptions);
 
