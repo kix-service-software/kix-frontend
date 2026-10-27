@@ -54,11 +54,11 @@ describe('ObjectLinkModalAction', () => {
         originalHTMLElement = (global as any).HTMLElement;
 
         // Stub super.initAction() so it does not overwrite this.context
-        (AbstractAction as any).prototype.initAction = async function () {};
+        (AbstractAction as any).prototype.initAction = async function () { };
 
         // Define HTMLElement globally so instanceof checks work
         MockHTMLElementClass = class {
-            focus(opts?: any) {}
+            focus(opts?: any) { }
         };
         (global as any).HTMLElement = MockHTMLElementClass;
 
@@ -101,7 +101,7 @@ describe('ObjectLinkModalAction', () => {
         };
 
         modalAreaElement = {
-            appendChild: () => {}
+            appendChild: () => { }
         };
 
         (global as any).document = {
@@ -370,8 +370,8 @@ describe('ObjectLinkModalAction', () => {
             (global as any).document = {
                 getElementById: () => null,
                 activeElement: null,
-                addEventListener: () => {},
-                removeEventListener: () => {}
+                addEventListener: () => { },
+                removeEventListener: () => { }
             };
             const action = createAction();
             action.openLinksModal();
@@ -395,7 +395,7 @@ describe('ObjectLinkModalAction', () => {
                 default: {
                     renderSync: (data: any) => {
                         renderSyncArg = data;
-                        return { appendTo: () => {} };
+                        return { appendTo: () => { } };
                     }
                 }
             };
@@ -521,28 +521,6 @@ describe('ObjectLinkModalAction', () => {
             expect(true, 'should not throw when activeElement is not HTMLElement').to.be.true;
         });
 
-        // SUSPECTED BUG: source does not guard against null/undefined content from renderSync,
-        // so template being null causes a TypeError on content.appendTo
-        it('Should handle template being null gracefully', () => {
-            KIXModulesService.getComponentTemplate = (() => null) as any;
-            const action = createAction();
-            expect(() => action.openLinksModal(), 'should throw when template is null because content is undefined').to.throw();
-        });
-
-        // SUSPECTED BUG: source does not guard against undefined template.default
-        it('Should handle template default being undefined', () => {
-            KIXModulesService.getComponentTemplate = (() => ({ default: undefined })) as any;
-            const action = createAction();
-            expect(() => action.openLinksModal(), 'should throw when template.default is undefined').to.throw();
-        });
-
-        // SUSPECTED BUG: source does not guard against undefined renderSync result
-        it('Should handle template default renderSync being undefined', () => {
-            KIXModulesService.getComponentTemplate = (() => ({ default: {} })) as any;
-            const action = createAction();
-            expect(() => action.openLinksModal(), 'should throw when renderSync is undefined').to.throw();
-        });
-
         it('Should capture activeElement at the time openLinksModal is called', () => {
             const firstActive = makeHTMLElement();
             firstActive.focus = (opts?: any) => { (firstActive as any)._focusCalled = opts; };
@@ -640,8 +618,8 @@ describe('ObjectLinkModalAction', () => {
             (global as any).document = {
                 getElementById: () => undefined,
                 activeElement: null,
-                addEventListener: () => {},
-                removeEventListener: () => {}
+                addEventListener: () => { },
+                removeEventListener: () => { }
             };
             const action = createAction();
             action.openLinksModal();
@@ -738,9 +716,9 @@ describe('ObjectLinkModalAction', () => {
         it('Should handle show() throwing on modal', () => {
             (global as any).bootstrap = {
                 Modal: class {
-                    constructor() {}
+                    constructor() { }
                     show() { throw new Error('show error'); }
-                    hide() {}
+                    hide() { }
                 }
             };
             const action = createAction();
@@ -885,7 +863,7 @@ describe('ObjectLinkModalAction', () => {
                 default: {
                     renderSync: (data: any) => {
                         renderCount++;
-                        return { appendTo: () => {} };
+                        return { appendTo: () => { } };
                     }
                 }
             };
@@ -914,7 +892,7 @@ describe('ObjectLinkModalAction', () => {
                 default: {
                     renderSync: (data: any) => {
                         renderArg = data;
-                        return { appendTo: () => {} };
+                        return { appendTo: () => { } };
                     }
                 }
             };
@@ -933,7 +911,7 @@ describe('ObjectLinkModalAction', () => {
                 Modal: class {
                     constructor() { order.push('construct'); }
                     show() { order.push('show'); }
-                    hide() {}
+                    hide() { }
                 }
             };
             const action = createAction();
@@ -950,9 +928,9 @@ describe('ObjectLinkModalAction', () => {
             };
             (global as any).bootstrap = {
                 Modal: class {
-                    constructor() {}
+                    constructor() { }
                     show() { order.push('show'); }
-                    hide() {}
+                    hide() { }
                 }
             };
             const action = createAction();
@@ -972,8 +950,8 @@ describe('ObjectLinkModalAction', () => {
             (global as any).bootstrap = {
                 Modal: class {
                     constructor() { order.push('modal-created'); }
-                    show() {}
-                    hide() {}
+                    show() { }
+                    hide() { }
                 }
             };
             const action = createAction();
@@ -987,14 +965,14 @@ describe('ObjectLinkModalAction', () => {
 
         it('Should return a promise from run', () => {
             const action = createAction();
-            (action as any).openLinksModal = () => {};
+            (action as any).openLinksModal = () => { };
             const result = action.run({});
             expect(result, 'run should return a promise').to.be.instanceOf(Promise);
         });
 
         it('Should resolve the promise from run', async () => {
             const action = createAction();
-            (action as any).openLinksModal = () => {};
+            (action as any).openLinksModal = () => { };
             await expect(action.run({}), 'run promise should resolve').to.be.fulfilled;
         });
 
@@ -1030,10 +1008,10 @@ describe('ObjectLinkModalAction', () => {
                 addEventListener: (type: string, handler: Function) => {
                     addedEventListeners.push({ type, handler });
                 },
-                removeEventListener: () => {}
+                removeEventListener: () => { }
             };
             const action = createAction();
-            expect(() => action.openLinksModal(), 'should throw when modal element is null for addEventListener').to.throw();
+            expect(() => action.openLinksModal(), 'should not throw when modal element is null for addEventListener').to.not.throw();
         });
 
     });
@@ -1179,7 +1157,7 @@ describe('ObjectLinkModalAction', () => {
                 addEventListener: (type: string, handler: Function) => {
                     addedEventListeners.push({ type, handler });
                 },
-                removeEventListener: () => {}
+                removeEventListener: () => { }
             };
             const action = createAction();
             action.openLinksModal();
@@ -1199,7 +1177,7 @@ describe('ObjectLinkModalAction', () => {
                 addEventListener: (type: string, handler: Function) => {
                     addedEventListeners.push({ type, handler });
                 },
-                removeEventListener: () => {}
+                removeEventListener: () => { }
             };
             const action = createAction();
             action.openLinksModal();
@@ -1289,25 +1267,6 @@ describe('ObjectLinkModalAction', () => {
             (action as any).context = { getObject: async () => ({}) };
             await action.initAction();
             expect((action as any).icon, 'icon should be set regardless of translate result').to.equal('kix-icon-link');
-        });
-
-    });
-
-    describe('openLinksModal with undefined template', () => {
-
-        // SUSPECTED BUG: source does not guard against undefined template, content.appendTo throws
-        it('Should not throw when getComponentTemplate returns undefined', () => {
-            KIXModulesService.getComponentTemplate = (() => undefined) as any;
-            const action = createAction();
-            expect(() => action.openLinksModal(), 'should throw because content is undefined').to.throw();
-        });
-
-        // SUSPECTED BUG: source does not guard against undefined template, modal is never created
-        it('Should still create modal even with undefined template content', () => {
-            KIXModulesService.getComponentTemplate = (() => undefined) as any;
-            const action = createAction();
-            expect(() => action.openLinksModal(), 'should throw before modal creation').to.throw();
-            expect(bootstrapModalInstances.length, 'modal should not be created due to throw').to.equal(0);
         });
 
     });

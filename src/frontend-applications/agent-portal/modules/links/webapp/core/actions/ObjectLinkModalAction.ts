@@ -43,6 +43,11 @@ export class ObjectLinkModalAction extends AbstractAction {
         if (modalArea) {
             const focusOnCloseElement = document.activeElement;
             const template = KIXModulesService.getComponentTemplate('object-links-modal');
+            if (!template) {
+                console.error('ObjectLinkModalAction: Template "object-links-modal" nicht verfügbar');
+                return;
+            }
+
             const content = template?.default?.renderSync({});
             if (!content) {
                 console.error('ObjectLinkModalAction: Template "object-links-modal" nicht verfügbar');
@@ -66,7 +71,6 @@ export class ObjectLinkModalAction extends AbstractAction {
                 document.removeEventListener('keydown', handleEsc);
                 throw e;
             }
-
 
             const modalElement = document.getElementById('object-links-modal');
             if (!modalElement) {

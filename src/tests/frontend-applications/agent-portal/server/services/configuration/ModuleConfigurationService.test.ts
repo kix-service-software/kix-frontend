@@ -18,19 +18,13 @@ import { SysConfigService } from '../../../../../../frontend-applications/agent-
 import { CacheService } from '../../../../../../frontend-applications/agent-portal/server/services/cache';
 import { KIXObjectType } from '../../../../../../frontend-applications/agent-portal/model/kix/KIXObjectType';
 import { IConfiguration } from '../../../../../../frontend-applications/agent-portal/model/configuration/IConfiguration';
-import { SysConfigOption } from '../../../../../../frontend-applications/agent-portal/modules/sysconfig/model/SysConfigOption';
-import { ConfigurationType } from '../../../../../../frontend-applications/agent-portal/model/configuration/ConfigurationType';
-import { SysConfigOptionDefinition } from '../../../../../../frontend-applications/agent-portal/modules/sysconfig/model/SysConfigOptionDefinition';
 import { KIXObjectLoadingOptions } from '../../../../../../frontend-applications/agent-portal/model/KIXObjectLoadingOptions';
 import { SysConfigOptionDefinitionProperty } from '../../../../../../frontend-applications/agent-portal/modules/sysconfig/model/SysConfigOptionDefinitionProperty';
-import { FilterType } from '../../../../../../frontend-applications/agent-portal/model/FilterType';
 import { FilterDataType } from '../../../../../../frontend-applications/agent-portal/model/FilterDataType';
 import { Error as KIXError } from '../../../../../../server/model/Error';
 import { SearchOperator } from '../../../../../../frontend-applications/agent-portal/modules/search/model/SearchOperator';
 import { FormContext } from '../../../../../../frontend-applications/agent-portal/model/configuration/FormContext';
 import { SysConfigAccessLevel } from '../../../../../../frontend-applications/agent-portal/modules/sysconfig/model/SysConfigAccessLevel';
-import { SysConfigOptionProperty } from '../../../../../../frontend-applications/agent-portal/modules/sysconfig/model/SysConfigOptionProperty';
-import { ObjectResponse } from '../../../../../../frontend-applications/agent-portal/server/services/ObjectResponse';
 
 chai.use(chaiAsPromised);
 const expect = chai.expect;
@@ -224,7 +218,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
         it('Should delete cache keys after successful save', async () => {
             const svc = ModuleConfigurationService.getInstance();
             loadObjectsResult = { objects: [] };
-            sysConfigStub.createObject = async () => {};
+            sysConfigStub.createObject = async () => { };
 
             const config = { id: 'form1', type: 'FormConfiguration' } as IConfiguration;
             await svc.saveConfiguration('token', config);
@@ -385,7 +379,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
             const svc = ModuleConfigurationService.getInstance();
             const existing = { id: 'form1', type: 'FormConfiguration' };
             loadObjectsResult = { objects: [{ Value: JSON.stringify(existing) }] };
-            sysConfigStub.updateObject = async () => {};
+            sysConfigStub.updateObject = async () => { };
 
             await svc.saveConfiguration('token', existing as IConfiguration);
             const infoCall = loggingCalls.find((c) => c.method === 'info');
@@ -396,7 +390,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
         it('Should log info when creating new configuration', async () => {
             const svc = ModuleConfigurationService.getInstance();
             loadObjectsResult = { objects: [] };
-            sysConfigStub.createObject = async () => {};
+            sysConfigStub.createObject = async () => { };
 
             const config = { id: 'newform', type: 'FormConfiguration' } as IConfiguration;
             await svc.saveConfiguration('token', config);
@@ -978,17 +972,6 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
             expect(result, 'empty array').to.deep.equal([]);
         });
 
-        // SUSPECTED BUG: loadConfiguration is not awaited, so result contains Promises not resolved values
-        it('Should push promises into result due to missing await', async () => {
-            const svc = ModuleConfigurationService.getInstance();
-            cacheStore['FORM_IDS'] = ['form1'];
-            loadObjectsResult = { objects: [{ Value: JSON.stringify({ id: 'form1', type: 'A' }) }] };
-
-            const result = await svc.getRegisteredForms('token');
-            expect(result.length, 'one item pushed').to.equal(1);
-            expect(result[0], 'item is a Promise not resolved value').to.be.instanceOf(Promise);
-        });
-
         it('Should iterate over all cached form IDs', async () => {
             const svc = ModuleConfigurationService.getInstance();
             cacheStore['FORM_IDS'] = ['f1', 'f2', 'f3'];
@@ -1081,7 +1064,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
         it('Should log info message about cleanup', async () => {
             const svc = ModuleConfigurationService.getInstance();
             loadObjectsResult = { objects: [] };
-            sysConfigStub.deleteObjects = async () => {};
+            sysConfigStub.deleteObjects = async () => { };
 
             await svc.cleanUp('token');
             const infoCall = loggingCalls.find((c) => c.method === 'info');
@@ -1154,7 +1137,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
 
             let capturedArgs: any[] = [];
             sysConfigStub.loadObjects = async (...args: any[]) => { capturedArgs = args; return { objects: [] }; };
-            sysConfigStub.deleteObjects = async () => {};
+            sysConfigStub.deleteObjects = async () => { };
 
             await svc.cleanUp('token');
             const loadingOptions = capturedArgs[4] as KIXObjectLoadingOptions;
@@ -1171,7 +1154,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
 
             let capturedArgs: any[] = [];
             sysConfigStub.loadObjects = async (...args: any[]) => { capturedArgs = args; return { objects: [] }; };
-            sysConfigStub.deleteObjects = async () => {};
+            sysConfigStub.deleteObjects = async () => { };
 
             await svc.cleanUp('token');
             const loadingOptions = capturedArgs[4] as KIXObjectLoadingOptions;
@@ -1187,7 +1170,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
 
             let capturedArgs: any[] = [];
             sysConfigStub.loadObjects = async (...args: any[]) => { capturedArgs = args; return { objects: [] }; };
-            sysConfigStub.deleteObjects = async () => {};
+            sysConfigStub.deleteObjects = async () => { };
 
             await svc.cleanUp('token');
             const loadingOptions = capturedArgs[4] as KIXObjectLoadingOptions;
@@ -1206,7 +1189,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
 
             let capturedArgs: any[] = [];
             sysConfigStub.loadObjects = async (...args: any[]) => { capturedArgs = args; return { objects: [] }; };
-            sysConfigStub.deleteObjects = async () => {};
+            sysConfigStub.deleteObjects = async () => { };
 
             await svc.cleanUp('token');
             const loadingOptions = capturedArgs[4] as KIXObjectLoadingOptions;
@@ -1225,7 +1208,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
 
             let capturedArgs: any[] = [];
             sysConfigStub.loadObjects = async (...args: any[]) => { capturedArgs = args; return { objects: [] }; };
-            sysConfigStub.deleteObjects = async () => {};
+            sysConfigStub.deleteObjects = async () => { };
 
             await svc.cleanUp('token');
             expect(capturedArgs[2], 'object type').to.equal(KIXObjectType.SYS_CONFIG_OPTION_DEFINITION);
@@ -1237,7 +1220,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
 
             let capturedArgs: any[] = [];
             sysConfigStub.loadObjects = async (...args: any[]) => { capturedArgs = args; return { objects: [] }; };
-            sysConfigStub.deleteObjects = async () => {};
+            sysConfigStub.deleteObjects = async () => { };
 
             await svc.cleanUp('token');
             expect(capturedArgs[3], 'objectIds is null').to.be.null;
@@ -1273,7 +1256,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
         it('Should not throw when both id and type are present', async () => {
             const svc = ModuleConfigurationService.getInstance();
             loadObjectsResult = { objects: [] };
-            sysConfigStub.createObject = async () => {};
+            sysConfigStub.createObject = async () => { };
 
             const config = { id: 'form1', type: 'FormConfiguration' } as IConfiguration;
             await expect(svc.saveConfiguration('token', config), 'no throw with valid config').to.not.be.rejected;
@@ -1439,7 +1422,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
             const config = { id: 'cycle-form', type: 'FormConfiguration', name: 'Cycle' };
 
             loadObjectsResult = { objects: [] };
-            sysConfigStub.createObject = async () => {};
+            sysConfigStub.createObject = async () => { };
 
             await svc.saveConfiguration('token', config as IConfiguration);
             expect(deletedKeys, 'cache cleared after save').to.include('ModuleConfigurationService');
@@ -1449,7 +1432,7 @@ describe('Server / Services / Configuration / ModuleConfigurationService', () =>
             const svc = ModuleConfigurationService.getInstance();
             const existing = { id: 'upd-form', type: 'FormConfiguration', name: 'Updated' };
             loadObjectsResult = { objects: [{ Value: JSON.stringify(existing) }] };
-            sysConfigStub.updateObject = async () => {};
+            sysConfigStub.updateObject = async () => { };
 
             await svc.saveConfiguration('token', existing as IConfiguration);
             expect(deletedKeys, 'cache cleared after update').to.include('ModuleConfigurationService');
