@@ -1830,7 +1830,7 @@
 │  ├─ email: hello@matteocollina.com
 │  ├─ path: node_modules/avvio
 │  └─ licenseFile: node_modules/avvio/LICENSE
-├─ axios@1.20.0
+├─ axios@1.21.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/axios/axios
 │  ├─ publisher: Matt Zabriskie
@@ -2204,7 +2204,7 @@
 │  ├─ email: me@feedic.com
 │  ├─ path: node_modules/boolbase
 │  └─ licenseFile: node_modules/boolbase/README.md
-├─ bowser@2.14.1
+├─ bowser@2.15.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/bowser-js/bowser
 │  ├─ publisher: Dustin Diaz
@@ -3035,7 +3035,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.464
+├─ electron-to-chromium@1.5.465
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -4721,7 +4721,7 @@
 │  ├─ repository: https://github.com/postcss/postcss-selector-parser
 │  ├─ path: node_modules/postcss-selector-parser
 │  └─ licenseFile: node_modules/postcss-selector-parser/LICENSE-MIT
-├─ postcss@8.5.31
+├─ postcss@8.5.32
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss
 │  ├─ publisher: Andrey Sitnik
@@ -4735,7 +4735,7 @@
 │  ├─ email: bn@cs.stanford.edu
 │  ├─ path: node_modules/private
 │  └─ licenseFile: node_modules/private/LICENSE
-├─ probe-image-size@7.4.0
+├─ probe-image-size@7.5.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nodeca/probe-image-size
 │  ├─ path: node_modules/probe-image-size
@@ -4913,7 +4913,7 @@
 │  ├─ url: https://github.com/kriskowal
 │  ├─ path: node_modules/q
 │  └─ licenseFile: node_modules/q/LICENSE
-├─ qs@6.16.1
+├─ qs@6.17.0
 │  ├─ licenses: BSD-3-Clause
 │  ├─ repository: https://github.com/ljharb/qs
 │  ├─ path: node_modules/qs
@@ -5493,14 +5493,6 @@
 │  ├─ url: http://substack.net
 │  ├─ path: node_modules/stream-browserify
 │  └─ licenseFile: node_modules/stream-browserify/LICENSE
-├─ stream-parser@0.3.1
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/TooTallNate/node-stream-parser
-│  ├─ publisher: Nathan Rajlich
-│  ├─ email: nathan@tootallnate.net
-│  ├─ url: http://tootallnate.net
-│  ├─ path: node_modules/stream-parser
-│  └─ licenseFile: node_modules/stream-parser/LICENSE
 ├─ streamsearch@1.1.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/mscdex/streamsearch
