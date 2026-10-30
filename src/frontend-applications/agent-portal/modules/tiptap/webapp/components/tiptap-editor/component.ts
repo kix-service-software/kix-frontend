@@ -236,6 +236,22 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
             return;
         }
 
+        const editorConfig = await TiptapEditorService.getCKEditorConfiguration()
+            .catch(() => null);
+
+        const configuredFontFamily = String(
+            editorConfig?.defaultFontFamily || 'Arial'
+        ).trim();
+        const defaultFontFamily = configuredFontFamily || 'Arial';
+
+        const configuredFontSize = String(
+            editorConfig?.defaultFontSize ?? '12'
+        ).trim().replace(/px$/i, '').trim();
+        const defaultFontSize =
+            /^\d+(?:\.\d+)?$/.test(configuredFontSize) && Number(configuredFontSize) > 0
+                ? configuredFontSize
+                : '12';
+
         const comp = this;
         (window as any).__currentEditor = (): any => comp.editor;
 
@@ -303,7 +319,11 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
                     : preparedHtml;
 
             let sanitizedHtml =
-                sanitizeKixPlaceholderTextStyles(finalHtml);
+                sanitizeKixPlaceholderTextStyles(
+                    finalHtml,
+                    defaultFontFamily,
+                    defaultFontSize,
+                );
 
             if (isJobContext()) {
                 sanitizedHtml =
@@ -423,7 +443,11 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
                 editable: !comp.readOnly,
                 editorProps: {
                     transformPastedHTML: (html: string): string =>
-                        sanitizeKixPlaceholderTextStyles(html),
+                        sanitizeKixPlaceholderTextStyles(
+                            html,
+                            defaultFontFamily,
+                            defaultFontSize,
+                        ),
 
                     attributes: {
                         class: 'tiptap-editor-body',
@@ -860,11 +884,28 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
             this.editor = createEditor(fixed, 'E2');
         }
 
+        const editorDom = this.editor?.view?.dom as HTMLElement | undefined;
+        if (editorDom) {
+            editorDom.style.fontFamily = defaultFontFamily;
+            editorDom.style.fontSize = `${defaultFontSize}px`;
+        }
+
         removeEmptyQuotedParagraphs(this.editor);
         updateQuotedReplyClass(this.editor);
 
+        this.editor.storage.lastFontFamily =
+            this.editor.storage.lastFontFamily || defaultFontFamily;
+        this.editor.storage.lastFontSize =
+            this.editor.storage.lastFontSize || defaultFontSize;
         this.editor.storage.lastFontColor = null;
         this.editor.storage.__userSetColor = false;
+
+        if (
+            !isSelectionInsideQuotedContent(this.editor) &&
+            isEmptySelectionTextblock(this.editor.state)
+        ) {
+            applyDefaultsIntoEmptyBlock(this.editor);
+        }
 
         this.tableBubbleMenu = createTableBubbleMenu(this.editor, tableBubbleMenu);
 
@@ -906,9 +947,6 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
 
         const editor = this.editor;
         TiptapEditorService.getInstance().setActiveEditor(editor);
-
-        const defaultFontFamily = 'Arial';
-        const defaultFontSize = '14';
 
         (editor as any).__kixSyncLastTypographyFromSelection = (): void =>
             syncLastTypographyFromSelection(editor, defaultFontFamily, defaultFontSize);
@@ -1053,7 +1091,11 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
             applyDefaultsIntoEmptyBlock(editor);
         });
 
-        this.toolbar = createToolbar(this.editor);
+        this.toolbar = createToolbar(
+            this.editor,
+            defaultFontFamily,
+            defaultFontSize,
+        );
 
         const toolbarControlSelector = [
             'button',
@@ -1449,7 +1491,12 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
         mountElement.appendChild(this.tableBubbleMenu);
         mountElement.appendChild(wrapper);
 
-        installEmptyDocDefaultReset(editor, this.toolbar);
+        installEmptyDocDefaultReset(
+            editor,
+            this.toolbar,
+            defaultFontFamily,
+            defaultFontSize,
+        );
 
         const saveRaw = (): void => {
             if (!this.editor) return;

@@ -565,6 +565,8 @@ function sanitizeKixPlaceholderRange(
     from: number,
     to: number,
     placeholder: string,
+    defaultFontFamily: string,
+    defaultFontSize: string,
 ): void {
     const index = getKixPlaceholderTextIndex(root);
     const start = resolveKixPlaceholderPosition(index.nodes, from, false);
@@ -608,11 +610,9 @@ function sanitizeKixPlaceholderRange(
     replacement.textContent = placeholder;
 
     replacement.style.fontFamily =
-        typography.fontFamily || 'Arial';
-
-    if (typography.fontSize) {
-        replacement.style.fontSize = typography.fontSize;
-    }
+        typography.fontFamily || defaultFontFamily;
+    replacement.style.fontSize =
+        typography.fontSize || `${defaultFontSize}px`;
 
     if (typography.color) {
         replacement.style.color = typography.color;
@@ -627,7 +627,11 @@ function sanitizeKixPlaceholderRange(
     root.normalize();
 }
 
-function sanitizeKixPlaceholdersInBlock(root: HTMLElement): void {
+function sanitizeKixPlaceholdersInBlock(
+    root: HTMLElement,
+    defaultFontFamily: string,
+    defaultFontSize: string,
+): void {
     const index = getKixPlaceholderTextIndex(root);
     const pattern = /<KIX_[^<>\s]+>/gi;
     const matches: Array<{ from: number; to: number; value: string }> = [];
@@ -650,11 +654,17 @@ function sanitizeKixPlaceholdersInBlock(root: HTMLElement): void {
                 placeholderMatch.from,
                 placeholderMatch.to,
                 placeholderMatch.value,
+                defaultFontFamily,
+                defaultFontSize,
             );
         });
 }
 
-export function sanitizeKixPlaceholderTextStyles(html: string): string {
+export function sanitizeKixPlaceholderTextStyles(
+    html: string,
+    defaultFontFamily = 'Arial',
+    defaultFontSize = '12',
+): string {
     if (!html || !/KIX_/i.test(html)) {
         return html;
     }
@@ -670,9 +680,13 @@ export function sanitizeKixPlaceholderTextStyles(html: string): string {
             container.querySelectorAll<HTMLElement>(blockSelector),
         ).filter((block) => !block.querySelector(blockSelector));
 
-        (blocks.length ? blocks : [container]).forEach(
-            sanitizeKixPlaceholdersInBlock,
-        );
+        (blocks.length ? blocks : [container]).forEach((block) => {
+            sanitizeKixPlaceholdersInBlock(
+                block,
+                defaultFontFamily,
+                defaultFontSize,
+            );
+        });
 
         return container.innerHTML;
     } catch {
@@ -1172,7 +1186,7 @@ export function shouldWriteColorIntoStoredMarks(ed: any, tsMark: any): boolean {
 export function syncLastTypographyFromSelection(
     ed: any,
     defaultFontFamily = 'Arial',
-    defaultFontSize = '14',
+    defaultFontSize = '12',
 ): void {
     if (!ed) return;
 
@@ -1263,10 +1277,14 @@ export function applyDefaultsIntoEmptyBlock(ed: any): void {
     chain.run();
 }
 
-export function setPlainTypingDefaults(ed: any): void {
+export function setPlainTypingDefaults(
+    ed: any,
+    defaultFontFamily = 'Arial',
+    defaultFontSize = '12',
+): void {
     const { state, view } = ed;
-    const wantFamily = 'Arial';
-    const wantSize = '14';
+    const wantFamily = defaultFontFamily;
+    const wantSize = defaultFontSize;
     const m = state.schema.marks as any;
 
     const stored: any[] = [];
@@ -1289,7 +1307,12 @@ export function setPlainTypingDefaults(ed: any): void {
     ed.storage.lastStrike = false;
 }
 
-export function installEmptyDocDefaultReset(ed: any, toolbarEl: HTMLElement): void {
+export function installEmptyDocDefaultReset(
+    ed: any,
+    toolbarEl: HTMLElement,
+    defaultFontFamily = 'Arial',
+    defaultFontSize = '12',
+): void {
     const isOnlyEmptyParagraph = (): boolean => {
         const doc = ed.state.doc;
         return (
@@ -1305,19 +1328,23 @@ export function installEmptyDocDefaultReset(ed: any, toolbarEl: HTMLElement): vo
 
         const fontBtn = toolbarEl.querySelector('.tiptap-font-dropdown-button') as HTMLElement | null;
         if (fontBtn?.childNodes?.[0]) {
-            (fontBtn.childNodes[0] as any).textContent = 'Arial';
+            (fontBtn.childNodes[0] as any).textContent = defaultFontFamily;
         }
 
         const sizeBtn = toolbarEl.querySelector('.tiptap-fontsize-dropdown-button') as HTMLElement | null;
         if (sizeBtn?.childNodes?.[0]) {
-            (sizeBtn.childNodes[0] as any).textContent = '14px';
+            (sizeBtn.childNodes[0] as any).textContent = `${defaultFontSize}px`;
         }
     };
 
     const ensureDefaultsIfEmpty = (): void => {
         if (!isOnlyEmptyParagraph()) return;
 
-        setPlainTypingDefaults(ed);
+        setPlainTypingDefaults(
+            ed,
+            defaultFontFamily,
+            defaultFontSize,
+        );
         setToolbarUIToDefaults();
 
         try {
