@@ -24,4 +24,8 @@ export class TiptapEditorConfiguration implements IConfiguration {
 
     public placeholder = 'Start writing your ticket...';
 
+    public defaultFontFamily = 'Arial';
+
+    public defaultFontSize = 12;
+
 }

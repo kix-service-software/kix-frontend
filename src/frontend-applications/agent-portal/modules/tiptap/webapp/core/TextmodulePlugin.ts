@@ -46,7 +46,7 @@ function ensureHtml(text: string): string {
 }
 
 const defaultFontFamily = 'Arial';
-const defaultFontSize = '14px';
+const defaultFontSize = '12px';
 
 function extractCss(style: string, prop: string): string | null {
     const m = (style || '').match(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`, 'i'));

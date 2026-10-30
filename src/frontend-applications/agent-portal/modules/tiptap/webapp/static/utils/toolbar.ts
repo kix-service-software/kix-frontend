@@ -9,7 +9,12 @@
 
 const { addFindReplace } = require('./findReplaceModule');
 const { createSpecialCharsDropdown } = require('./specialCharacters');
-export function createToolbar(editor: any): HTMLDivElement {
+export function createToolbar(
+    editor: any,
+    defaultFontFamily: string = 'Arial',
+    defaultFontSize: string = '12',
+): HTMLDivElement {
+    const defaultFontSizeLabel = `${defaultFontSize}px`;
     const toolbar: HTMLDivElement = document.createElement('div');
     toolbar.className = 'tiptap-toolbar';
 
@@ -95,9 +100,9 @@ export function createToolbar(editor: any): HTMLDivElement {
 
         const ts = editor.getAttributes('textStyle') || {};
         const currentFont =
-            ts.fontFamily ?? editor.storage.lastFontFamily ?? 'Arial';
+            ts.fontFamily ?? editor.storage.lastFontFamily ?? defaultFontFamily;
         const currentSize =
-            ts.fontSize ?? editor.storage.lastFontSize ?? null;
+            ts.fontSize ?? editor.storage.lastFontSize ?? defaultFontSize;
         const currentColor =
             ts.color ?? editor.storage.lastFontColor ?? null;
 
@@ -757,6 +762,7 @@ export function createToolbar(editor: any): HTMLDivElement {
 
     // === Font Dropdown ===
     const fontFamilies = [
+        defaultFontFamily,
         'Arial',
         'Verdana',
         'Trebuchet MS',
@@ -767,10 +773,12 @@ export function createToolbar(editor: any): HTMLDivElement {
         'Tahoma',
         'Palatino Linotype',
         'Impact'
-    ];
+    ].filter((font, index, values) =>
+        !!font && values.indexOf(font) === index
+    );
 
     const fontDropdown = createDropdown(
-        'Arial',
+        defaultFontFamily,
         fontFamilies.map((font) => ({
             label: font,
             fontFamily: font,
@@ -789,7 +797,7 @@ export function createToolbar(editor: any): HTMLDivElement {
 
     function updateFontFamilyButtonLabel(): void {
         const ts = editor.getAttributes('textStyle') || {};
-        const currentFont = ts.fontFamily ?? editor.storage.lastFontFamily ?? 'Arial';
+        const currentFont = ts.fontFamily ?? editor.storage.lastFontFamily ?? defaultFontFamily;
 
         if (fontButton && fontButton.childNodes[0]) {
             (fontButton.childNodes[0] as any).textContent = currentFont;
@@ -805,7 +813,7 @@ export function createToolbar(editor: any): HTMLDivElement {
 
     // === Font Size ===
     const fontSizes = [
-        { label: 'Default', size: null, previewSize: '14px', buttonLabel: '14px' },
+        { label: 'Default', size: null, previewSize: defaultFontSizeLabel, buttonLabel: defaultFontSizeLabel },
         { label: '10px', size: '10', previewSize: '10px', buttonLabel: '10px' },
         { label: '12px', size: '12', previewSize: '12px', buttonLabel: '12px' },
         { label: '14px', size: '14', previewSize: '14px', buttonLabel: '14px' },
@@ -821,7 +829,7 @@ export function createToolbar(editor: any): HTMLDivElement {
     ];
 
     const fontSizeDropdown = createDropdown(
-        '14px',
+        defaultFontSizeLabel,
         fontSizes.map(({ label, size, previewSize, buttonLabel }) => ({
             label,
             buttonLabel,
@@ -832,11 +840,9 @@ export function createToolbar(editor: any): HTMLDivElement {
                 lineHeight: '1.15',
             },
             action: (): void => {
-                if (size === null) {
-                    editor.chain().focus().unsetFontSize().run();
-                } else {
-                    editor.chain().focus().setFontSize(size).run();
-                }
+                const nextSize = size ?? defaultFontSize;
+                editor.chain().focus().setFontSize(nextSize).run();
+                editor.storage.lastFontSize = nextSize;
                 updateFontSizeButtonLabel();
             },
         })),
@@ -853,9 +859,10 @@ export function createToolbar(editor: any): HTMLDivElement {
         if (!labelSpan) return;
 
         const ts = editor.getAttributes('textStyle') || {};
-        const fontSizeAttr = ts.fontSize ?? null;
+        const fontSizeAttr =
+            ts.fontSize ?? editor.storage.lastFontSize ?? defaultFontSize;
 
-        let label = '14px';
+        let label = defaultFontSizeLabel;
         if (fontSizeAttr) {
             const matched = fontSizes.find((f) => f.size === String(fontSizeAttr));
             label = matched?.label || `${fontSizeAttr}px`;
@@ -878,7 +885,7 @@ export function createToolbar(editor: any): HTMLDivElement {
         const isStrike = editor.isActive('strike');
 
         const ts = editor.getAttributes('textStyle') || {};
-        const currentFont = ts.fontFamily ?? editor.storage.lastFontFamily ?? 'Arial';
+        const currentFont = ts.fontFamily ?? editor.storage.lastFontFamily ?? defaultFontFamily;
         const currentColor = ts.color ?? editor.storage.lastFontColor ?? null;
 
         if (isBold) chain = chain.setMark('bold');
@@ -1021,8 +1028,8 @@ export function createToolbar(editor: any): HTMLDivElement {
             {
                 label: 'Insert Table',
                 action: (): void => {
-                    const lastFont = editor.storage.lastFontFamily || 'Arial';
-                    const lastSize = editor.storage.lastFontSize || null;
+                    const lastFont = editor.storage.lastFontFamily || defaultFontFamily;
+                    const lastSize = editor.storage.lastFontSize || defaultFontSize;
                     const lastColor = editor.storage.lastFontColor || null;
 
                     editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
@@ -1780,8 +1787,8 @@ export function createToolbar(editor: any): HTMLDivElement {
 
             const { state, view } = editor;
 
-            const wantFamily = 'Arial';
-            const wantSize = '14';
+            const wantFamily = defaultFontFamily;
+            const wantSize = defaultFontSize;
             const wantColor = defaultTextColor;
 
             try {
@@ -1877,8 +1884,10 @@ export function createToolbar(editor: any): HTMLDivElement {
             const { from, to } = state.selection;
             const tr = state.tr;
 
-            const currentFont = editor.getAttributes('fontFamily')?.fontFamily || 'Arial';
-            const currentSize = editor.getAttributes('fontSize')?.fontSize;
+            const currentFont =
+                editor.getAttributes('fontFamily')?.fontFamily || defaultFontFamily;
+            const currentSize =
+                editor.getAttributes('fontSize')?.fontSize || defaultFontSize;
             const currentColor = editor.getAttributes('color')?.color;
             const storedMarks = [];
 
