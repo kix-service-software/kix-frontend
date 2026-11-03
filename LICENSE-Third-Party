@@ -2155,7 +2155,7 @@
 │  ├─ repository: https://github.com/juliangruber/balanced-match
 │  ├─ path: node_modules/balanced-match
 │  └─ licenseFile: node_modules/balanced-match/LICENSE.md
-├─ bare-addon-resolve@1.11.0
+├─ bare-addon-resolve@1.11.1
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/holepunchto/bare-addon-resolve
 │  ├─ publisher: Holepunch
