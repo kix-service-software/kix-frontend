@@ -29,6 +29,8 @@ import { BrowserUtil } from '../../../../base-components/webapp/core/BrowserUtil
 class Component extends AbstractMarkoComponent<ComponentState> {
 
     private modules: IKIXModuleExtension[];
+    private focusListener: EventListener;
+    private focusTimeout: ReturnType<typeof setTimeout>;
 
     public onCreate(input: any): void {
         super.onCreate(input, 'BASE-TEMPLATE');
@@ -64,16 +66,51 @@ class Component extends AbstractMarkoComponent<ComponentState> {
         console.debug(`mount base template: ${end - start} ms.`);
         console.groupEnd();
 
-        // scroll element into view if needed and focused by tab
-        document.addEventListener('focusin', (event) => {
+        // scroll element into view if needed and focused
+        this.focusListener = (event): void => {
             if (event?.target instanceof HTMLElement && event.target.matches(':focus-visible')) {
-                BrowserUtil.scrollIntoViewIfNeeded(event.target, { inline: 'start' });
+                // ignore some elements
+                // they could be to large (click target (cursor) will maybe be moved out of sight)
+                // also they have some sort of "scroll handling on focus" by browser (cursor position)
+                if (event.target.matches('div[role="textbox"],textarea')) {
+                    return;
+                }
+                // wait to prevent unnecessary scrolling (last focused element should win)
+                if (this.focusTimeout) {
+                    clearTimeout(this.focusTimeout);
+                    this.focusTimeout = undefined;
+                }
+                let timeout = 25;
+                // wait a little longer for "old" dropdowns, because our positioning for the "expanded list"
+                // (setDropdownStyle) will interfere with the scrolling and the focused element
+                // could be not in sight anymore after scrolling
+                // (probably because of the repositioning because of the scrolling itself (this.reposition))
+                if (event.target.id?.match(/^form-list-/)) {
+                    timeout = 125;
+                }
+                this.focusTimeout = setTimeout(() => {
+                    if (
+                        event.target instanceof HTMLElement &&
+                        event.target.matches(':focus-visible') &&
+                        event.target.isConnected
+                    ) {
+                        BrowserUtil.scrollIntoViewIfNeeded(event.target, { inline: 'start', block: 'start' });
+                    }
+                }, timeout);
             }
-        });
+        };
+        document.addEventListener('focusin', this.focusListener, false);
     }
 
     public onDestroy(): void {
         super.onDestroy();
+        if (this.focusTimeout) {
+            clearTimeout(this.focusTimeout);
+            this.focusTimeout = undefined;
+        }
+        if (this.focusListener) {
+            document.removeEventListener('focusin', this.focusListener, false);
+        }
     }
 
     private registerListener(): void {

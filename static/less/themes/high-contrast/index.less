@@ -15,7 +15,9 @@
 
     --ticket-closed-color: 117, 117, 117;
 
-    --focus-outline: 4px solid @tertiary-0;
+    --focus-width: 3px;
+    --focus-color: var(--tertiary-0, 270, 30, 36);
+    --focus-color-alternative: var(--tertiary-0, 270, 30, 36);
 
     @import "./bootstrap.less";
     .high-contrast-bootstrap();
@@ -30,7 +32,7 @@
     a:visited,
     a:hover,
     a:active {
-        color: @kix-black;
+        color: @primary-0;
     }
 
     .overlay-icon {
@@ -40,6 +42,11 @@
     .tree-list .tree-node:hover:not(.active):not(.active-parent):not(.show-as-invalid)>.node-value {
         background-color: @primary-2;
         color: @secondary-6;
+    }
+
+    .form-list-tree .tree-node.show-as-invalid > .node-value {
+        background-color: @secondary-5;
+        color: @secondary-0;
     }
 
     footer>div {
@@ -94,12 +101,18 @@
         }
     }
 
-    .selected-nodes>.selected-node {
-        background-color: @secondary-5;
-        color: @kix-black;
+    .form-list {
+        >.form-list-input-container {
+            .selected-nodes>.selected-node {
+                background-color: @secondary-5;
+                color: @kix-black;
+                border: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
 
-        .selected-node-remove {
-            color: @kix-black;
+                .selected-node-remove {
+                    color: @kix-black;
+                    font-size: 1rem;
+                }
+            }
         }
     }
 
@@ -227,12 +240,8 @@
     }
 }
 
-[data-bs-theme=kix] {
-    .kix-default-colors();
-}
-
 [data-bs-theme=high-contrast] {
-    .high-contrast()
+    .high-contrast();
 }
 
 @media (prefers-contrast: more) {

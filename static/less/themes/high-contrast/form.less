@@ -46,18 +46,17 @@ form-check-input checkbox-input {
     border-color: @kix-black;
 }
 
-input[type=date],
-input[type=time] {
-    &.form-control {
-        &:focus,
-        &:focus-visible {
-            outline-offset: -.3rem;
+.dropdown {
+    .select-input-row {
+        >.form-control {
+            &.readonly {
+                ul li.list-group-item{
+                    border-color: @secondary-0 !important;
+                    &:hover {
+                        color: @secondary-7;
+                    }
+                }
+            }
         }
-    }
-}
-
-.tiptap-editor {
-    .ProseMirror-focused {
-        outline-offset: -.3rem;
     }
 }

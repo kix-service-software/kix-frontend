@@ -304,7 +304,7 @@
                             &:hover,
                             &:focus-visible {
                                 background-color: @primary-4;
-                                outline: 0;
+                                outline: 0 !important;
 
                                 &.fist-column-fixed {
                                     >:first-child:not(.check) {
@@ -335,7 +335,7 @@
                     &:focus-visible:not(.opened) {
                         background-color: @secondary-3;
                         border-color: @secondary-2;
-                        outline: 0;
+                        outline: 0 !important;
 
                         &:not(.spacer-rows):not(.empty-row) {
                             >td:not(.toggle):not(.column-spacer) {
@@ -424,10 +424,6 @@
                                 color: @secondary-0;
                                 vertical-align: middle;
                             }
-
-                            &:focus-visible {
-                                outline-offset: -3px;
-                            }
                         }
                     }
 
@@ -445,7 +441,7 @@
                             }
                         }
 
-                        >div>div:not(.label-list-cell),
+                        >div>div:not(.label-list-cell, .label-item-container),
                         >a>div {
                             display: grid;
                             align-content: center;
@@ -549,7 +545,6 @@
                                 border-bottom-right-radius: @border-radius;
                                 position: relative;
                                 box-sizing: border-box;
-                                max-height: 64rem;
                                 overflow: auto;
 
                                 .row-toggle-content {
@@ -589,7 +584,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: ~"color-mix(in srgb, @{secondary-6} 70%, transparent)";
+            background:~"color-mix(in srgb, @{secondary-6} 70%, transparent)";
             // background: ~"color-mix(in srgb, @{secondary-4} 70%, transparent)";
             z-index: 20;
             text-align: center;

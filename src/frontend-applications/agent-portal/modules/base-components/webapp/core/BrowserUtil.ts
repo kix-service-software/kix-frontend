@@ -24,8 +24,6 @@ import { PersonalSettingsProperty } from '../../../user/model/PersonalSettingsPr
 import { WindowListener } from './WindowListener';
 import { ToastUtil } from '../../../toast/webapp/core/ToastUtil';
 import { RoutingService } from './RoutingService';
-import { SysConfigService } from '../../../sysconfig/webapp/core/SysConfigService';
-import { DefaultColorConfiguration } from '../../../../model/configuration/DefaultColorConfiguration';
 import { ModalSettings } from '../../../toast/model/ModalSettings';
 import { ClientStorageService } from './ClientStorageService';
 
@@ -198,7 +196,7 @@ export class BrowserUtil {
     public static getBrowserFontsize(): number {
         const browserFontSizeSetting = getComputedStyle(document.getElementsByTagName('body')[0])
             .getPropertyValue('font-size');
-        return Number(browserFontSizeSetting.replace('px', ''));
+        return Number(browserFontSizeSetting.replace('px', '')) || 14;
     }
 
     public static round(value: number, step: number = 0.5): number {
@@ -343,15 +341,17 @@ export class BrowserUtil {
         return json;
     }
 
-    public static formatJSON(json: any): string {
+    public static formatJSON(json: any, skipHtmlEscape: boolean = false): string {
         if (typeof json !== 'string') {
             json = this.stringifyJSON(json);
         }
 
-        json = json
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
+        if (!skipHtmlEscape) {
+            json = json
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
 
         const regex = /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g;
         json = json.replace(regex, (match) => {

@@ -130,13 +130,18 @@ export class AgentPortalService {
         return isPreferenceSet || isPrefersContrast;
     }
 
-    public static async setHighContrast(active: boolean): Promise<void> {
-        await AgentService.getInstance().setPreferences([
-            [PersonalSettingsProperty.HIGH_CONTRAST, active]
-        ]).catch(() => null);
-
+    public static async setHighContrast(active: boolean, noUpdate: boolean = false): Promise<void> {
+        if (!noUpdate) {
+            await AgentService.getInstance().setPreferences([
+                [PersonalSettingsProperty.HIGH_CONTRAST, active]
+            ]).catch(() => null);
+        }
         const htmlTag = document.documentElement;
         htmlTag.dataset.bsTheme = active ? 'high-contrast' : 'kix';
+
+        if (!active) {
+            ClientStorageService.deleteState('login-high-contrast');
+        }
     }
 
 }
