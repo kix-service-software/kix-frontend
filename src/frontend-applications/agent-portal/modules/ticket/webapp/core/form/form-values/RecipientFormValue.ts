@@ -175,9 +175,8 @@ export class RecipientFormValue extends SelectObjectFormValue<any> {
 
     protected async doLoadSelectedValues(): Promise<void> {
         let selectedNodes: TreeNode[] = [];
-        const valueDefined = typeof this.value !== 'undefined' && this.value !== null && this.value.length;
 
-        if (valueDefined && this.treeHandler) {
+        if (this.hasSelectableValue() && this.treeHandler) {
             const emailValues: [Contact[], string[], string[]] = await this.getEmailValues(this.value);
 
             if (emailValues[0]?.length) {
@@ -188,12 +187,13 @@ export class RecipientFormValue extends SelectObjectFormValue<any> {
                 selectedNodes = await this.addEmailAddressNodes(emailValues[1], selectedNodes);
             }
 
-            const placeholderNodes = emailValues[2].map((n) => new TreeNode(n, n, 'kix-icon-man-bubble'));
+            const placeholderNodes = (emailValues[2] ?? [])
+                .map((n) => new TreeNode(n, n, 'kix-icon-man-bubble'));
             selectedNodes = [...selectedNodes, ...placeholderNodes];
 
             selectedNodes = selectedNodes.filter((n, index) => {
                 const findIndex = selectedNodes.findIndex(
-                    (v) => v.id.toString().toLocaleLowerCase() === n.id.toString().toLocaleLowerCase()
+                    (v) => v.id?.toString().toLocaleLowerCase() === n.id?.toString().toLocaleLowerCase()
                 );
                 return findIndex === index;
             });
@@ -204,6 +204,23 @@ export class RecipientFormValue extends SelectObjectFormValue<any> {
         }
 
         this.selectedNodes = await this.prepareOverlayIcons(selectedNodes);
+    }
+
+    /**
+     * Determines whether the current value can be resolved into recipient nodes.
+     *
+     * null, undefined, empty arrays and empty strings mean "nothing selected".
+     * Scalar values (e.g. a single contact id) have no length property and must
+     * not be mistaken for an empty selection.
+     */
+    private hasSelectableValue(): boolean {
+        const value: unknown = this.value;
+
+        if (value === undefined || value === null || value === '') {
+            return false;
+        }
+
+        return Array.isArray(value) ? value.length > 0 : true;
     }
 
     protected async searchObjects(): Promise<Contact[]> {

@@ -184,10 +184,16 @@ export class TicketObjectFormValueMapper extends ObjectFormValueMapper<Ticket> {
     public rememberFieldOrderByLayout(): void {
         super.rememberFieldOrderByLayout();
 
+        const findByProperty = (property: string): number =>
+            this.formFieldOrder.findIndex((o) => o.fieldProperty === property);
+
+        const channelIndex = findByProperty(ArticleProperty.CHANNEL_ID);
+        // Resolve the element once: every splice below shifts the indices.
+        const channelElement: FormConfigurationObject | undefined =
+            channelIndex !== -1 ? this.formFieldOrder[channelIndex] : undefined;
+
         // make sure children position is after parent
-        const channelIndex = this.formFieldOrder.findIndex((o) => o.fieldProperty === ArticleProperty.CHANNEL_ID);
         if (channelIndex !== -1) {
-            const channelElement = this.formFieldOrder[channelIndex];
             const orderElements: FormConfigurationObject[] = [];
             [
                 ArticleProperty.CUSTOMER_VISIBLE,
@@ -199,7 +205,7 @@ export class TicketObjectFormValueMapper extends ObjectFormValueMapper<Ticket> {
                 ArticleProperty.BODY,
                 ArticleProperty.ATTACHMENTS
             ].forEach((p) => {
-                const propIndex = this.formFieldOrder.findIndex((o) => o.fieldProperty === p);
+                const propIndex = findByProperty(p);
                 if (propIndex !== -1) {
                     const propOrderElement = this.formFieldOrder.splice(propIndex, 1);
                     orderElements.push(...propOrderElement);
@@ -212,24 +218,30 @@ export class TicketObjectFormValueMapper extends ObjectFormValueMapper<Ticket> {
                     ));
                 }
             });
-            this.formFieldOrder.splice(channelIndex + 1, 0, ...orderElements);
+            // re-resolve: the removals above may have moved CHANNEL_ID
+            this.formFieldOrder.splice(findByProperty(ArticleProperty.CHANNEL_ID) + 1, 0, ...orderElements);
         }
 
-        const stateIndex = this.formFieldOrder.findIndex((o) => o.fieldProperty === TicketProperty.STATE_ID);
-        if (stateIndex !== -1) {
-            const propIndex = this.formFieldOrder.findIndex((o) => o.fieldProperty === TicketProperty.PENDING_TIME);
-            if (propIndex !== -1) {
-                const propOrderElement = this.formFieldOrder.splice(propIndex, 1);
-                this.formFieldOrder.splice(stateIndex + 1, 0, ...propOrderElement);
-            } else {
-                const channelElement = this.formFieldOrder[channelIndex];
-                this.formFieldOrder.splice(stateIndex + 1, 0, new FormConfigurationObject(
+        const stateIndex = findByProperty(TicketProperty.STATE_ID);
+        if (stateIndex === -1) {
+            return;
+        }
+
+        const stateElement: FormConfigurationObject | undefined = this.formFieldOrder[stateIndex];
+        const pendingIndex = findByProperty(TicketProperty.PENDING_TIME);
+
+        if (pendingIndex !== -1) {
+            const propOrderElement = this.formFieldOrder.splice(pendingIndex, 1);
+            // re-resolve: the removal above may have moved STATE_ID
+            this.formFieldOrder.splice(findByProperty(TicketProperty.STATE_ID) + 1, 0, ...propOrderElement);
+        } else {
+            this.formFieldOrder.splice(findByProperty(TicketProperty.STATE_ID) + 1, 0,
+                new FormConfigurationObject(
                     null,
-                    channelElement?.pageId,
-                    channelElement?.groupId,
+                    channelElement?.pageId ?? stateElement?.pageId,
+                    channelElement?.groupId ?? stateElement?.groupId,
                     null, TicketProperty.PENDING_TIME
                 ));
-            }
         }
     }
 
