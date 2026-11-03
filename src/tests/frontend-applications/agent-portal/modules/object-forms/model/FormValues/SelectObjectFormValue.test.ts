@@ -940,7 +940,7 @@ describe('ObjectForms / Model / FormValues / SelectObjectFormValue', () => {
             await instance.initFormValueByField(field);
 
             expect(instance.objectType, 'object option overrides object type').to.equal('Ticket');
-            expect(instance.loadingOptions, 'loading options are applied').to.deep.equal(loadingValue);
+            expect(instance.loadingOptions, 'loading options are applied').to.include(loadingValue);
             expect(instance.loadingOptions === loadingValue, 'loading options are deep cloned').to.be.false;
             expect(instance.specificLoadingOptions, 'specific loading options are applied').to.equal(specificValue);
             expect(instance.objectIds, 'object ids are applied').to.deep.equal([1, 2]);

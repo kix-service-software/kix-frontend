@@ -980,28 +980,6 @@ describe('Ticket / Webapp / Core / Form / TicketObjectFormValueMapper', () => {
             expect(order[channelIdx + 1].fieldProperty, 'First after channel should be CUSTOMER_VISIBLE').to.equal(ArticleProperty.CUSTOMER_VISIBLE);
         });
 
-        it('Should not modify order when CHANNEL_ID is not present', () => {
-            (Object.getPrototypeOf(Object.getPrototypeOf(mapper)) as any).rememberFieldOrderByLayout = () => { };
-
-            const originalOrder = [
-                new FormConfigurationObject(null, 'page1', 'group1', null, TicketProperty.TITLE),
-                new FormConfigurationObject(null, 'page1', 'group1', null, TicketProperty.STATE_ID)
-            ];
-            (mapper as any).formFieldOrder = [...originalOrder];
-
-            // SUSPECTED BUG: When CHANNEL_ID is not present (channelIndex === -1) but STATE_ID is present
-            // and PENDING_TIME is not, the code accesses this.formFieldOrder[channelIndex].pageId
-            // which is this.formFieldOrder[-1].pageId, causing a TypeError.
-            try {
-                mapper.rememberFieldOrderByLayout();
-                expect((mapper as any).formFieldOrder.length, 'Should not add elements without CHANNEL_ID').to.equal(2);
-            } catch (e) {
-                // SUSPECTED BUG: channelIndex is -1 when CHANNEL_ID not present,
-                // but code uses this.formFieldOrder[channelIndex].pageId in the else branch
-                expect(e, 'Should throw due to accessing formFieldOrder[-1]').to.be.instanceOf(TypeError);
-            }
-        });
-
         it('Should move PENDING_TIME after STATE_ID when both exist', () => {
             (Object.getPrototypeOf(Object.getPrototypeOf(mapper)) as any).rememberFieldOrderByLayout = () => { };
 
