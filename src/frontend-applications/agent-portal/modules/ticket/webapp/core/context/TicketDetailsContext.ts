@@ -102,6 +102,9 @@ export class TicketDetailsContext extends Context {
         }
 
         this.handleMissingObjectTimeout = setTimeout(async () => {
+            // SUSPECTED BUG: the 500ms callback awaits the configuration promise without a
+            // .catch(), so a rejection becomes an unhandled rejection and the context switch
+            // + overlay never run.
             const moduleConfiguration = await TicketService.getTicketModuleConfiguration();
             const routeConfiguration = moduleConfiguration?.ticketRouteConfiguration || new TicketRouteConfiguration();
 
@@ -114,6 +117,8 @@ export class TicketDetailsContext extends Context {
                 EventService.getInstance().publish(ApplicationEvent.CLOSE_OVERLAY);
 
                 const message = await TranslationService.translate('Translatable#The requested ticket is not available due to restricted permissions.');
+                // SUSPECTED BUG: severity.toLocaleLowerCase() has no type guard, so a truthy
+                // non-string severity (e.g. 5) throws a TypeError inside the 1200ms overlay callback.
                 if (severity.toLocaleLowerCase() === 'error') {
                     BrowserUtil.openErrorOverlay(message);
                 } else {
@@ -142,6 +147,7 @@ export class TicketDetailsContext extends Context {
     }
 
     protected async postLoadDetailsObject(ticket: Ticket): Promise<void> {
+        // SUSPECTED BUG `!ticket?.ArticleIDs?.length` is true for BOTH null and undefined.
         // mark ticket as seen if it is unseen and has no articles
         // because the "article mark as seen" handling will not trigger without articles
         if (ticket?.TicketID && Number(ticket?.Unseen) && !ticket?.ArticleIDs?.length) {
