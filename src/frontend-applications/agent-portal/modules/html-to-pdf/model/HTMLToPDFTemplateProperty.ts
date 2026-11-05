@@ -7,21 +7,17 @@
  * --
  */
 
-export enum HTMLTOPDFProperty {
+export enum HTMLToPDFTemplateProperty {
 
     ID = 'ID',
 
     NAME = 'Name',
 
-    EXPANDS = 'Expands',
-
-    FILTERS = 'Filters',
-
-    ALLOWS = 'Allows',
-
-    IGNORES = 'Ignores',
+    IS_INTERNAL = 'IsInternal',
 
     DEFINITION = 'Definition',
+
+    DESCRIPTION = 'Description',
 
     OBJECT = 'Object',
 
@@ -33,12 +29,14 @@ export enum HTMLTOPDFProperty {
 
     CHANGED = 'Changed',
 
-    ID_KEY = 'IDKey',
+    /* splitted definition properties */
+    EXPANDS = 'Expands',
 
-    NUMBER_KEY = 'NumberKey',
+    PAGE = 'Page',
 
-    RETURN_OPTION = 'ReturnOption',
+    HEADER = 'Header',
 
-    FILE_NAME = 'Filename',
+    CONTENT = 'Content',
 
+    FOOTER = 'Footer'
 }
