@@ -154,7 +154,7 @@ export class CMDBService extends KIXObjectService<ConfigItem | ConfigItemImage> 
         return catalogItems;
     }
 
-    public async getAffactedIncidentStates(): Promise<GeneralCatalogItem[]> {
+    public async getAffectedIncidentStates(): Promise<GeneralCatalogItem[]> {
         const loadingOptions = new KIXObjectLoadingOptions([
             new FilterCriteria('Class', SearchOperator.EQUALS, FilterDataType.STRING,
                 FilterType.AND, 'ITSM::Core::IncidentState'),
