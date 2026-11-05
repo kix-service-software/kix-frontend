@@ -23,7 +23,11 @@ class Extension extends KIXExtension implements IKIXModuleExtension {
 
     public external: boolean = false;
 
-    public uiComponents: UIComponent[] = [];
+    public uiComponents: UIComponent[] = [
+        new UIComponent(
+            'admin-print-templates', '/html-to-pdf$0/webapp/components/admin-print-templates', []
+        )
+    ];
 
     public webDependencies: string[] = [
         './html-to-pdf/webapp'

@@ -8,19 +8,19 @@
  */
 
 import { KIXObjectType } from '../../../../model/kix/KIXObjectType';
-import { KIXObjectService } from '../../../../modules/base-components/webapp/core/KIXObjectService';
+import { KIXObjectService } from '../../../base-components/webapp/core/KIXObjectService';
 import { HTMLToPDF } from '../../model/HTMLToPDF';
 
-export class HTMLToPDFService extends KIXObjectService<HTMLToPDF> {
+export class HTMLToPDFConvertService extends KIXObjectService<HTMLToPDF> {
 
-    private static INSTANCE: HTMLToPDFService = null;
+    private static INSTANCE: HTMLToPDFConvertService = null;
 
-    public static getInstance(): HTMLToPDFService {
-        if (!HTMLToPDFService.INSTANCE) {
-            HTMLToPDFService.INSTANCE = new HTMLToPDFService();
+    public static getInstance(): HTMLToPDFConvertService {
+        if (!HTMLToPDFConvertService.INSTANCE) {
+            HTMLToPDFConvertService.INSTANCE = new HTMLToPDFConvertService();
         }
 
-        return HTMLToPDFService.INSTANCE;
+        return HTMLToPDFConvertService.INSTANCE;
     }
 
     private constructor() {

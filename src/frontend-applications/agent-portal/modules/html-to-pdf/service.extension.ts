@@ -9,12 +9,14 @@
 
 import { IServiceExtension } from '../../server/extensions/IServiceExtension';
 import { KIXExtension } from '../../../../server/model/KIXExtension';
-import { HTMLToPDFService } from './server/HTMLToPDFService';
+import { HTMLToPDFConvertService } from './server/HTMLToPDFConvertService';
+import { HTMLToPDFTemplateService } from './server/HTMLToPDFTemplateService';
 
 class Extension extends KIXExtension implements IServiceExtension {
 
     public async initServices(): Promise<void> {
-        HTMLToPDFService.getInstance();
+        HTMLToPDFConvertService.getInstance();
+        HTMLToPDFTemplateService.getInstance();
     }
 
 }

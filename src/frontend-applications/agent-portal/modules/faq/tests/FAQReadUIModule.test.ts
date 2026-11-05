@@ -64,6 +64,10 @@ describe('FAQReadUIModule', () => {
             expect(ActionFactory.getInstance().hasAction('load-faq-article-action')).true;
         });
 
+        it('should register FAQPrintAction', () => {
+            expect(ActionFactory.getInstance().hasAction('faq-print-action')).true;
+        });
+
         it('Should register the FAQLabelProvider', () => {
             const provider = LabelService.getInstance().getLabelProviderForType(KIXObjectType.FAQ_ARTICLE);
             expect(provider).exist;

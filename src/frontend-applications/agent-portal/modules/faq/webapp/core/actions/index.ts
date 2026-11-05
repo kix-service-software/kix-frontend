@@ -13,3 +13,4 @@ export { FAQArticleDeleteAction } from './FAQArticleDeleteAction';
 export { FAQArticleVoteAction } from './FAQArticleVoteAction';
 export { FAQCategoryCSVExportAction } from './FAQCategoryCSVExportAction';
 export { LoadFAQAricleAction } from './LoadFAQAricleAction';
+export { FAQPrintAction } from './FAQPrintAction';

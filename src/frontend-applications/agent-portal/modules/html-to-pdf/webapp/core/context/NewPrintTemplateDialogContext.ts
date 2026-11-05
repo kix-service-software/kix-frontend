@@ -7,5 +7,10 @@
  * --
  */
 
-export { HTMLToPDFService } from './HTMLToPDFService';
-export { UIModule as HTMLToPDFUIModule } from './HTMLToPDFUIModule';
+import { Context } from '../../../../../model/Context';
+
+export class NewPrintTemplateDialogContext extends Context {
+
+    public static CONTEXT_ID: string = 'new-print-template-dialog-context';
+
+}

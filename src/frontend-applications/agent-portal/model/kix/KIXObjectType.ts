@@ -81,6 +81,8 @@ export enum KIXObjectType {
 
     HTML_TO_PDF_TEMPLATE = 'HTMLToPDFTemplate',
 
+    HTML_TO_PDF_TEMPLATE_OBJECT = 'HTMLToPDFTemplateObject',
+
     IMPORT_EXPORT_TEMPLATE = 'ImportExportTemplate',
 
     IMPORT_EXPORT_TEMPLATE_RUN = 'ImportExportTemplateRun',

@@ -12,7 +12,8 @@ import { KIXObjectType } from '../../../../../model/kix/KIXObjectType';
 import {
     FAQArticleTableFactory, FAQArticleHistoryTableFactory,
     FAQLabelProvider, FAQCategoryLabelProvider, FAQArticleHistoryLabelProvider, FAQService, FAQArticleFormService,
-    FAQArticleSearchDefinition, FAQArticleSearchContext, FAQArticleVoteAction, LoadFAQAricleAction
+    FAQArticleSearchDefinition, FAQArticleSearchContext, FAQArticleVoteAction, LoadFAQAricleAction,
+    FAQPrintAction
 } from '..';
 import { TableFactoryService } from '../../../../table/webapp/core/factory/TableFactoryService';
 import { LabelService } from '../../../../../modules/base-components/webapp/core/LabelService';
@@ -102,6 +103,7 @@ export class UIModule implements IUIModule {
     private registerActions(): void {
         ActionFactory.getInstance().registerAction('faq-article-vote-action', FAQArticleVoteAction);
         ActionFactory.getInstance().registerAction('load-faq-article-action', LoadFAQAricleAction);
+        ActionFactory.getInstance().registerAction('faq-print-action', FAQPrintAction);
     }
 
 }

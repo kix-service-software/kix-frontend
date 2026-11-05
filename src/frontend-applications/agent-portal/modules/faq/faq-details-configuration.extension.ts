@@ -213,7 +213,7 @@ class Extension extends KIXExtension implements IConfigurationExtension {
                     new ConfiguredWidget('faq-article-content-widget', 'faq-article-content-widget')
                 ],
                 [
-                    'faq-article-create-action', 'object-link-modal-action'
+                    'faq-article-create-action', 'object-link-modal-action', 'faq-print-action'
                 ],
                 [
                     'linked-objects-edit-action', 'faq-article-edit-action'
