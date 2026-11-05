@@ -60,7 +60,12 @@ class Component extends AbstractMarkoComponent<ComponentState> {
 
         this.state.translations = await TranslationService.createTranslationObject(
             [
-                'Translatable#Submit', 'Translatable#Save', 'Translatable#Cancel', 'Translatable#Add Table Widget'
+                'Translatable#Submit',
+                'Translatable#Save',
+                'Translatable#Cancel',
+                'Translatable#Add Table Widget',
+                'Translatable#Search Templates',
+                'Translatable#Available Dashboard Widgets'
             ]
         );
 

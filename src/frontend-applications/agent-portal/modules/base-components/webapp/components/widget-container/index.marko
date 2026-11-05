@@ -18,13 +18,15 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                     <translation-string pattern="Translatable#Search Templates"/>
                 </span>
                 <div class="widget-chooser-controls">
-                    <form-list treeId=state.searchBookmarkTreeId/>
+                    <form-list
+                        treeId=state.searchBookmarkTreeId
+                        label=state.translations["Translatable#Search Templates"]/>
                     <button
                         type="button"
                         on-click("addSearchbookmarkWidget")
                         title=(state.translations["Translatable#Add Widget"])
                         class="kix-button form-button">
-                        <span class="kix-icon-plus-blank"/>
+                        <span class="kix-icon-plus-blank" aria-hidden="true"/>
                         <translation-string pattern="Translatable#Add Widget"/>
                     </button>
                 </div>
@@ -35,13 +37,15 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                     <translation-string pattern="Translatable#Available Dashboard Widgets"/>
                 </span>
                 <div class="widget-chooser-controls">
-                    <form-list treeId=state.contextTreeId/>
+                    <form-list
+                        treeId=state.contextTreeId
+                        label=state.translations["Translatable#Available Dashboard Widgets"]/>
                     <button
                         type="button"
                         on-click("addContextWidget")
                         title=(state.translations["Translatable#Add Widget"])
                         class="kix-button form-button">
-                        <span class="kix-icon-plus-blank"/>
+                        <span class="kix-icon-plus-blank" aria-hidden="true"/>
                         <translation-string pattern="Translatable#Add Widget"/>
                     </button>
                 </div>
