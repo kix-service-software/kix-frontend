@@ -25,7 +25,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/core
 │  └─ licenseFile: node_modules/@babel/core/LICENSE
-├─ @babel/generator@7.29.12
+├─ @babel/generator@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -39,14 +39,14 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-annotate-as-pure
 │  └─ licenseFile: node_modules/@babel/helper-annotate-as-pure/LICENSE
-├─ @babel/helper-compilation-targets@7.29.7
+├─ @babel/helper-compilation-targets@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-compilation-targets
 │  └─ licenseFile: node_modules/@babel/helper-compilation-targets/LICENSE
-├─ @babel/helper-create-class-features-plugin@7.29.12
+├─ @babel/helper-create-class-features-plugin@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -86,7 +86,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-module-imports
 │  └─ licenseFile: node_modules/@babel/helper-module-imports/LICENSE
-├─ @babel/helper-module-transforms@7.29.7
+├─ @babel/helper-module-transforms@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -121,14 +121,14 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-replace-supers
 │  └─ licenseFile: node_modules/@babel/helper-replace-supers/LICENSE
-├─ @babel/helper-skip-transparent-expression-wrappers@7.29.7
+├─ @babel/helper-skip-transparent-expression-wrappers@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-skip-transparent-expression-wrappers
 │  └─ licenseFile: node_modules/@babel/helper-skip-transparent-expression-wrappers/LICENSE
-├─ @babel/helper-string-parser@7.29.11
+├─ @babel/helper-string-parser@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -156,14 +156,14 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-wrap-function
 │  └─ licenseFile: node_modules/@babel/helper-wrap-function/LICENSE
-├─ @babel/helpers@7.29.10
+├─ @babel/helpers@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helpers
 │  └─ licenseFile: node_modules/@babel/helpers/LICENSE
-├─ @babel/parser@7.29.12
+├─ @babel/parser@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -261,7 +261,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-block-scoped-functions
 │  └─ licenseFile: node_modules/@babel/plugin-transform-block-scoped-functions/LICENSE
-├─ @babel/plugin-transform-block-scoping@7.29.12
+├─ @babel/plugin-transform-block-scoping@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -296,7 +296,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-computed-properties
 │  └─ licenseFile: node_modules/@babel/plugin-transform-computed-properties/LICENSE
-├─ @babel/plugin-transform-destructuring@7.29.7
+├─ @babel/plugin-transform-destructuring@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -352,7 +352,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-export-namespace-from
 │  └─ licenseFile: node_modules/@babel/plugin-transform-export-namespace-from/LICENSE
-├─ @babel/plugin-transform-for-of@7.29.7
+├─ @babel/plugin-transform-for-of@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -602,7 +602,7 @@
 │  ├─ repository: https://github.com/babel/preset-modules
 │  ├─ path: node_modules/@babel/preset-modules
 │  └─ licenseFile: node_modules/@babel/preset-modules/LICENSE
-├─ @babel/runtime@7.29.10
+├─ @babel/runtime@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -616,7 +616,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/template
 │  └─ licenseFile: node_modules/@babel/template/LICENSE
-├─ @babel/traverse@7.29.12
+├─ @babel/traverse@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -1114,7 +1114,7 @@
 │  ├─ publisher: Dylan Piercey
 │  ├─ email: dpiercey@ebay.com
 │  └─ path: node_modules/@marko/babel-utils
-├─ @marko/compiler@5.42.14
+├─ @marko/compiler@5.42.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Dylan Piercey
@@ -1128,7 +1128,7 @@
 │  ├─ email: dpiercey@ebay.com
 │  ├─ path: node_modules/@marko/fastify
 │  └─ licenseFile: node_modules/@marko/fastify/LICENSE
-├─ @marko/runtime-tags@6.4.8
+├─ @marko/runtime-tags@6.4.9
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ path: node_modules/@marko/runtime-tags
@@ -2673,7 +2673,7 @@
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-contour
 │  └─ licenseFile: node_modules/d3-contour/LICENSE
-├─ d3-delaunay@6.0.5
+├─ d3-delaunay@6.0.6
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-delaunay
 │  ├─ publisher: Mike Bostock
@@ -2841,7 +2841,7 @@
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-zoom
 │  └─ licenseFile: node_modules/d3-zoom/LICENSE
-├─ d3@7.9.1
+├─ d3@7.9.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3
 │  ├─ publisher: Mike Bostock
@@ -3035,7 +3035,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.473
+├─ electron-to-chromium@1.5.477
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -3736,7 +3736,7 @@
 │  ├─ url: http://ljharb.codes
 │  ├─ path: node_modules/is-callable
 │  └─ licenseFile: node_modules/is-callable/LICENSE
-├─ is-core-module@2.17.0
+├─ is-core-module@2.18.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/inspect-js/is-core-module
 │  ├─ publisher: Jordan Harband
@@ -4851,7 +4851,7 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/prosemirror-trailing-node
 │  └─ licenseFile: node_modules/prosemirror-trailing-node/LICENSE
-├─ prosemirror-transform@1.12.4
+├─ prosemirror-transform@1.12.5
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-transform
 │  ├─ path: node_modules/prosemirror-transform
@@ -5090,7 +5090,7 @@
 │  ├─ url: https://mathiasbynens.be/
 │  ├─ path: node_modules/regexpu-core
 │  └─ licenseFile: node_modules/babel-plugin-transform-es2015-unicode-regex/node_modules/regexpu-core/LICENSE-MIT.txt
-├─ regexpu-core@6.5.3
+├─ regexpu-core@6.5.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/mathiasbynens/regexpu-core
 │  ├─ publisher: Mathias Bynens
@@ -5119,7 +5119,7 @@
 │  ├─ email: julian.viereck@gmail.com
 │  ├─ path: node_modules/regjsparser
 │  └─ licenseFile: node_modules/babel-plugin-transform-es2015-unicode-regex/node_modules/regjsparser/LICENSE.BSD
-├─ regjsparser@0.13.4
+├─ regjsparser@0.14.1
 │  ├─ licenses: BSD-2-Clause
 │  ├─ repository: https://github.com/jviereck/regjsparser
 │  ├─ publisher: 'Julian Viereck'
@@ -5179,7 +5179,7 @@
 │  ├─ url: sindresorhus.com
 │  ├─ path: node_modules/resolve-from
 │  └─ licenseFile: node_modules/resolve-from/license
-├─ resolve@1.22.13
+├─ resolve@1.22.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserify/resolve
 │  ├─ publisher: James Halliday
