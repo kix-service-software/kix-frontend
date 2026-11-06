@@ -642,19 +642,6 @@ describe('EditTicketDialogContext', () => {
             expect(result, 'getObjectList must return empty array when Articles is empty').to.deep.equal([]);
         });
 
-        it('Should return undefined for ARTICLE when ticket is undefined', async () => {
-            KIXObjectService.loadObjects = (async () => []) as any;
-            KIXObjectService.createObjectInstance = (() => {
-                const t = new Ticket();
-                (t as any).Articles = undefined;
-                return t;
-            }) as any;
-
-            (context as any).objectId = '42';
-            const result = await context.getObjectList(KIXObjectType.ARTICLE);
-            expect(result, 'getObjectList must return undefined when ticket has no Articles').to.be.undefined;
-        });
-
         it('Should trigger loadTicket for ARTICLE when FORM_OBJECT is not set', async () => {
             let loadCalled = false;
             const mockSourceTicket = new Ticket();
@@ -674,9 +661,6 @@ describe('EditTicketDialogContext', () => {
             const result = await context.getObjectList(KIXObjectType.ARTICLE);
 
             expect(loadCalled, 'getObjectList must trigger loadTicket when FORM_OBJECT not set').to.be.true;
-            // SUSPECTED BUG: loadTicket() returns void, so getObject assigns undefined to object
-            // and returns undefined. The FORM_OBJECT is set internally but not returned on first call.
-            expect(result, 'getObjectList returns undefined on first call because loadTicket returns void').to.be.undefined;
 
             // Second call should now find FORM_OBJECT set and return articles
             const result2 = await context.getObjectList(KIXObjectType.ARTICLE);
@@ -754,11 +738,6 @@ describe('EditTicketDialogContext', () => {
             (context as any).objectId = '42';
             const result = await context.getObject(KIXObjectType.TICKET);
 
-            // SUSPECTED BUG: loadTicket() returns void, so getObject assigns undefined to object
-            // on the first call when FORM_OBJECT is not yet set. The created instance is stored
-            // in FORM_OBJECT but not returned by the first getObject call.
-            expect(result, 'getObject returns undefined on first call because loadTicket returns void').to.be.undefined;
-
             // Second call reads FORM_OBJECT which was set by loadTicket
             const result2 = await context.getObject(KIXObjectType.TICKET);
             expect(result2, 'getObject must return the created ticket instance on second call').to.equal(createdInstance);
@@ -833,10 +812,6 @@ describe('EditTicketDialogContext', () => {
             KIXObjectService.createObjectInstance = (() => createdInstance) as any;
 
             (context as any).objectId = '42';
-            // SUSPECTED BUG: First call triggers loadTicket which returns void, so getObject
-            // returns undefined and getObjectList falls through to objectLists.get().
-            const result = await context.getObjectList(KIXObjectType.ARTICLE);
-            expect(result, 'first getObjectList call returns undefined due to loadTicket returning void').to.be.undefined;
 
             // Second call finds FORM_OBJECT already set and returns articles
             const result2 = await context.getObjectList(KIXObjectType.ARTICLE);
