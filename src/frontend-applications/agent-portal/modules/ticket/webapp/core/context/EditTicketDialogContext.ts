@@ -80,7 +80,8 @@ export class EditTicketDialogContext extends Context {
         } else if (kixObjectType === KIXObjectType.TICKET) {
             object = this.getAdditionalInformation(AdditionalContextInformation.FORM_OBJECT);
             if (!object) {
-                object = await this.loadTicket();
+                await this.loadTicket();
+                object = this.getAdditionalInformation(AdditionalContextInformation.FORM_OBJECT);
             }
         } else if (kixObjectType === KIXObjectType.ORGANISATION) {
             object = this.organisation;
