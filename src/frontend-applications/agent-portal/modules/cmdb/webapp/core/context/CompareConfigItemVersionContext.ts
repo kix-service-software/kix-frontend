@@ -41,12 +41,18 @@ export class CompareConfigItemVersionContext extends Context {
 
     private handleURLParams(urlParams: URLSearchParams): void {
         if (urlParams && urlParams.has('versionIds')) {
-            const versionIdsString = decodeURI(urlParams.get('versionIds'));
+            // URLSearchParams.get() dekodiert %XX bereits; decodeURI hier ist
+            // redundant und für %2C falsch. Bei Double-Encoding: decodeURIComponent.
+            const versionIdsString = urlParams.get('versionIds') ?? '';
             if (versionIdsString) {
-                this.setAdditionalInformation('VERSION_IDS', versionIdsString.split(',').map((v) => Number(v)));
+                this.setAdditionalInformation(
+                    'VERSION_IDS',
+                    versionIdsString.split(',').map((v) => Number(v))
+                );
             }
         }
     }
+
 
     public async getUrl(): Promise<string> {
         let url: string = '';
