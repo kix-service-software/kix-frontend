@@ -12,16 +12,15 @@
 import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
-import { EditTicketDialogContext } from '../../../../../../../../frontend-applications/agent-portal/modules/ticket/webapp/core/context/EditTicketDialogContext';
+import { FormContext } from '../../../../../../../../frontend-applications/agent-portal/model/configuration/FormContext';
 import { KIXObjectType } from '../../../../../../../../frontend-applications/agent-portal/model/kix/KIXObjectType';
+import { KIXObjectLoadingOptions } from '../../../../../../../../frontend-applications/agent-portal/model/KIXObjectLoadingOptions';
+import { AdditionalContextInformation } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/AdditionalContextInformation';
+import { ClientStorageService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/ClientStorageService';
+import { FormService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/FormService';
 import { KIXObjectService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/KIXObjectService';
 import { Ticket } from '../../../../../../../../frontend-applications/agent-portal/modules/ticket/model/Ticket';
-import { AdditionalContextInformation } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/AdditionalContextInformation';
-import { FormService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/FormService';
-import { FormContext } from '../../../../../../../../frontend-applications/agent-portal/model/configuration/FormContext';
-import { ClientStorageService } from '../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/ClientStorageService';
-import { KIXObjectLoadingOptions } from '../../../../../../../../frontend-applications/agent-portal/model/KIXObjectLoadingOptions';
-import { KIXObjectProperty } from '../../../../../../../../frontend-applications/agent-portal/model/kix/KIXObjectProperty';
+import { EditTicketDialogContext } from '../../../../../../../../frontend-applications/agent-portal/modules/ticket/webapp/core';
 
 chai.use(chaiAsPromised);
 const expect = chai.expect;
