@@ -962,6 +962,10 @@
 │  ├─ email: ben@npmjs.com
 │  ├─ path: node_modules/@isaacs/cliui
 │  └─ licenseFile: node_modules/@isaacs/cliui/LICENSE.txt
+├─ @isaacs/nonrecursive-glob-match@1.1.0
+│  ├─ licenses: BlueOak-1.0.0
+│  ├─ path: node_modules/@isaacs/nonrecursive-glob-match
+│  └─ licenseFile: node_modules/@isaacs/nonrecursive-glob-match/LICENSE.md
 ├─ @jridgewell/gen-mapping@0.3.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/jridgewell/sourcemaps
@@ -1093,7 +1097,7 @@
 │  ├─ url: https://lukeed.com
 │  ├─ path: node_modules/@lukeed/ms
 │  └─ licenseFile: node_modules/@lukeed/ms/license
-├─ @luxass/strip-json-comments@2.0.1
+├─ @luxass/strip-json-comments@2.0.2
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/luxass/strip-json-comments
 │  ├─ publisher: Lucas Nørgård
@@ -1114,7 +1118,7 @@
 │  ├─ publisher: Dylan Piercey
 │  ├─ email: dpiercey@ebay.com
 │  └─ path: node_modules/@marko/babel-utils
-├─ @marko/compiler@5.42.15
+├─ @marko/compiler@5.42.16
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Dylan Piercey
@@ -1128,7 +1132,7 @@
 │  ├─ email: dpiercey@ebay.com
 │  ├─ path: node_modules/@marko/fastify
 │  └─ licenseFile: node_modules/@marko/fastify/LICENSE
-├─ @marko/runtime-tags@6.4.9
+├─ @marko/runtime-tags@6.4.10
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ path: node_modules/@marko/runtime-tags
@@ -1210,12 +1214,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/core
 │  └─ licenseFile: node_modules/@tiptap/core/LICENSE.md
-├─ @tiptap/core@3.32.3
+├─ @tiptap/core@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/core
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/core/LICENSE.md
-├─ @tiptap/extension-blockquote@3.32.3
+├─ @tiptap/extension-blockquote@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-blockquote
@@ -1235,12 +1239,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-bullet-list
 │  └─ licenseFile: node_modules/@tiptap/extension-bullet-list/LICENSE.md
-├─ @tiptap/extension-code-block@3.32.3
+├─ @tiptap/extension-code-block@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-code-block
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-code-block/LICENSE.md
-├─ @tiptap/extension-code@3.32.3
+├─ @tiptap/extension-code@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-code
@@ -1250,12 +1254,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-color
 │  └─ licenseFile: node_modules/@tiptap/extension-color/LICENSE.md
-├─ @tiptap/extension-document@3.32.3
+├─ @tiptap/extension-document@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-document
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-document/LICENSE.md
-├─ @tiptap/extension-dropcursor@3.32.3
+├─ @tiptap/extension-dropcursor@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-dropcursor
@@ -1265,12 +1269,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-floating-menu
 │  └─ licenseFile: node_modules/@tiptap/extension-floating-menu/LICENSE.md
-├─ @tiptap/extension-gapcursor@3.32.3
+├─ @tiptap/extension-gapcursor@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-gapcursor
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-gapcursor/LICENSE.md
-├─ @tiptap/extension-hard-break@3.32.3
+├─ @tiptap/extension-hard-break@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-hard-break
@@ -1285,7 +1289,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-highlight
 │  └─ licenseFile: node_modules/@tiptap/extension-highlight/LICENSE.md
-├─ @tiptap/extension-horizontal-rule@3.32.3
+├─ @tiptap/extension-horizontal-rule@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-horizontal-rule
@@ -1300,12 +1304,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-link
 │  └─ licenseFile: node_modules/@tiptap/extension-link/LICENSE.md
-├─ @tiptap/extension-list-item@3.32.3
+├─ @tiptap/extension-list-item@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list-item
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-list-item/LICENSE.md
-├─ @tiptap/extension-list-keymap@3.32.3
+├─ @tiptap/extension-list-keymap@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list-keymap
@@ -1315,7 +1319,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list
 │  └─ licenseFile: node_modules/@tiptap/extension-list/LICENSE.md
-├─ @tiptap/extension-list@3.32.3
+├─ @tiptap/extension-list@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list
@@ -1340,7 +1344,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-placeholder
 │  └─ licenseFile: node_modules/@tiptap/extension-placeholder/LICENSE.md
-├─ @tiptap/extension-strike@3.32.3
+├─ @tiptap/extension-strike@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-strike
@@ -1385,7 +1389,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-text-style
 │  └─ licenseFile: node_modules/@tiptap/extension-text-style/LICENSE.md
-├─ @tiptap/extension-text@3.32.3
+├─ @tiptap/extension-text@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-text
@@ -1400,7 +1404,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extensions
 │  └─ licenseFile: node_modules/@tiptap/extensions/LICENSE.md
-├─ @tiptap/extensions@3.32.3
+├─ @tiptap/extensions@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extensions
@@ -1410,7 +1414,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/pm
 │  └─ licenseFile: node_modules/@tiptap/pm/LICENSE.md
-├─ @tiptap/pm@3.32.3
+├─ @tiptap/pm@3.33.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/pm
@@ -2309,7 +2313,7 @@
 │  ├─ email: ljharb@gmail.com
 │  ├─ path: node_modules/call-bound
 │  └─ licenseFile: node_modules/call-bound/LICENSE
-├─ caniuse-lite@1.0.30001822
+├─ caniuse-lite@1.0.30001823
 │  ├─ licenses: CC-BY-4.0
 │  ├─ repository: https://github.com/browserslist/caniuse-lite
 │  ├─ publisher: Ben Briggs
@@ -3035,7 +3039,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.477
+├─ electron-to-chromium@1.5.478
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -4214,7 +4218,7 @@
 │  ├─ email: i@izs.me
 │  ├─ path: node_modules/lru-cache
 │  └─ licenseFile: node_modules/lru-cache/LICENSE
-├─ magic-string@0.30.21
+├─ magic-string@1.4.5
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/Rich-Harris/magic-string
 │  ├─ publisher: Rich Harris
@@ -4246,7 +4250,7 @@
 │  ├─ email: pnidem@gmail.com
 │  ├─ path: node_modules/marko-loader
 │  └─ licenseFile: node_modules/marko-loader/LICENSE
-├─ marko@5.39.48
+├─ marko@5.39.49
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Patrick Steele-Idem
@@ -4330,14 +4334,14 @@
 │  ├─ url: http://github.com/broofa
 │  ├─ path: node_modules/mime
 │  └─ licenseFile: node_modules/mime/LICENSE
-├─ minimatch@10.2.6
+├─ minimatch@11.0.5
 │  ├─ licenses: BlueOak-1.0.0
 │  ├─ repository: https://github.com/isaacs/minimatch
 │  ├─ publisher: Isaac Z. Schlueter
 │  ├─ email: i@izs.me
 │  ├─ url: http://blog.izs.me
 │  ├─ path: node_modules/minimatch
-│  └─ licenseFile: node_modules/minimatch/LICENSE.md
+│  └─ licenseFile: node_modules/marko/node_modules/minimatch/LICENSE.md
 ├─ minimatch@3.1.5
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/isaacs/minimatch
@@ -5164,14 +5168,6 @@
 │  ├─ path: node_modules/resolve-from
 │  └─ licenseFile: node_modules/lasso-resolve-from/node_modules/resolve-from/license
 ├─ resolve-from@4.0.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/sindresorhus/resolve-from
-│  ├─ publisher: Sindre Sorhus
-│  ├─ email: sindresorhus@gmail.com
-│  ├─ url: sindresorhus.com
-│  ├─ path: node_modules/resolve-from
-│  └─ licenseFile: node_modules/lasso/node_modules/resolve-from/license
-├─ resolve-from@5.0.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/sindresorhus/resolve-from
 │  ├─ publisher: Sindre Sorhus
