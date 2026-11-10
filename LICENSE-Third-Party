@@ -1118,7 +1118,7 @@
 │  ├─ publisher: Dylan Piercey
 │  ├─ email: dpiercey@ebay.com
 │  └─ path: node_modules/@marko/babel-utils
-├─ @marko/compiler@5.42.16
+├─ @marko/compiler@5.42.17
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Dylan Piercey
@@ -1132,7 +1132,7 @@
 │  ├─ email: dpiercey@ebay.com
 │  ├─ path: node_modules/@marko/fastify
 │  └─ licenseFile: node_modules/@marko/fastify/LICENSE
-├─ @marko/runtime-tags@6.4.10
+├─ @marko/runtime-tags@6.4.11
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ path: node_modules/@marko/runtime-tags
@@ -1710,7 +1710,7 @@
 │  ├─ url: sindresorhus.com
 │  ├─ path: node_modules/ansi-regex
 │  └─ licenseFile: node_modules/string-width-cjs/node_modules/ansi-regex/license
-├─ ansi-regex@6.5.0
+├─ ansi-regex@6.6.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/chalk/ansi-regex
 │  ├─ publisher: Sindre Sorhus
@@ -1834,7 +1834,7 @@
 │  ├─ email: hello@matteocollina.com
 │  ├─ path: node_modules/avvio
 │  └─ licenseFile: node_modules/avvio/LICENSE
-├─ axios@1.21.0
+├─ axios@1.21.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/axios/axios
 │  ├─ publisher: Matt Zabriskie
@@ -2608,13 +2608,6 @@
 │  ├─ url: http://feedic.com
 │  ├─ path: node_modules/css-what
 │  └─ licenseFile: node_modules/css-what/LICENSE
-├─ cssesc@3.0.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/mathiasbynens/cssesc
-│  ├─ publisher: Mathias Bynens
-│  ├─ url: https://mathiasbynens.be/
-│  ├─ path: node_modules/cssesc
-│  └─ licenseFile: node_modules/cssesc/LICENSE-MIT.txt
 ├─ csso@3.5.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/css/csso
@@ -3039,7 +3032,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.478
+├─ electron-to-chromium@1.5.479
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -3113,7 +3106,7 @@
 │  ├─ email: me@feedic.com
 │  ├─ path: node_modules/entities
 │  └─ licenseFile: node_modules/htmlparser2/node_modules/entities/LICENSE
-├─ entities@8.1.0
+├─ entities@9.0.0
 │  ├─ licenses: BSD-2-Clause
 │  ├─ repository: https://github.com/fb55/entities
 │  ├─ publisher: Felix Boehm
@@ -3395,7 +3388,7 @@
 │  ├─ publisher: Arnout Kazemier
 │  ├─ path: node_modules/fn.name
 │  └─ licenseFile: node_modules/fn.name/LICENSE
-├─ follow-redirects@1.16.2
+├─ follow-redirects@1.16.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/follow-redirects/follow-redirects
 │  ├─ publisher: Ruben Verborgh
@@ -3969,7 +3962,7 @@
 │  ├─ publisher: auth0
 │  ├─ path: node_modules/jsonwebtoken
 │  └─ licenseFile: node_modules/jsonwebtoken/LICENSE
-├─ juice@12.2.1
+├─ juice@12.2.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/Automattic/juice
 │  ├─ path: node_modules/juice
@@ -4250,7 +4243,7 @@
 │  ├─ email: pnidem@gmail.com
 │  ├─ path: node_modules/marko-loader
 │  └─ licenseFile: node_modules/marko-loader/LICENSE
-├─ marko@5.39.49
+├─ marko@5.39.50
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Patrick Steele-Idem
@@ -4720,7 +4713,7 @@
 │  ├─ email: andrey@sitnik.es
 │  ├─ path: node_modules/postcss-safe-parser
 │  └─ licenseFile: node_modules/juice/node_modules/postcss-safe-parser/LICENSE
-├─ postcss-selector-parser@7.1.7
+├─ postcss-selector-parser@7.2.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss-selector-parser
 │  ├─ path: node_modules/postcss-selector-parser
@@ -4825,7 +4818,7 @@
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-menu
 │  ├─ path: node_modules/prosemirror-menu
 │  └─ licenseFile: node_modules/prosemirror-menu/LICENSE
-├─ prosemirror-model@1.25.12
+├─ prosemirror-model@1.25.13
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-model
 │  ├─ path: node_modules/prosemirror-model
@@ -6005,7 +5998,7 @@
 │  ├─ url: http://blog.izs.me/
 │  ├─ path: node_modules/wrappy
 │  └─ licenseFile: node_modules/wrappy/LICENSE
-├─ ws@8.22.1
+├─ ws@8.22.2
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/websockets/ws
 │  ├─ publisher: Einar Otto Stangvik
