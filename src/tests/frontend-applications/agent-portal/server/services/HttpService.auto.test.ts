@@ -505,6 +505,30 @@ describe('Server / Services / HttpService', () => {
             expect((result as any).objectCounts, 'missing headers must result in empty count object').to.deep.equal({});
         });
 
+        it('Should not share a cache entry between two customers with identical roles', async () => {
+            decodedTokenResult = { UserID: 1, UserType: UserType.CUSTOMER };
+            await service.get('resource', {}, 'cust-token-a', 'req', 'prefix', true, false);
+            expect(axiosCalls.length, 'first customer must trigger a request').to.equal(1);
+            expect(getCache('prefix', 'cust-token-a;resource;{}'), 'response must be cached under customer A token').to.be.instanceOf(HTTPResponse);
+
+            decodedTokenResult = { UserID: 2, UserType: UserType.CUSTOMER };
+            await service.get('resource', {}, 'cust-token-b', 'req', 'prefix', true, false);
+
+            expect(axiosCalls.length, 'customer B must not reuse customer A cache entry').to.equal(2);
+            expect(getCache('prefix', 'cust-token-b;resource;{}'), 'response must be cached under customer B token').to.be.instanceOf(HTTPResponse);
+        });
+
+        it('Should serve a cached response for the same customer token without a second request', async () => {
+            decodedTokenResult = { UserID: 1, UserType: UserType.CUSTOMER };
+
+            await service.get('resource', {}, 'cust-token', 'req', 'prefix', true, false);
+            await service.get('resource', {}, 'cust-token', 'req', 'prefix', true, false);
+
+            expect(axiosCalls.length, 'second call must be served from cache').to.equal(1);
+            expect(getCache('prefix', 'cust-token;resource;{}'), 'response must be cached under the customer token').to.be.instanceOf(HTTPResponse);
+            expect((service as any).requestPromises.size, 'no pending promise must remain').to.equal(0);
+        });
+
     });
 
     describe('post', () => {
@@ -1191,6 +1215,16 @@ describe('Server / Services / HttpService', () => {
             expect(key, 'missing decoded user data must invalidate cache key').to.equal(null);
         });
 
+        it('Should produce the same cache key for customers with useToken true and false', async () => {
+            decodedTokenResult = { UserID: 1, UserType: UserType.CUSTOMER };
+
+            const keyWithoutToken = await (service as any).buildCacheKey('resource', {}, 'cust-token', false);
+            const keyWithToken = await (service as any).buildCacheKey('resource', {}, 'cust-token', true);
+
+            expect(keyWithoutToken, 'useToken=false must resolve to the raw token for customers').to.equal('cust-token;resource;{}');
+            expect(keyWithToken, 'useToken=true must produce the identical key').to.equal(keyWithoutToken);
+        });
+
     });
 
     describe('buildCacheId', () => {
@@ -1252,6 +1286,31 @@ describe('Server / Services / HttpService', () => {
 
             expect(cacheId, 'missing user must invalidate cache id').to.equal(null);
             expect(loadObjectsCalls.length, 'no role request must be made for missing user').to.equal(0);
+        });
+
+        it('Should return the raw token for customers even when role ids are cached', async () => {
+            setRoleCache(1, UserType.CUSTOMER, [10]);
+
+            decodedTokenResult = { UserID: 1, UserType: UserType.CUSTOMER };
+            const cacheId = await (service as any).buildCacheId('cust-token');
+            expect(cacheId, 'customer cache id must be the raw token, not the role based id').to.equal('cust-token');
+
+
+            decodedTokenResult = { UserID: 2, UserType: UserType.CUSTOMER };
+            const cacheId2 = await (service as any).buildCacheId('cust-token-2');
+            expect(cacheId2, 'customer cache id must be the raw token, not the role based id').to.equal('cust-token-2');
+        });
+
+        it('Should return null when a token has no decoded UserID', async () => {
+            decodedTokenResult = { UserType: UserType.AGENT };
+            const cacheId = await (service as any).buildCacheId('token');
+            expect(cacheId, 'missing user id must invalidate the cache id even for customers').to.equal(null);
+        });
+
+        it('Should return null when a token has no decoded UserType', async () => {
+            decodedTokenResult = { UserID: 1 };
+            const cacheId = await (service as any).buildCacheId('token');
+            expect(cacheId, 'missing user type must invalidate the cache id').to.equal(null);
         });
 
     });
