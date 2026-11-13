@@ -507,6 +507,13 @@ export class HttpService {
             return null;
         }
 
+        // for customer context always use token (user specific cache)
+        // some (not role based) restrictions may affect result (e.g. assigned objects mappings)
+        // but this will cause certainly more caches // TODO: do it only for relevant object types (mappings)
+        if (userType === UserType.CUSTOMER) {
+            return token;
+        }
+
         let roleIds = await CacheService.getInstance().get(
             HttpService.roleIdsCacheKey(userId, userType), 'USER_ROLE_IDS'
         );

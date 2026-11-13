@@ -43,13 +43,11 @@ import { AttachmentLoadingOptions } from '../model/AttachmentLoadingOptions';
 import { Version } from '../model/Version';
 import { SearchProperty } from '../../search/model/SearchProperty';
 import { GeneralCatalogItemProperty } from '../../general-catalog/model/GeneralCatalogItemProperty';
-import { ConfigItemClass } from '../model/ConfigItemClass';
 import { KIXObjectProperty } from '../../../model/kix/KIXObjectProperty';
 import { ObjectResponse } from '../../../server/services/ObjectResponse';
 import { HTTPResponse } from '../../../server/services/HTTPResponse';
 import { GeneralCatalogService } from '../../general-catalog/server/GeneralCatalogService';
 import { FileService } from '../../file/server/FileService';
-import { Attachment } from '../../../model/kix/Attachment';
 import { UserService } from '../../user/server/UserService';
 import { KIXObject } from '../../../model/kix/KIXObject';
 
