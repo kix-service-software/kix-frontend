@@ -726,7 +726,7 @@
 │  ├─ url: http://marijnhaverbeke.nl
 │  ├─ path: node_modules/@codemirror/legacy-modes
 │  └─ licenseFile: node_modules/@codemirror/legacy-modes/LICENSE
-├─ @codemirror/lint@6.9.7
+├─ @codemirror/lint@6.9.8
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/lint
 │  ├─ publisher: Marijn Haverbeke
@@ -980,7 +980,7 @@
 │  ├─ email: justin@ridgewell.name
 │  ├─ path: node_modules/@jridgewell/remapping
 │  └─ licenseFile: node_modules/@jridgewell/remapping/LICENSE
-├─ @jridgewell/resolve-uri@3.1.2
+├─ @jridgewell/resolve-uri@3.1.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/jridgewell/resolve-uri
 │  ├─ publisher: Justin Ridgewell
@@ -1124,7 +1124,7 @@
 │  ├─ email: dpiercey@ebay.com
 │  ├─ path: node_modules/@marko/fastify
 │  └─ licenseFile: node_modules/@marko/fastify/LICENSE
-├─ @marko/runtime-tags@6.4.13
+├─ @marko/runtime-tags@6.4.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ path: node_modules/@marko/runtime-tags
@@ -1146,42 +1146,42 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/@remirror/core-constants
 │  └─ licenseFile: node_modules/@remirror/core-constants/LICENSE
-├─ @scalar/client-side-rendering@0.4.18
+├─ @scalar/client-side-rendering@0.4.19
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/client-side-rendering
 │  └─ licenseFile: node_modules/@scalar/client-side-rendering/LICENSE
-├─ @scalar/fastify-api-reference@1.78.0
+├─ @scalar/fastify-api-reference@1.78.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/fastify-api-reference
 │  └─ licenseFile: node_modules/@scalar/fastify-api-reference/LICENSE
-├─ @scalar/helpers@0.17.1
+├─ @scalar/helpers@0.18.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/helpers
 │  └─ licenseFile: node_modules/@scalar/helpers/LICENSE
-├─ @scalar/json-magic@0.19.0
+├─ @scalar/json-magic@0.19.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/json-magic
 │  └─ licenseFile: node_modules/@scalar/json-magic/LICENSE
-├─ @scalar/schemas@0.17.0
+├─ @scalar/schemas@0.17.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/schemas
 │  └─ licenseFile: node_modules/@scalar/schemas/README.md
-├─ @scalar/types@0.28.0
+├─ @scalar/types@0.28.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -2182,7 +2182,7 @@
 │  ├─ email: t.jameson.little@gmail.com
 │  ├─ path: node_modules/base64-js
 │  └─ licenseFile: node_modules/base64-js/LICENSE
-├─ baseline-browser-mapping@2.11.36
+├─ baseline-browser-mapping@2.11.37
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/web-platform-dx/baseline-browser-mapping
 │  ├─ path: node_modules/baseline-browser-mapping
@@ -3030,7 +3030,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.482
+├─ electron-to-chromium@1.5.485
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -3071,7 +3071,7 @@
 │  ├─ publisher: Arnout Kazemier
 │  ├─ path: node_modules/enabled
 │  └─ licenseFile: node_modules/enabled/LICENSE
-├─ encodeurl@1.0.3
+├─ encodeurl@1.0.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/pillarjs/encodeurl
 │  ├─ path: node_modules/encodeurl
@@ -3511,11 +3511,11 @@
 │  ├─ email: ljharb@gmail.com
 │  ├─ path: node_modules/gopd
 │  └─ licenseFile: node_modules/gopd/LICENSE
-├─ graceful-fs@4.2.11
-│  ├─ licenses: ISC
+├─ graceful-fs@4.2.12
+│  ├─ licenses: BlueOak-1.0.0
 │  ├─ repository: https://github.com/isaacs/node-graceful-fs
 │  ├─ path: node_modules/graceful-fs
-│  └─ licenseFile: node_modules/graceful-fs/LICENSE
+│  └─ licenseFile: node_modules/graceful-fs/LICENSE.md
 ├─ has-ansi@2.0.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/sindresorhus/has-ansi
@@ -4241,7 +4241,7 @@
 │  ├─ email: pnidem@gmail.com
 │  ├─ path: node_modules/marko-loader
 │  └─ licenseFile: node_modules/marko-loader/LICENSE
-├─ marko@5.40.0
+├─ marko@5.40.2
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Patrick Steele-Idem
@@ -4711,7 +4711,7 @@
 │  ├─ email: andrey@sitnik.es
 │  ├─ path: node_modules/postcss-safe-parser
 │  └─ licenseFile: node_modules/juice/node_modules/postcss-safe-parser/LICENSE
-├─ postcss-selector-parser@7.2.0
+├─ postcss-selector-parser@7.2.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss-selector-parser
 │  ├─ path: node_modules/postcss-selector-parser
@@ -6011,7 +6011,7 @@
 │  ├─ url: http://blog.izs.me/
 │  ├─ path: node_modules/wrappy
 │  └─ licenseFile: node_modules/wrappy/LICENSE
-├─ ws@8.22.2
+├─ ws@8.23.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/websockets/ws
 │  ├─ publisher: Einar Otto Stangvik
