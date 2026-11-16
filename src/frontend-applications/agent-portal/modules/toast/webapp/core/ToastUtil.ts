@@ -41,7 +41,9 @@ export class ToastUtil {
     }
 
     private static showToast(toastId: string, toastData: any = {}): void {
-        const toastArea = document.getElementById('kix-toast-area');
+        const toastArea = toastId === 'error-toast' || toastId === 'refresh-app-toast'
+            ? document.getElementById('kix-error-toast-area')
+            : document.getElementById('kix-status-toast-area');
         if (toastArea) {
             const focusOnCloseElement = document.activeElement;
             const template = KIXModulesService.getComponentTemplate(toastId);

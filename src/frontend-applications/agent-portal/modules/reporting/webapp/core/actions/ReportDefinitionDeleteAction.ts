@@ -21,8 +21,8 @@ import { ApplicationEvent } from '../../../../base-components/webapp/core/Applic
 import { Row } from '../../../../table/model/Row';
 import { KIXObjectService } from '../../../../base-components/webapp/core/KIXObjectService';
 import { ReportDefinition } from '../../../model/ReportDefinition';
-import { ToastContent } from '../../../../base-components/webapp/core/ToastContent';
 import { StringContent } from '../../../../base-components/webapp/core/StringContent';
+import { BrowserUtil } from '../../../../base-components/webapp/core/BrowserUtil';
 
 export class ReportDefinitionDeleteAction extends AbstractAction {
 
@@ -89,11 +89,7 @@ export class ReportDefinitionDeleteAction extends AbstractAction {
             context.reloadObjectList(KIXObjectType.REPORT_DEFINITION);
 
             setTimeout(() => {
-                const content = new ComponentContent(
-                    'toast',
-                    new ToastContent('kix-icon-check', 'Translatable#Report Definition(s) deleted.')
-                );
-                OverlayService.getInstance().openOverlay(OverlayType.SUCCESS_TOAST, null, content, '');
+                BrowserUtil.openSuccessOverlay('Translatable#Report Definition(s) deleted.');
             }, 1000);
 
             EventService.getInstance().publish(ApplicationEvent.APP_LOADING, { loading: false, hint: '' });
