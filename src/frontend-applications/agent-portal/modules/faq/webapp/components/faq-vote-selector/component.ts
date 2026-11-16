@@ -15,8 +15,6 @@ import { FAQService } from '../../core';
 import { KIXObjectType } from '../../../../../model/kix/KIXObjectType';
 import { FAQVote } from '../../../model/FAQVote';
 import { CreateFAQVoteOptions } from '../../../model/CreateFAQVoteOptions';
-import { ComponentContent } from '../../../../../modules/base-components/webapp/core/ComponentContent';
-import { ToastContent } from '../../../../../modules/base-components/webapp/core/ToastContent';
 import { OverlayService } from '../../../../../modules/base-components/webapp/core/OverlayService';
 import { OverlayType } from '../../../../../modules/base-components/webapp/core/OverlayType';
 import { StringContent } from '../../../../../modules/base-components/webapp/core/StringContent';
@@ -83,15 +81,13 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
 
             await service.createObject(KIXObjectType.FAQ_VOTE, faqVote, new CreateFAQVoteOptions(this.faqArticle.ID))
                 .then(() => {
-                    const content = new ComponentContent(
-                        'toast',
-                        new ToastContent('kix-icon-check', 'Translatable#Successfully rated.')
-                    );
-
-                    OverlayService.getInstance().openOverlay(OverlayType.SUCCESS_TOAST, null, content, '');
+                    BrowserUtil.openSuccessOverlay('Translatable#Successfully rated.');
+                    (this as any).emit('closeOverlay');
                 }).catch((error) => {
+                    console.error(error);
+                    const message = error?.Message ?? (error instanceof Error ? error.message : String(error));
                     OverlayService.getInstance().openOverlay(
-                        OverlayType.WARNING, null, new StringContent(error), 'Translatable#Error!', null, true
+                        OverlayType.WARNING, null, new StringContent(message), 'Translatable#Error!', null, true
                     );
                 });
 
