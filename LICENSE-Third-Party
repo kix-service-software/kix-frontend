@@ -1146,49 +1146,49 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/@remirror/core-constants
 │  └─ licenseFile: node_modules/@remirror/core-constants/LICENSE
-├─ @scalar/client-side-rendering@0.4.20
+├─ @scalar/client-side-rendering@0.4.21
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/client-side-rendering
 │  └─ licenseFile: node_modules/@scalar/client-side-rendering/LICENSE
-├─ @scalar/fastify-api-reference@1.79.0
+├─ @scalar/fastify-api-reference@1.80.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/fastify-api-reference
 │  └─ licenseFile: node_modules/@scalar/fastify-api-reference/LICENSE
-├─ @scalar/helpers@0.18.0
+├─ @scalar/helpers@0.18.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/helpers
 │  └─ licenseFile: node_modules/@scalar/helpers/LICENSE
-├─ @scalar/json-magic@0.20.0
+├─ @scalar/json-magic@0.20.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/json-magic
 │  └─ licenseFile: node_modules/@scalar/json-magic/LICENSE
-├─ @scalar/schemas@0.18.0
+├─ @scalar/schemas@0.18.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/schemas
 │  └─ licenseFile: node_modules/@scalar/schemas/README.md
-├─ @scalar/types@0.29.0
+├─ @scalar/types@0.30.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/types
 │  └─ licenseFile: node_modules/@scalar/types/LICENSE
-├─ @scalar/validation@0.6.8
+├─ @scalar/validation@0.6.9
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -2182,7 +2182,7 @@
 │  ├─ email: t.jameson.little@gmail.com
 │  ├─ path: node_modules/base64-js
 │  └─ licenseFile: node_modules/base64-js/LICENSE
-├─ baseline-browser-mapping@2.11.37
+├─ baseline-browser-mapping@2.11.38
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/web-platform-dx/baseline-browser-mapping
 │  ├─ path: node_modules/baseline-browser-mapping
@@ -2249,7 +2249,7 @@
 │  ├─ email: andrey@sitnik.ru
 │  ├─ path: node_modules/browserslist
 │  └─ licenseFile: node_modules/babel-preset-env/node_modules/browserslist/LICENSE
-├─ browserslist@4.29.5
+├─ browserslist@4.29.6
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserslist/browserslist
 │  ├─ publisher: Andrey Sitnik
@@ -2619,7 +2619,7 @@
 │  ├─ repository: https://github.com/jsdom/cssstyle
 │  ├─ path: node_modules/cssstyle
 │  └─ licenseFile: node_modules/cssstyle/LICENSE
-├─ csstype@3.2.3
+├─ csstype@3.2.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/frenic/csstype
 │  ├─ publisher: Fredrik Nicol
@@ -3030,7 +3030,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.486
+├─ electron-to-chromium@1.5.487
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -4325,14 +4325,14 @@
 │  ├─ url: http://github.com/broofa
 │  ├─ path: node_modules/mime
 │  └─ licenseFile: node_modules/mime/LICENSE
-├─ minimatch@11.0.8
+├─ minimatch@11.0.9
 │  ├─ licenses: BlueOak-1.0.0
 │  ├─ repository: https://github.com/isaacs/minimatch
 │  ├─ publisher: Isaac Z. Schlueter
 │  ├─ email: i@izs.me
 │  ├─ url: http://blog.izs.me
 │  ├─ path: node_modules/minimatch
-│  └─ licenseFile: node_modules/marko/node_modules/minimatch/LICENSE.md
+│  └─ licenseFile: node_modules/minimatch/LICENSE.md
 ├─ minimatch@3.1.5
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/isaacs/minimatch
@@ -4449,7 +4449,7 @@
 │  ├─ repository: https://github.com/jshttp/negotiator
 │  ├─ path: node_modules/negotiator
 │  └─ licenseFile: node_modules/compression/node_modules/negotiator/LICENSE
-├─ node-releases@2.0.64
+├─ node-releases@2.0.65
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/chicoxyzzy/node-releases
 │  ├─ publisher: Sergey Rubanov
@@ -4846,7 +4846,7 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/prosemirror-trailing-node
 │  └─ licenseFile: node_modules/prosemirror-trailing-node/LICENSE
-├─ prosemirror-transform@1.12.5
+├─ prosemirror-transform@1.12.6
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-transform
 │  ├─ path: node_modules/prosemirror-transform
@@ -5563,7 +5563,7 @@
 │  ├─ url: https://sindresorhus.com
 │  ├─ path: node_modules/strip-json-comments
 │  └─ licenseFile: node_modules/strip-json-comments/license
-├─ style-mod@4.1.4
+├─ style-mod@4.1.5
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/marijn/style-mod
 │  ├─ publisher: Marijn Haverbeke
@@ -5834,7 +5834,7 @@
 │  ├─ email: opensrc@ryanzim.com
 │  ├─ path: node_modules/universalify
 │  └─ licenseFile: node_modules/universalify/LICENSE
-├─ update-browserslist-db@1.3.4
+├─ update-browserslist-db@1.4.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserslist/update-db
 │  ├─ publisher: Andrey Sitnik
