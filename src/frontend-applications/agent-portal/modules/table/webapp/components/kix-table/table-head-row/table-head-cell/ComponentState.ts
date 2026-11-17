@@ -22,5 +22,6 @@ export class ComponentState extends AbstractComponentState {
     public resizeActive: boolean = false;
     public filterHovered: boolean = false;
     public filterIsShown: boolean = false;
+    public ariaLabelSort: string = '';
 
 }

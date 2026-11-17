@@ -43,9 +43,9 @@ class Component extends AbstractMarkoComponent<ComponentState> {
     }
 
     private async update(): Promise<void> {
-        this.state.translations = await TranslationService.createTranslationObject(
-            ['Translatable#Sort', 'Translatable#Hint_Button_Description']
-        );
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Sort', 'Translatable#Hint_Button_Description', 'Translatable#Expand', 'Translatable#Collapse'
+        ]);
 
         if (this.state.field?.property === this.state.field?.label) {
             const form = await FormService.getInstance().getForm(this.state.formId);

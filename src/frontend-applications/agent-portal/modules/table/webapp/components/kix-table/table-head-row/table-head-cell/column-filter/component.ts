@@ -31,6 +31,7 @@ class Component extends AbstractMarkoComponent<ComponentState> {
     public onInput(input: any): void {
         super.onInput(input);
         this.column = input.column;
+        this.setAriaLabel(input.columnTitle);
     }
 
     public async onMount(): Promise<void> {
@@ -58,9 +59,6 @@ class Component extends AbstractMarkoComponent<ComponentState> {
             };
             OverlayService.getInstance().registerOverlayListener(super.getEventSubscriberId(), overlayIconListener);
         }
-        this.state.translations = await TranslationService.createTranslationObject([
-            'Translatable#Filter Column'
-        ]);
     }
 
     public onDestroy(): void {
@@ -121,10 +119,16 @@ class Component extends AbstractMarkoComponent<ComponentState> {
         (this as any).emit('filterHovered', true);
     }
 
-    public filterLeaved(event): void {
+    public filterLeaved(event: Event): void {
         event.stopPropagation();
         event.preventDefault();
         (this as any).emit('filterHovered', false);
+    }
+
+    private async setAriaLabel(columnTitle: string): Promise<void> {
+        this.state.ariaLabel = await TranslationService.translate(
+            'Translatable#Filter {0} Column', [columnTitle]
+        );
     }
 }
 
