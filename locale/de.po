@@ -77,8 +77,8 @@ msgstr "Zugriffsebene"
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
-msgid "Accessibility is currently not fully supported for the calendar."
-msgstr ""
+msgid "Accessible_Description_Calendar_not_supported"
+msgstr "Die Barrierefreiheit wird für den Kalender derzeit noch nicht vollständig unterstützt."
 
 msgid "Account Information"
 msgstr "Kontoinformationen"
@@ -126,7 +126,7 @@ msgid "Add email account for incoming mails"
 msgstr "E-Mail-Konto für eingehende E-Mails einrichten"
 
 msgid "Add field"
-msgstr ""
+msgstr "Feld hinzufügen"
 
 msgid "Add initial table"
 msgstr "Tabelle hinzufügen"
@@ -328,7 +328,7 @@ msgstr ""
 "finden Sie im System Log."
 
 msgid "An error occurred while deleting the search template."
-msgstr ""
+msgstr "Beim Löschen der Suchvorlage ist ein Fehler aufgetreten."
 
 msgid "An error occurred."
 msgstr "Es ist ein Fehler aufgetreten."
@@ -537,6 +537,9 @@ msgstr "CSV-Export"
 msgid "CW"
 msgstr "KW"
 
+msgid "Calendar"
+msgstr "Kalender"
+
 msgid "Can not create link ({0})"
 msgstr "Verknüpfung konnte nicht angelegt werden ({0})"
 
@@ -660,6 +663,9 @@ msgstr "Schließen"
 
 msgid "Close Sidebar"
 msgstr "Seitenleiste schließen"
+
+msgid "Close Tab"
+msgstr "Tab schließen"
 
 msgid "Close all open tabs"
 msgstr "Alle offenen Tabs schließen"
@@ -800,7 +806,7 @@ msgid "Contact Information"
 msgstr "Kontaktinformationen"
 
 msgid "Contact selection for new Ticket"
-msgstr ""
+msgstr "Kontaktauswahl für neues Ticket"
 
 msgid "Contacts"
 msgstr "Kontakte"
@@ -872,7 +878,7 @@ msgid "Create Type"
 msgstr "Typ wird angelegt"
 
 msgid "Create new report with \"{0}\" format."
-msgstr ""
+msgstr "Neuen Bericht im Format \"{0}\" erstellen."
 
 msgid "Create new search template"
 msgstr "Neue Suchvorlage erstellen"
@@ -968,7 +974,7 @@ msgid "Day(s)"
 msgstr "Tag(e)"
 
 msgid "Days"
-msgstr ""
+msgstr "Tage"
 
 msgid "Default"
 msgstr "Standard"
@@ -1323,7 +1329,7 @@ msgid "End value is not given"
 msgstr "Endwert fehlt"
 
 msgid "Enter filter value"
-msgstr ""
+msgstr "Filterwert eingeben"
 
 msgid "Enter search value"
 msgstr "Suchbegriff eingeben"
@@ -1529,8 +1535,8 @@ msgstr "Dateiname"
 msgid "Filter"
 msgstr "Filter"
 
-msgid "Filter Column"
-msgstr ""
+msgid "Filter {0} Column"
+msgstr "Spalte {0} filtern"
 
 msgid "Filter Conditions"
 msgstr "Filterbedingungen"
@@ -1665,6 +1671,9 @@ msgstr "HTTP Type"
 
 msgid "Has access token"
 msgstr "Hat Zugriffstoken"
+
+msgid "Header"
+msgstr ""
 
 msgid "Hello"
 msgstr "Hallo"
@@ -3213,13 +3222,13 @@ msgid "Hide"
 msgstr "Ausblenden"
 
 msgid "High Contrast"
-msgstr ""
+msgstr "Hoher Kontrast"
 
 msgid "Hint"
 msgstr "Hinweis"
 
 msgid "Hint overlay for"
-msgstr ""
+msgstr "Hinweis-Overlay für"
 
 msgid "Hint_Button_Description"
 msgstr "Öffnet ein Overlay mit einem Hinweistext für das Eingabefeld."
@@ -3444,7 +3453,7 @@ msgid "Layer"
 msgstr "Layer"
 
 msgid "Left Sidebar"
-msgstr ""
+msgstr "Linke Sidebar"
 
 msgid "Legend"
 msgstr "Legende"
@@ -3550,6 +3559,9 @@ msgstr "E-Mail-Konten wurden erfolgreich gelöscht."
 
 msgid "Mail Filter Details"
 msgstr "Mailfilter Details"
+
+msgid "Main Menu"
+msgstr "Hauptmenü"
 
 msgid "Manuals"
 msgstr "Handbücher"
@@ -3811,10 +3823,10 @@ msgid "New Ticket"
 msgstr "Neues Ticket"
 
 msgid "New Ticket (Contact)"
-msgstr ""
+msgstr "Neues Ticket (Kontakt)"
 
 msgid "New Ticket (Organisation)"
-msgstr ""
+msgstr "Neues Ticket (Organisation)"
 
 msgid "New Tickets"
 msgstr "Neue Tickets"
@@ -3901,7 +3913,7 @@ msgid "No version available"
 msgstr "Keine Version verfügbar"
 
 msgid "No {0} found (add at least {1} characters)."
-msgstr "Keine {0} gefunden (mind. {1} Zeichen eingeben)."
+msgstr "Keine {0} gefunden (mind. {1} Zeichen hinzufügen)."
 
 msgid "No, thank you"
 msgstr "Nein, danke"
@@ -4038,9 +4050,6 @@ msgstr "Einmal pro Tag"
 msgid "Open"
 msgstr "Offen"
 
-msgid "Open Menu:"
-msgstr ""
-
 msgid "Open Sidebar"
 msgstr "Seitenleiste öffnen"
 
@@ -4052,6 +4061,9 @@ msgstr "Offene Tickets des Kontaktes"
 
 msgid "Open Tickets of Organisation"
 msgstr "Offene Tickets der Organisation"
+
+msgid "Open info modal"
+msgstr "Info-Modal öffnen"
 
 msgid "Open left sidebar"
 msgstr "Linke Sidebar Öffnen"
@@ -4066,13 +4078,13 @@ msgid "Open toolbar"
 msgstr "Toolbar Öffnen"
 
 msgid "Open with Enter"
-msgstr ""
+msgstr "Mit der Eingabetaste öffnen"
 
 msgid "Opens a hint overlay"
-msgstr ""
+msgstr "Öffnet ein Hinweis-Overlay"
 
 msgid "Opens an overlay"
-msgstr ""
+msgstr "Öffnet ein Overlay"
 
 msgid "Operator"
 msgstr "Operator"
@@ -4093,7 +4105,7 @@ msgid "Organisation Information"
 msgstr "Organisations-Informationen"
 
 msgid "Organisation selection for new Ticket"
-msgstr ""
+msgstr "Organisationsauswahl für neues Ticket"
 
 msgid "Organisations"
 msgstr "Organisationen"
@@ -4135,7 +4147,7 @@ msgid "Overall"
 msgstr "Summe"
 
 msgid "Overlay section"
-msgstr ""
+msgstr "Overlay Bereich"
 
 msgid "Overview"
 msgstr "Übersicht"
@@ -4490,13 +4502,16 @@ msgid "References"
 msgstr "Verweise"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Aktualisieren"
 
 msgid "Refresh Application"
 msgstr "Anwendung aktualisieren"
 
 msgid "Refresh Interval(sec)"
 msgstr "Refresh-Intervall (sec)"
+
+msgid "Refresh Tab"
+msgstr "Tab aktualisieren"
 
 msgid "RegEx"
 msgstr "RegEx"
@@ -4586,7 +4601,7 @@ msgid "Remove dependency to organisation"
 msgstr "Abhängigkeit zur Organisation lösen"
 
 msgid "Remove field"
-msgstr ""
+msgstr "Feld entfernen"
 
 msgid "Remove from Affected Assets"
 msgstr "Aus betroffenen Assets entfernen"
@@ -4718,7 +4733,7 @@ msgid "Richtext"
 msgstr "Richtext"
 
 msgid "Right Sidebar"
-msgstr ""
+msgstr "Rechte Sidebar"
 
 msgid "Role"
 msgstr "Rolle"
@@ -4816,16 +4831,16 @@ msgid "Scroll tabs to the right"
 msgstr "Blättern Sie die Registerkarten nach rechts"
 
 msgid "Scroll to article"
-msgstr ""
+msgstr "Zum Artikel scrollen"
 
 msgid "Search"
 msgstr "Suchen"
 
 msgid "Search Assets"
-msgstr ""
+msgstr "Nach Assets suchen"
 
 msgid "Search Criteria"
-msgstr ""
+msgstr "Suchkriterien"
 
 msgid "Search Limit"
 msgstr "Suchlimit"
@@ -4834,7 +4849,7 @@ msgid "Search Object"
 msgstr "Suchobjekt"
 
 msgid "Search Organisations and Contacts"
-msgstr ""
+msgstr "Nach Organisationen und Kontakte suchen"
 
 msgid "Search Results ({0})"
 msgstr "Suchergebnisse ({0})"
@@ -4855,13 +4870,13 @@ msgid "Search Results: Tickets"
 msgstr "Suchergebnisse: Tickets"
 
 msgid "Search Sort"
-msgstr ""
+msgstr "Suche sortieren"
 
 msgid "Search Templates"
 msgstr "Suchvorlagen"
 
 msgid "Search Tickets"
-msgstr "Suche Tickets"
+msgstr "Nach Tickets suchen"
 
 msgid "Search Title"
 msgstr "Name der Suche"
@@ -4870,7 +4885,7 @@ msgid "Search by tag"
 msgstr "Suche anhand Tags"
 
 msgid "Search communication history"
-msgstr ""
+msgstr "Kommunikationshistorie durchsuchen"
 
 msgid "Search defaults for {0} reseted."
 msgstr "Standard-Sucheinstellungen für {0} zurückgesetzt."
@@ -4915,13 +4930,13 @@ msgid "Select All"
 msgstr "Alle auswählen"
 
 msgid "Select None"
-msgstr "Keine Auswählen"
+msgstr "Keine auswählen"
 
 msgid "Select all"
 msgstr "Alle auswählen"
 
 msgid "Select attribute"
-msgstr ""
+msgstr "Attribut auswählen"
 
 msgid "Select entry"
 msgstr "Eintrag auswählen"
@@ -4933,10 +4948,10 @@ msgid "Select image file"
 msgstr "Bilddatei wählen"
 
 msgid "Select operator"
-msgstr ""
+msgstr "Operator auswählen"
 
 msgid "Select value"
-msgstr ""
+msgstr "Wert auswählen"
 
 msgid "Selected Search Criteria"
 msgstr "Gewählte Suchkriterien"
@@ -5035,7 +5050,7 @@ msgid "Show in agent preferences"
 msgstr "Anzeige Agenteneinstellung"
 
 msgid "Show password"
-msgstr ""
+msgstr "Passwort anzeigen"
 
 msgid "Show title in form"
 msgstr "Titel im Formular anzeigen"
@@ -5059,7 +5074,7 @@ msgid "Skip & Continue"
 msgstr "Überspringen & Weiter"
 
 msgid "Skip to main content"
-msgstr ""
+msgstr "Zum Hauptinhalt springen"
 
 msgid "Small Headers"
 msgstr "Kleine Header"
@@ -5087,6 +5102,9 @@ msgstr "Sortierreihenfolge"
 
 msgid "Sort order:"
 msgstr "Sortierreihenfolge:"
+
+msgid "Sort {0} Column"
+msgstr "Spalte {0} sortieren"
 
 msgid "Sortable"
 msgstr "Sortierbar"
@@ -5251,7 +5269,7 @@ msgid "System: Sysconfig ({0})"
 msgstr "System: SysConfig ({0})"
 
 msgid "Tab bar"
-msgstr ""
+msgstr "Tab-Leiste"
 
 msgid "Table"
 msgstr "Tabelle"
@@ -5390,7 +5408,7 @@ msgstr ""
 "Das eingegebene Jahr darf nur maximal {0} Jahre in der Vergangenheit liegen."
 
 msgid "Theme"
-msgstr ""
+msgstr "Design"
 
 msgid ""
 "There are open dialogs. Any data you may have entered will be lost. Continue?"
@@ -5403,6 +5421,10 @@ msgid ""
 "You can navigate within the submenu using the arrow keys. Pressing Enter "
 "executes the selected item from the submenu."
 msgstr ""
+"Diese Schaltfläche verfügt über ein Untermenü, das mit der Leertaste "
+"geöffnet oder geschlossen werden kann. Mit den Pfeiltasten können Sie "
+"innerhalb des Untermenüs navigieren. Durch Drücken der Eingabetaste wird "
+"der ausgewählte Eintrag aus dem Untermenü ausgeführt."
 
 msgid ""
 "This button has a submenu that can be opened or closed using the spacebar. "
@@ -5410,6 +5432,12 @@ msgid ""
 "executes the selected item from the submenu. If the submenu is not open, but "
 "you press Enter, the action linked to the button is executed immediately."
 msgstr ""
+"Diese Schaltfläche verfügt über ein Untermenü, das mit der Leertaste "
+"geöffnet oder geschlossen werden kann. Mit den Pfeiltasten können Sie "
+"innerhalb des Untermenüs navigieren. Durch Drücken der Eingabetaste wird "
+"der ausgewählte Eintrag aus dem Untermenü ausgeführt. Wenn das Untermenü "
+"nicht geöffnet ist und Sie die Eingabetaste drücken, wird die mit der "
+"Schaltfläche verknüpfte Aktion sofort ausgeführt."
 
 msgid ""
 "This is the administration panel. Please select a module from the explorer."
@@ -5421,6 +5449,8 @@ msgid ""
 "This list entry contains additional information that can be accessed by "
 "using the Tab key."
 msgstr ""
+"Dieser Listeneintrag enthält zusätzliche Informationen, die über die "
+"Tabulatortaste aufgerufen werden können."
 
 msgid "Thursday"
 msgstr "Donnerstag"
@@ -5713,7 +5743,7 @@ msgid "View Log File"
 msgstr "Log File Anzeigen"
 
 msgid "View Today"
-msgstr ""
+msgstr "Heute anzeigen"
 
 msgid "Viewable States"
 msgstr "Sichtbare Status"
@@ -5863,10 +5893,10 @@ msgid "between"
 msgstr "zwischen"
 
 msgid "change view to month"
-msgstr ""
+msgstr "Zur Monatsansicht wechseln"
 
 msgid "change view to week"
-msgstr ""
+msgstr "Zur Wochenansicht wechseln"
 
 msgid "checklist progress"
 msgstr "Fortschritt der Checkliste"
@@ -5887,7 +5917,7 @@ msgid "descending"
 msgstr "absteigend"
 
 msgid "disable calendar"
-msgstr ""
+msgstr "Kalender deaktivieren"
 
 msgid "download attachment"
 msgstr "Anhang herunterladen"
@@ -5902,7 +5932,7 @@ msgid "edited at {0} by {1}"
 msgstr "bearbeitet am {0} durch {1}"
 
 msgid "enable calendar"
-msgstr ""
+msgstr "Kalender aktivieren"
 
 msgid "ends with"
 msgstr "endet mit"
@@ -5953,7 +5983,7 @@ msgid "not modified"
 msgstr "********"
 
 msgid "out of 5 stars"
-msgstr ""
+msgstr "von 5 Sternen"
 
 msgid "owned by me"
 msgstr "in Bearbeitung durch mich"
@@ -7058,9 +7088,6 @@ msgstr "{0}: nur Leerzeichen als Wert sind nicht zulässig."
 
 #~ msgid "Templates"
 #~ msgstr "Vorlagen"
-
-#~ msgid "Calendar"
-#~ msgstr "Kalender"
 
 #~ msgid "Escalation time"
 #~ msgstr "Eskalationszeit"

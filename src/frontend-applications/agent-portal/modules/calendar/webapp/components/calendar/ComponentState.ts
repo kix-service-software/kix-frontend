@@ -19,7 +19,6 @@ export class ComponentState extends WidgetComponentState {
         public currentDate: string = '',
         public calendars: any[] = [],
         public calendarId: string = IdService.generateDateBasedId('calendar-'),
-        public description: string = 'Translatable#Accessibility is currently not fully supported for the calendar.'
     ) {
         super();
     }

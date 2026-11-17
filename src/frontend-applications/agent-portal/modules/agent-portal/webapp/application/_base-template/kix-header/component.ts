@@ -9,6 +9,7 @@
 
 import { KIXStyle } from '../../../../../base-components/model/KIXStyle';
 import { AbstractMarkoComponent } from '../../../../../base-components/webapp/core/AbstractMarkoComponent';
+import { TranslationService } from '../../../../../translation/webapp/core/TranslationService';
 import { ComponentState } from './ComponentState';
 
 class Component extends AbstractMarkoComponent<ComponentState> {
@@ -26,6 +27,10 @@ class Component extends AbstractMarkoComponent<ComponentState> {
         this.resizeListener = (): void => { this.resizeHandling(); };
         window.addEventListener('resize', this.resizeListener, false);
         this.resizeHandling();
+
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Header'
+        ]);
     }
 
     public onDestroy(): void {

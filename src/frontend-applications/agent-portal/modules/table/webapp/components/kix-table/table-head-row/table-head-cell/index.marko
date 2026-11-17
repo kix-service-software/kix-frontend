@@ -51,14 +51,8 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                         : null
                 )
                 aria-label=(
-                    state.column.getColumnConfiguration().sortable &&
-                    !state.column.getColumnConfiguration().showColumnTitle
-                        ? state.title
-                        : null
-                )
-                aria-description=(
                     state.column.getColumnConfiguration().sortable
-                        ? "Sort column"
+                        ? state.ariaLabelSort
                         : null
                 )
                 tabindex=(
@@ -92,6 +86,7 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
             <if(state.column.getColumnConfiguration().filterable)>
                 <column-filter
                     column=state.column
+                    columnTitle=state.title
                     on-changeFilterShownState("changeFilterShownState")
                     on-filterHovered("columnFilterHovered")
                 />

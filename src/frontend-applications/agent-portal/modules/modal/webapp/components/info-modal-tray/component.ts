@@ -12,6 +12,7 @@ import { ComponentState } from './ComponentState';
 import { ContextService } from '../../../../base-components/webapp/core/ContextService';
 import { ModalDescriptor } from '../../../model/ModalDescriptor';
 import { KIXModulesService } from '../../../../base-components/webapp/core/KIXModulesService';
+import { TranslationService } from '../../../../translation/webapp/core/TranslationService';
 
 declare const bootstrap: any;
 
@@ -29,6 +30,10 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
 
     public async onMount(): Promise<void> {
         this.context = ContextService.getInstance().getActiveContext();
+
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Open info modal'
+        ]);
     }
 
     public onDestroy(): void {

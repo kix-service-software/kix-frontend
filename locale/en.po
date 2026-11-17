@@ -77,8 +77,8 @@ msgstr "Access Level"
 msgid "Access denied"
 msgstr "Access denied"
 
-msgid "Accessibility is currently not fully supported for the calendar."
-msgstr ""
+msgid "Accessible_Description_Calendar_not_supported"
+msgstr "Accessibility is currently not fully supported for the calendar."
 
 msgid "Account Information"
 msgstr "Account Information"
@@ -526,6 +526,9 @@ msgstr ""
 msgid "CW"
 msgstr ""
 
+msgid "Calendar"
+msgstr ""
+
 msgid "Can not create link ({0})"
 msgstr ""
 
@@ -647,6 +650,9 @@ msgid "Close Overlay"
 msgstr "Close"
 
 msgid "Close Sidebar"
+msgstr ""
+
+msgid "Close Tab"
 msgstr ""
 
 msgid "Close all open tabs"
@@ -1515,7 +1521,7 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
-msgid "Filter Column"
+msgid "Filter {0} Column"
 msgstr ""
 
 msgid "Filter Conditions"
@@ -1646,6 +1652,9 @@ msgid "HTTP Type"
 msgstr ""
 
 msgid "Has access token"
+msgstr ""
+
+msgid "Header"
 msgstr ""
 
 msgid "Hello"
@@ -3375,6 +3384,9 @@ msgstr "Email Account(s) successfully removed."
 msgid "Mail Filter Details"
 msgstr ""
 
+msgid "Main Menu"
+msgstr ""
+
 msgid "Manuals"
 msgstr ""
 
@@ -3862,9 +3874,6 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-msgid "Open Menu:"
-msgstr ""
-
 msgid "Open Sidebar"
 msgstr ""
 
@@ -3875,6 +3884,9 @@ msgid "Open Tickets of Contact"
 msgstr ""
 
 msgid "Open Tickets of Organisation"
+msgstr ""
+
+msgid "Open info modal"
 msgstr ""
 
 msgid "Open left sidebar"
@@ -4318,6 +4330,9 @@ msgstr ""
 msgid "Refresh Interval(sec)"
 msgstr ""
 
+msgid "Refresh Tab"
+msgstr ""
+
 msgid "RegEx"
 msgstr ""
 
@@ -4640,7 +4655,7 @@ msgid "Search"
 msgstr ""
 
 msgid "Search Assets"
-msgstr ""
+msgstr "Search for Assets"
 
 msgid "Search Criteria"
 msgstr ""
@@ -4652,7 +4667,7 @@ msgid "Search Object"
 msgstr ""
 
 msgid "Search Organisations and Contacts"
-msgstr ""
+msgstr "Search for Organisations and Contacts"
 
 msgid "Search Results ({0})"
 msgstr ""
@@ -4673,7 +4688,7 @@ msgid "Search Results: Tickets"
 msgstr ""
 
 msgid "Search Sort"
-msgstr ""
+msgstr "Sort Search"
 
 msgid "Search Templates"
 msgstr ""
@@ -4904,6 +4919,9 @@ msgid "Sort order"
 msgstr ""
 
 msgid "Sort order:"
+msgstr ""
+
+msgid "Sort {0} Column"
 msgstr ""
 
 msgid "Sortable"

@@ -14,6 +14,7 @@ export class ComponentState extends AbstractComponentState {
     public constructor(
         public show: boolean = false,
         public active: boolean = false,
+        public ariaLabel: string = '',
     ) {
         super();
     }

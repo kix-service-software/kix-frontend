@@ -127,6 +127,10 @@ class Component extends AbstractMarkoComponent<ComponentState> {
         const widgetType = this.context.widgetService.getWidgetType(this.state.instanceId, this.context);
         const views = DataViewService.getInstance().getDataViews(objectType, widgetType);
 
+        for (const view of views) {
+            view.name = await TranslationService.translate(view.name);
+        };
+
         this.state.dataViews = views;
         this.state.hasViews = views.length > 0;
 

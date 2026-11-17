@@ -83,6 +83,7 @@ class Component extends AbstractMarkoComponent<ComponentState> {
                 );
             }
 
+            const oldTitle = this.state.title;
             if (columnConfig?.defaultText) {
                 this.state.title = await TranslationService.translate(
                     columnConfig.defaultText
@@ -104,7 +105,17 @@ class Component extends AbstractMarkoComponent<ComponentState> {
                     objectIds
                 );
             }
+            // when title changed, set sort aria label
+            if (oldTitle !== this.state.title) {
+                this.setAriaLabelSort(this.state.title);
+            }
         }
+    }
+
+    private async setAriaLabelSort(columnTitle: string): Promise<void> {
+        this.state.ariaLabelSort = await TranslationService.translate(
+            'Translatable#Sort {0} Column', [columnTitle]
+        );
     }
 
     private setSize(): void {

@@ -100,7 +100,7 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
         );
 
         this.state.translations = await TranslationService.createTranslationObject([
-            'Translatable#Clear Value', 'Translatable#Remove node'
+            'Translatable#Clear Value', 'Translatable#Remove node', 'Translatable#Search'
         ]);
 
         if (!this.state.readonly) {

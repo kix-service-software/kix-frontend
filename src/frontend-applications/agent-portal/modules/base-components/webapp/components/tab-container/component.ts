@@ -132,6 +132,10 @@ class TabLaneComponent extends AbstractMarkoComponent<ComponentState> {
             ]
         );
 
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Scroll tabs to the left', 'Translatable#Scroll tabs to the right'
+        ]);
+
         this.state.prepared = true;
     }
 
