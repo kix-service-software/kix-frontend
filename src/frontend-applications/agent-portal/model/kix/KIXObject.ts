@@ -51,12 +51,15 @@ export abstract class KIXObject extends BindableObject {
         this.displayValues = [];
         this.displayIcons = [];
         if (object) {
+            // SUSPECTED BUG: for...in also iterates over Prototyp-Methods/Accessors.
+            //      Will override override Prototyp-Methods/Accessors of subclass
             for (const key in object) {
                 if (typeof object[key] !== 'undefined') {
                     this[key] = object[key];
                 }
             }
 
+            // SUSBECTED BUG: uses shallow alias, not own copy
             this.displayValues = object.displayValues ? object.displayValues : [];
             this.DynamicFields = object.DynamicFields?.map((df) => new DynamicFieldValue(df));
 
