@@ -49,7 +49,14 @@ class TreeNodeComponent {
         const element = (this as any).getEl(this.state.nodeId);
         if (element) {
             if (this.state.node.navigationNode) {
-                BrowserUtil.scrollIntoViewIfNeeded(element);
+                const dropdown = element.closest('.select-input-list');
+                // Keep keyboard navigation visible without scrolling the surrounding form.
+                BrowserUtil.scrollIntoViewIfNeeded(
+                    element,
+                    dropdown?.parentElement
+                        ? { boundary: dropdown.parentElement }
+                        : {}
+                );
                 const parentElement = document.getElementById(this.focusField);
                 const inputElement = document.getElementById('form-list-input-' + this.treeId);
                 if (parentElement) {
