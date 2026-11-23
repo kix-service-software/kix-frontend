@@ -378,8 +378,7 @@ export class Extension extends KIXExtension implements IConfigurationExtension {
                         new DefaultColumnConfiguration(
                             null, null, null, '', false, false, false, false, 30,
                             false, false, false, null, false, 'add-to-affected-assets-cell',
-                            'Translatable#Contained in Affected Assets',
-                            undefined, undefined, undefined, undefined, undefined, true
+                            'Translatable#Contained in Affected Assets'
                         ),
                         new DefaultColumnConfiguration(
                             null, null, null, ConfigItemProperty.NUMBER, true, false, true, false, 120, true, true),
