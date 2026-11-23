@@ -12,32 +12,30 @@
 import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
-import { KIXObjectAPIService } from '../../../../../frontend-applications/agent-portal/server/services/KIXObjectAPIService';
-import { KIXObjectType } from '../../../../../frontend-applications/agent-portal/model/kix/KIXObjectType';
-import { KIXObject } from '../../../../../frontend-applications/agent-portal/model/kix/KIXObject';
-import { KIXObjectLoadingOptions } from '../../../../../frontend-applications/agent-portal/model/KIXObjectLoadingOptions';
 import { FilterCriteria } from '../../../../../frontend-applications/agent-portal/model/FilterCriteria';
-import { FilterType } from '../../../../../frontend-applications/agent-portal/model/FilterType';
-import { SearchOperator } from '../../../../../frontend-applications/agent-portal/modules/search/model/SearchOperator';
-import { SearchProperty } from '../../../../../frontend-applications/agent-portal/modules/search/model/SearchProperty';
 import { FilterDataType } from '../../../../../frontend-applications/agent-portal/model/FilterDataType';
+import { FilterType } from '../../../../../frontend-applications/agent-portal/model/FilterType';
+import { KIXObject } from '../../../../../frontend-applications/agent-portal/model/kix/KIXObject';
+import { KIXObjectProperty } from '../../../../../frontend-applications/agent-portal/model/kix/KIXObjectProperty';
+import { KIXObjectType } from '../../../../../frontend-applications/agent-portal/model/kix/KIXObjectType';
+import { KIXObjectLoadingOptions } from '../../../../../frontend-applications/agent-portal/model/KIXObjectLoadingOptions';
 import { SortOrder } from '../../../../../frontend-applications/agent-portal/model/SortOrder';
 import { ObjectIcon } from '../../../../../frontend-applications/agent-portal/modules/icon/model/ObjectIcon';
-import { KIXObjectProperty } from '../../../../../frontend-applications/agent-portal/model/kix/KIXObjectProperty';
-import { Error } from '../../../../../server/model/Error';
-import { ObjectResponse } from '../../../../../frontend-applications/agent-portal/server/services/ObjectResponse';
-import { HTTPResponse } from '../../../../../frontend-applications/agent-portal/server/services/HTTPResponse';
-import { Query } from '../../../../../server/model/rest/Query';
-import { UIComponentPermission } from '../../../../../frontend-applications/agent-portal/model/UIComponentPermission';
-import { CRUD } from '../../../../../server/model/rest/CRUD';
 import { JobProperty } from '../../../../../frontend-applications/agent-portal/modules/job/model/JobProperty';
-import { HttpService } from '../../../../../frontend-applications/agent-portal/server/services/HttpService';
+import { SearchOperator } from '../../../../../frontend-applications/agent-portal/modules/search/model/SearchOperator';
+import { SearchProperty } from '../../../../../frontend-applications/agent-portal/modules/search/model/SearchProperty';
 import { CacheService } from '../../../../../frontend-applications/agent-portal/server/services/cache';
-import { ObjectLoader } from '../../../../../frontend-applications/agent-portal/server/services/ObjectLoader';
+import { HTTPResponse } from '../../../../../frontend-applications/agent-portal/server/services/HTTPResponse';
+import { HttpService } from '../../../../../frontend-applications/agent-portal/server/services/HttpService';
+import { KIXObjectAPIService } from '../../../../../frontend-applications/agent-portal/server/services/KIXObjectAPIService';
 import { KIXObjectServiceRegistry } from '../../../../../frontend-applications/agent-portal/server/services/KIXObjectServiceRegistry';
-import { LoggingService } from '../../../../../server/services/LoggingService';
+import { ObjectLoader } from '../../../../../frontend-applications/agent-portal/server/services/ObjectLoader';
+import { ObjectResponse } from '../../../../../frontend-applications/agent-portal/server/services/ObjectResponse';
 import { PermissionService } from '../../../../../frontend-applications/agent-portal/server/services/PermissionService';
-import { ExtendedKIXObjectAPIService } from '../../../../../frontend-applications/agent-portal/server/services/ExtendedKIXObjectAPIService';
+import { Query } from '../../../../../server/model/rest/Query';
+import { LoggingService } from '../../../../../server/services/LoggingService';
+import { Error } from '../../../../../server/model/Error';
+
 
 chai.use(chaiAsPromised);
 const expect = chai.expect;
@@ -1225,6 +1223,31 @@ describe('Server / Services / KIXObjectAPIService', () => {
                 const hasRemoveMe = andEntries.some((e: any) => e.Field === 'REMOVE ME');
                 expect(hasRemoveMe, 'should filter out REMOVE ME criteria').to.be.false;
             }
+        });
+
+        it('Should only set query.search (not query.filter) when prepareAPIFilter returns empty', async () => {
+            const dfService = new (class extends TestKIXObjectAPIService {
+                protected objectType = KIXObjectType.DYNAMIC_FIELD;
+                protected RESOURCE_URI = 'system/dynamicfields';
+                public async prepareAPIFilter(criteria: FilterCriteria[]): Promise<FilterCriteria[]> {
+                    return [];
+                }
+            })();
+
+            const criteria = [
+                new FilterCriteria('Name', SearchOperator.EQUALS, FilterDataType.STRING, FilterType.AND, 'TestDF'),
+                new FilterCriteria('ObjectType', SearchOperator.EQUALS, FilterDataType.STRING, FilterType.AND, 'Ticket')
+            ];
+            const query: any = {};
+            const result = await dfService.buildFilter(criteria, 'DynamicField', query, 'token', 'DynamicField');
+
+            expect(result, 'should return true').to.be.true;
+            expect(query['filter'], 'should NOT set filter (prepareAPIFilter returned [])').to.be.undefined;
+            expect(query['search'], 'should set search with the criteria').to.be.a('string');
+
+            const parsed = JSON.parse(query['search']);
+            const andEntries = parsed.DynamicField?.AND || [];
+            expect(andEntries.length, 'should have both criteria in search').to.equal(2);
         });
 
     });

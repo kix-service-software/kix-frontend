@@ -13,8 +13,6 @@ import { KIXObjectServiceRegistry } from '../../../server/services/KIXObjectServ
 import { KIXObjectLoadingOptions } from '../../../model/KIXObjectLoadingOptions';
 import { KIXObjectSpecificLoadingOptions } from '../../../model/KIXObjectSpecificLoadingOptions';
 import { KIXObjectSpecificCreateOptions } from '../../../model/KIXObjectSpecificCreateOptions';
-import { LoggingService } from '../../../../../server/services/LoggingService';
-import { Error } from '../../../../../server/model/Error';
 import { DynamicField } from '../model/DynamicField';
 import { FilterCriteria } from '../../../model/FilterCriteria';
 import { DynamicFieldProperty } from '../model/DynamicFieldProperty';
@@ -147,6 +145,11 @@ export class DynamicFieldAPIService extends KIXObjectAPIService {
         }
         const dynamicFields = objectResponse?.objects || [];
         return dynamicFields && dynamicFields.length ? dynamicFields[0] : null;
+    }
+
+    public async prepareAPIFilter(criteria: FilterCriteria[], token: string): Promise<FilterCriteria[]> {
+        // TODO: allow nothing at the moment, maybe filter not needed anymore
+        return [];
     }
 
 }
