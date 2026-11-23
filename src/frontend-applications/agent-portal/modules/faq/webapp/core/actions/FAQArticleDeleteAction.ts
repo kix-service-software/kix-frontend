@@ -79,6 +79,7 @@ export class FAQArticleDeleteAction extends AbstractAction<Table> {
                 }, 1000);
             }
 
+            // SUSPECTED BUG: UI blocked when code above throws an error
             EventService.getInstance().publish(ApplicationEvent.APP_LOADING, { loading: false });
         }
     }
