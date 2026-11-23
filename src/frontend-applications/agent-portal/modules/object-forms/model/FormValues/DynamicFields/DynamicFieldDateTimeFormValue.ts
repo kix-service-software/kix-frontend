@@ -85,6 +85,7 @@ export class DynamicFieldDateTimeFormValue extends DateTimeFormValue {
         }
     }
 
+    // SUSPECTED BUG: different date formats used to set limits
     private setDatesLimit(config: any, disablePast = false, disableFuture = false): void {
         if (disablePast) {
             const date = new Date();
@@ -121,6 +122,7 @@ export class DynamicFieldDateTimeFormValue extends DateTimeFormValue {
 
     private parseYearsToInt(year: string): number {
         let number;
+        // SUSPECTED BUG: `Number.parseInt` never throws. Will provide `NaN`
         try {
             number = Number.parseInt(year);
         }
