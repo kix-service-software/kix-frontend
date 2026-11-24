@@ -60,7 +60,7 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
         this.initialOpenDropdown = super.getInputValue(input.initialOpenDropdown);
         this.state.displayText = super.getInputValue(input.displayText, true);
 
-        this.actionList = input.list || [];
+        this.actionList = input.list?.filter((a) => typeof a !== 'undefined' && a !== null) || [];
 
         if (this.initialized && this.actionList?.length && this.actionListChanged()) {
             this.updateActionList();

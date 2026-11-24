@@ -3679,6 +3679,9 @@ msgstr "Une fois par jour"
 msgid "Open"
 msgstr "Ouvrir"
 
+msgid "Open Menu:"
+msgstr ""
+
 msgid "Open Sidebar"
 msgstr "Ouvrir la barre latérale"
 

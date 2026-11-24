@@ -18,6 +18,8 @@ import { TranslationService } from '../../../translation/webapp/core/Translation
 import { ActionGroup } from '../../model/ActionGroup';
 import { ActionGroupConfiguration } from '../../model/ActionGroupConfiguration';
 import { ContextService } from './ContextService';
+import { WidgetConfiguration } from '../../../../model/configuration/WidgetConfiguration';
+import { ActionProvider } from './ActionProvider';
 
 export class ActionFactory<T extends AbstractAction> {
 
@@ -26,6 +28,7 @@ export class ActionFactory<T extends AbstractAction> {
     private blacklist: string[] = [];
     private widgetConfigurationActions: Map<ConfigurationType | string, string[]> = new Map();
     private widgetActions: Map<string, Array<new () => T>> = new Map();
+    private actionProvider: ActionProvider[] = [];
 
     private static INSTANCE: ActionFactory<AbstractAction> = null;
 
@@ -64,17 +67,22 @@ export class ActionFactory<T extends AbstractAction> {
         this.widgetActions.get(widgetId).push(action);
     }
 
-    public async getActionsForWidget(widgetId: string, contextInstanceId?: string): Promise<IAction[]> {
+    public registerActionProvider(provider: ActionProvider): void {
+        this.actionProvider.push(provider);
+    }
+
+    public async getActionsForWidget(
+        widgetConfiguration: WidgetConfiguration, contextInstanceId?: string
+    ): Promise<IAction[]> {
         const actions: IAction[] = [];
-        const actionConstructors = this.widgetActions.get(widgetId);
-        if (actionConstructors?.length) {
-            for (const ac of actionConstructors) {
-                const action = await this.createActionInstance(ac, undefined, undefined, contextInstanceId);
-                if (action) {
-                    actions.push(action);
-                }
+        const actionConstructors = this.widgetActions.get(widgetConfiguration?.widgetId) || [];
+        for (const ac of actionConstructors) {
+            const action = await this.createActionInstance(ac, undefined, undefined, contextInstanceId);
+            if (action) {
+                actions.push(action);
             }
         }
+
         return actions;
     }
 
@@ -86,8 +94,10 @@ export class ActionFactory<T extends AbstractAction> {
         return this.actions.has(actionId) && !this.blacklist.some((a) => a === actionId);
     }
 
+    // eslint-disable-next-line max-lines-per-function
     public async generateActions(
-        actionIds: string[] = [], data?: any, contextInstanceId?: string, groups?: ActionGroupConfiguration[]
+        actionIds: string[] = [], data?: any, contextInstanceId?: string, groups?: ActionGroupConfiguration[],
+        widgetConfiguration?: WidgetConfiguration
     ): Promise<AbstractAction[]> {
         if (!Array.isArray(actionIds)) {
             actionIds = [];
@@ -119,6 +129,21 @@ export class ActionFactory<T extends AbstractAction> {
                 }
             }
         }
+
+        const providerPromises = this.actionProvider
+            .filter((ap) => ap.isProviderForWidget(widgetConfiguration))
+            .map((ap) => ap.loadActions(contextInstanceId, data));
+
+        const result = await Promise.allSettled(providerPromises);
+
+        result
+            .filter((r) => r.status === 'rejected')
+            .forEach((r) => console.error('[ActionFactory] ActionProvider failed to load actions:', r.reason));
+
+        result
+            .filter((r) => r.status === 'fulfilled')
+            .filter((r) => Array.isArray(r.value))
+            .forEach((r) => actions.push(...r.value));
 
         return actions;
     }

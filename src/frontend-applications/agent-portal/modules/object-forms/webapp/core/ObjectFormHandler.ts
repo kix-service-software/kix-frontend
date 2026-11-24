@@ -163,6 +163,7 @@ export class ObjectFormHandler {
         }
     }
 
+    // eslint-disable-next-line max-lines-per-function
     public async commit(): Promise<string | number> {
 
         await this.objectFormValidator?.enable();
@@ -192,10 +193,11 @@ export class ObjectFormHandler {
 
         let id: string | number;
 
-        // do nothing
+        const objectType = this.objectFormValueMapper?.object?.KIXObjectType;
         const commitHandler = ObjectFormRegistry.getInstance().createObjectCommitHandler(this.objectFormValueMapper);
         if (commitHandler) {
-            id = await commitHandler.commitObject()
+            const allowedObjects = await this.context?.getObjectList(objectType + '_COMMIT');
+            id = await commitHandler.commitObject(allowedObjects?.map((o) => o.ObjectId))
                 .catch(async (error: Error) => {
                     const title = await TranslationService.translate('Translatable#Error on create:');
                     const content = new ComponentContent('list-with-title',
@@ -204,13 +206,14 @@ export class ObjectFormHandler {
                             list: [`${error.Code}: ${error.Message}`]
                         }
                     );
+
                     OverlayService.getInstance().openOverlay(
                         OverlayType.WARNING, null, content, 'Translatable#Error!', null, true
                     );
                     throw error;
                 });
         } else {
-            console.error(`No object commit handler for type: ${this.objectFormValueMapper?.object?.KIXObjectType}`);
+            console.error(`No object commit handler for type: ${objectType}`);
         }
 
         return id;

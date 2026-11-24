@@ -9,8 +9,9 @@
 
 import { BulkManager } from './BulkManager';
 import { KIXObjectType } from '../../../../model/kix/KIXObjectType';
-import { KIXObject } from '../../../../model/kix/KIXObject';
 import { LinkManager } from '../../../links/webapp/core/LinkManager';
+import { SysConfigService } from '../../../sysconfig/webapp/core';
+import { BulkConfiguration } from '../../model/BulkConfiguration';
 
 export class BulkService {
 
@@ -29,10 +30,25 @@ export class BulkService {
     private bulkManager: BulkManager[] = [];
     private linkManager: LinkManager[] = [];
 
-    public registerBulkManagerClass(
+    public async registerBulkManagerClass(
         objectType: KIXObjectType | string, bulkManagerClass: new () => BulkManager
-    ): void {
-        this.bulkManagerClasses.set(objectType, bulkManagerClass);
+    ): Promise<void> {
+        const bulkConfiguration = await SysConfigService.getInstance().getUIConfiguration<BulkConfiguration>(
+            BulkConfiguration.CONFIGURATION_ID
+        ).catch((e) => {
+            console.error(e);
+            return null;
+        });
+
+        let isEnabled = true;
+        const bulkConfigItem = bulkConfiguration?.items?.find((bi) => bi.objectType === objectType);
+        if (bulkConfigItem) {
+            isEnabled = bulkConfigItem.enabled;
+        }
+
+        if (isEnabled) {
+            this.bulkManagerClasses.set(objectType, bulkManagerClass);
+        }
     }
 
     public getBulkManager(objectType: KIXObjectType | string): BulkManager {

@@ -108,7 +108,7 @@ class WidgetComponent extends AbstractMarkoComponent<ComponentState> {
             (this as any).emit('minimizedChanged', this.state.minimized);
         }
         this.additionalActions = await ActionFactory.getInstance().getActionsForWidget(
-            this.state.widgetConfiguration?.widgetId, this.contextInstanceId
+            this.state.widgetConfiguration, this.contextInstanceId
         );
         this.prepareActions(this.state.actions);
 

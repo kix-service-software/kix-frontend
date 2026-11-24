@@ -57,6 +57,11 @@ export class FormInstance {
                 page.groups.forEach((g) => this.setDefaultValueAndParent(g.formFields));
             }
 
+            if (this.form.pages.some((p) => p.id === page.id)) {
+                // do not add a page with same id
+                return;
+            }
+
             if (!isNaN(index)) {
                 this.form.pages.splice(index, 0, page);
             } else {

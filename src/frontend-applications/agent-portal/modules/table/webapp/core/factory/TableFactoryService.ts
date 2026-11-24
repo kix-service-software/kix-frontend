@@ -209,7 +209,9 @@ export class TableFactoryService {
                         this.contextTableInstances.set(tableContextInstanceId, new Map());
                     }
                     this.contextTableInstances.get(tableContextInstanceId).set(tableKey, table);
-                    const eventData = new TableEventData(table.getTableId(), null, null, table);
+                    const eventData = new TableEventData(
+                        table.getTableId(), null, null, table, null, tableContextInstanceId
+                    );
                     EventService.getInstance().publish(TableEvent.TABLE_INSTANCE_REGISTERED, eventData);
                 }
             }

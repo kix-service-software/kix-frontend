@@ -16,6 +16,7 @@ export class TableEventData {
         public rowId?: string,
         public columnId?: string,
         public table?: Table,
-        public openRows?: boolean
+        public openRows?: boolean,
+        public contextInstanceId?: string
     ) { }
 }
