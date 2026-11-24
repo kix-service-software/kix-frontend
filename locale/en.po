@@ -3873,9 +3873,6 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-msgid "Open Menu:"
-msgstr ""
-
 msgid "Open Sidebar"
 msgstr ""
 
