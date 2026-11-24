@@ -326,6 +326,9 @@ msgstr ""
 msgid "An error occurred while deleting the search template."
 msgstr ""
 
+msgid "An error occurred while removing the print templates."
+msgstr ""
+
 msgid "An error occurred."
 msgstr "Une erreur s'est produite."
 
@@ -373,6 +376,15 @@ msgstr "L'article a été imprimé"
 
 msgid "Asset"
 msgstr "Actif"
+
+msgid "Asset "
+msgstr ""
+
+msgid "Asset (Hardware)"
+msgstr ""
+
+msgid "Asset (Software)"
+msgstr ""
 
 msgid "Asset Class Details"
 msgstr "Détails de la classe d'actifs"
@@ -532,9 +544,6 @@ msgstr "Exportation CSV"
 
 msgid "CW"
 msgstr "CW"
-
-msgid "Calendar"
-msgstr ""
 
 msgid "Can not create link ({0})"
 msgstr "Impossible de créer un lien ({0})"
@@ -991,6 +1000,9 @@ msgstr "Valeurs par défaut"
 msgid "Define notification template"
 msgstr "Définir un modèle de notification"
 
+msgid "Definition"
+msgstr ""
+
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -1183,6 +1195,9 @@ msgstr "Modifier l'organisation"
 
 msgid "Edit Personal Settings"
 msgstr "Modifier les paramètres personnels"
+
+msgid "Edit Print Template"
+msgstr ""
 
 msgid "Edit Priority"
 msgstr "Modifier la priorité"
@@ -1436,6 +1451,12 @@ msgstr "Article de la FAQ"
 msgid "FAQ Article History"
 msgstr "FAQ Historique des articles"
 
+msgid "FAQ Article could not be printed"
+msgstr ""
+
+msgid "FAQ Article has printed"
+msgstr ""
+
 msgid "FAQ Articles successfully removed."
 msgstr "Les articles de la FAQ ont été supprimés avec succès."
 
@@ -1535,9 +1556,6 @@ msgstr "Nom de fichier"
 msgid "Filter"
 msgstr "Filtre"
 
-msgid "Filter {0} Column"
-msgstr ""
-
 msgid "Filter Conditions"
 msgstr "Conditions de filtrage"
 
@@ -1552,6 +1570,9 @@ msgstr "Filtre dans la liste"
 
 msgid "Filter successfully removed."
 msgstr "Le filtre a été supprimé avec succès."
+
+msgid "Filter {0} Column"
+msgstr ""
 
 msgid "Filterable"
 msgstr "Filtrable"
@@ -1775,6 +1796,36 @@ msgid "Helptext_Admin_GeneralCatalogCreate_Validity"
 msgstr ""
 "La classe Catalogue général ne peut être utilisée dans le système que si "
 "elle est définie sur « valide »."
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Comment"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Content"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Expands"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Footer"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Header"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Page"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_footer"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Name"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Object"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Validity"
+msgstr ""
 
 msgid "Helptext_Admin_JobCreateEdit_ActionSkip"
 msgstr ""
@@ -2997,6 +3048,9 @@ msgid "Inserted email address must not be a system address ({0})."
 msgstr ""
 "L'adresse électronique insérée ne doit pas être une adresse système ({0})."
 
+msgid "Internal"
+msgstr ""
+
 msgid "Internal Field"
 msgstr "Champ interne"
 
@@ -3011,6 +3065,15 @@ msgstr "Date invalide pour la date en attente."
 
 msgid "Is asynchronous"
 msgstr "Est asynchrone"
+
+msgid "It is not an array of hashs, or the field is empty!"
+msgstr ""
+
+msgid "It is not an array of strings, or the field is empty!"
+msgstr ""
+
+msgid "It is not an hash, or the field is empty!"
+msgstr ""
 
 msgid "Item Separator"
 msgstr "Séparateur d'articles"
@@ -3412,6 +3475,9 @@ msgstr "Nouvelle page"
 msgid "New Password"
 msgstr "Nouveau mot de passe"
 
+msgid "New Print Template"
+msgstr ""
+
 msgid "New Priority"
 msgstr "Nouvelle priorité"
 
@@ -3514,6 +3580,9 @@ msgstr "Pas d'article"
 msgid "No Channel"
 msgstr "Pas de canal"
 
+msgid "No PDF generated for this FAQ Article"
+msgstr ""
+
 msgid "No article available."
 msgstr "Pas d'article disponible."
 
@@ -3549,6 +3618,9 @@ msgstr "Non, merci"
 
 msgid "No."
 msgstr "Non."
+
+msgid "Not all Print Templates could be removed."
+msgstr ""
 
 msgid "Not available (not any more or not yet)"
 msgstr "Non disponible (plus ou pas encore)"
@@ -3930,6 +4002,12 @@ msgstr "Fin du plan"
 msgid "Plan: {0} - {1}"
 msgstr "Plan : {0} - {1}"
 
+msgid ""
+"Please ensure that the following {0} PDF templates are not used by any "
+"object action or automation. Deleting a PDF template anyway will cause "
+"failure of such. Are you sure?"
+msgstr ""
+
 msgid "Please enter a search term for an organisation."
 msgstr "Veuillez saisir un terme de recherche pour une organisation."
 
@@ -3974,6 +4052,9 @@ msgstr "Préparer les pièces jointes (0/{0})"
 msgid "Prepare Attachments ({0}/{1})"
 msgstr "Préparer les pièces jointes ({0}/{1})"
 
+msgid "Prepare FAQ Article for print"
+msgstr ""
+
 msgid "Prepare File Download"
 msgstr "Préparer le téléchargement du fichier"
 
@@ -4000,6 +4081,15 @@ msgstr "Organisation primaire"
 
 msgid "Print"
 msgstr "Imprimer"
+
+msgid "Print Template"
+msgstr ""
+
+msgid "Print Templates"
+msgstr ""
+
+msgid "Print Templates successfully removed."
+msgstr ""
 
 msgid "Prio"
 msgstr "Prio"
@@ -4187,6 +4277,9 @@ msgstr "Supprimer des comptes de messagerie"
 msgid "Remove Notifications"
 msgstr "Supprimer les notifications"
 
+msgid "Remove Print Templates"
+msgstr ""
+
 msgid "Remove Priorities"
 msgstr "Supprimer les priorités"
 
@@ -4207,6 +4300,9 @@ msgstr "Supprimer les modules de texte"
 
 msgid "Remove Types"
 msgstr "Supprimer les types"
+
+msgid "Remove Widget"
+msgstr ""
 
 msgid "Remove dependency to organisation"
 msgstr "Supprimer la dépendance à l'égard de l'organisation"
@@ -4555,6 +4651,9 @@ msgstr "Sélectionner une entrée"
 
 msgid "Select file"
 msgstr "Sélectionner un fichier"
+
+msgid "Select icon"
+msgstr ""
 
 msgid "Select image file"
 msgstr "Sélectionner un fichier image"
@@ -5270,6 +5369,9 @@ msgstr "Contexte d'utilisation"
 
 msgid "Use KIX CSS"
 msgstr "Utiliser KIX CSS"
+
+msgid "Use default icon"
+msgstr ""
 
 msgid "User"
 msgstr "Utilisateur"

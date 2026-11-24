@@ -332,6 +332,9 @@ msgstr ""
 msgid "An error occurred while deleting the search template."
 msgstr "Beim Löschen der Suchvorlage ist ein Fehler aufgetreten."
 
+msgid "An error occurred while removing the print templates."
+msgstr ""
+
 msgid "An error occurred."
 msgstr "Es ist ein Fehler aufgetreten."
 
@@ -379,6 +382,15 @@ msgstr "Artikel wurde gedruckt"
 
 msgid "Asset"
 msgstr "Asset"
+
+msgid "Asset "
+msgstr ""
+
+msgid "Asset (Hardware)"
+msgstr ""
+
+msgid "Asset (Software)"
+msgstr ""
 
 msgid "Asset Class Details"
 msgstr "Assetklassendetails"
@@ -538,9 +550,6 @@ msgstr "CSV-Export"
 
 msgid "CW"
 msgstr "KW"
-
-msgid "Calendar"
-msgstr "Kalender"
 
 msgid "Can not create link ({0})"
 msgstr "Verknüpfung konnte nicht angelegt werden ({0})"
@@ -993,6 +1002,9 @@ msgstr "Vordefinierte Werte"
 msgid "Define notification template"
 msgstr "Benachrichtigungs-Layout definieren"
 
+msgid "Definition"
+msgstr ""
+
 msgid "Delete"
 msgstr "Löschen"
 
@@ -1185,6 +1197,9 @@ msgstr "Organisation bearbeiten"
 
 msgid "Edit Personal Settings"
 msgstr "Persönliche Einstellungen bearbeiten"
+
+msgid "Edit Print Template"
+msgstr ""
 
 msgid "Edit Priority"
 msgstr "Priorität bearbeiten"
@@ -1438,6 +1453,12 @@ msgstr "FAQ Artikel"
 msgid "FAQ Article History"
 msgstr "FAQ Artikel Historie"
 
+msgid "FAQ Article could not be printed"
+msgstr ""
+
+msgid "FAQ Article has printed"
+msgstr ""
+
 msgid "FAQ Articles successfully removed."
 msgstr "FAQ Artikel erfolgreich entfernt."
 
@@ -1537,9 +1558,6 @@ msgstr "Dateiname"
 msgid "Filter"
 msgstr "Filter"
 
-msgid "Filter {0} Column"
-msgstr "Spalte {0} filtern"
-
 msgid "Filter Conditions"
 msgstr "Filterbedingungen"
 
@@ -1554,6 +1572,9 @@ msgstr "Filtern in Liste"
 
 msgid "Filter successfully removed."
 msgstr "Filter wurde(n) erfolgreich gelöscht."
+
+msgid "Filter {0} Column"
+msgstr "Spalte {0} filtern"
 
 msgid "Filterable"
 msgstr "Filterbar"
@@ -1777,6 +1798,36 @@ msgid "Helptext_Admin_GeneralCatalogCreate_Validity"
 msgstr ""
 "Die General Catalog Klasse kann nur verwendet werden, wenn sie „gültig“ "
 "gesetzt ist."
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Comment"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Content"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Expands"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Footer"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Header"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Page"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_footer"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Name"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Object"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Validity"
+msgstr ""
 
 msgid "Helptext_Admin_JobCreateEdit_ActionSkip"
 msgstr ""
@@ -3369,6 +3420,9 @@ msgstr "Die eingegebene E-Mail-Adresse ist ungültig"
 msgid "Inserted email address must not be a system address ({0})."
 msgstr "Die eingegebene E-Mail-Adresse darf keine Systemadresse sein ({0})."
 
+msgid "Internal"
+msgstr ""
+
 msgid "Internal Field"
 msgstr "Intern"
 
@@ -3383,6 +3437,15 @@ msgstr "Ungültiges Datum bei 'Warten bis'"
 
 msgid "Is asynchronous"
 msgstr "Ist asynchron"
+
+msgid "It is not an array of hashs, or the field is empty!"
+msgstr ""
+
+msgid "It is not an array of strings, or the field is empty!"
+msgstr ""
+
+msgid "It is not an hash, or the field is empty!"
+msgstr ""
 
 msgid "Item Separator"
 msgstr "Einzeleintrag-Separator"
@@ -3784,6 +3847,9 @@ msgstr "Neue Seite"
 msgid "New Password"
 msgstr "Neues Passwort"
 
+msgid "New Print Template"
+msgstr ""
+
 msgid "New Priority"
 msgstr "Neue Priorität"
 
@@ -3886,6 +3952,9 @@ msgstr "Kein Artikel"
 msgid "No Channel"
 msgstr "Kein Kanal"
 
+msgid "No PDF generated for this FAQ Article"
+msgstr ""
+
 msgid "No article available."
 msgstr "Kein Artikel verfügbar."
 
@@ -3921,6 +3990,9 @@ msgstr "Nein, danke"
 
 msgid "No."
 msgstr "Nr."
+
+msgid "Not all Print Templates could be removed."
+msgstr ""
 
 msgid "Not available (not any more or not yet)"
 msgstr "Noch nicht verfügbar / nicht mehr verfügbar"
@@ -4301,6 +4373,12 @@ msgstr "Plan Ende"
 msgid "Plan: {0} - {1}"
 msgstr "Plan: {0} - {1}"
 
+msgid ""
+"Please ensure that the following {0} PDF templates are not used by any "
+"object action or automation. Deleting a PDF template anyway will cause "
+"failure of such. Are you sure?"
+msgstr ""
+
 msgid "Please enter a search term for an organisation."
 msgstr "Bitte geben Sie einen Suchbegriff für eine Organisation ein."
 
@@ -4343,6 +4421,9 @@ msgstr "Vorbereitung Anlagen ({0}/{0})"
 msgid "Prepare Attachments ({0}/{1})"
 msgstr "Vorbereitung Anlagen ({0}/{1})"
 
+msgid "Prepare FAQ Article for print"
+msgstr ""
+
 msgid "Prepare File Download"
 msgstr "Vorbereitung Datei-Download"
 
@@ -4369,6 +4450,15 @@ msgstr "Primäre Organisation"
 
 msgid "Print"
 msgstr "Drucken"
+
+msgid "Print Template"
+msgstr ""
+
+msgid "Print Templates"
+msgstr ""
+
+msgid "Print Templates successfully removed."
+msgstr ""
 
 msgid "Prio"
 msgstr "Prio"
@@ -4577,6 +4667,9 @@ msgstr "E-Mail-Konten löschen"
 msgid "Remove Notifications"
 msgstr "Benachrichtigungen löschen"
 
+msgid "Remove Print Templates"
+msgstr ""
+
 msgid "Remove Priorities"
 msgstr "Prioritäten löschen"
 
@@ -4597,6 +4690,9 @@ msgstr "Textbausteine Entfernen"
 
 msgid "Remove Types"
 msgstr "Typen löschen"
+
+msgid "Remove Widget"
+msgstr ""
 
 msgid "Remove dependency to organisation"
 msgstr "Abhängigkeit zur Organisation lösen"
@@ -4944,6 +5040,9 @@ msgstr "Eintrag auswählen"
 
 msgid "Select file"
 msgstr "Datei auswählen"
+
+msgid "Select icon"
+msgstr ""
 
 msgid "Select image file"
 msgstr "Bilddatei wählen"
@@ -5677,6 +5776,9 @@ msgstr "Nutzungskontext"
 msgid "Use KIX CSS"
 msgstr "KIX CSS verwenden"
 
+msgid "Use default icon"
+msgstr ""
+
 msgid "User"
 msgstr "Nutzer"
 
@@ -6133,6 +6235,9 @@ msgstr "{0}: hat keinen Wert."
 
 msgid "{0}: just white spaces as value is not allowed."
 msgstr "{0}: nur Leerzeichen als Wert sind nicht zulässig."
+
+#~ msgid "Calendar"
+#~ msgstr "Kalender"
 
 #~ msgid "CMDB"
 #~ msgstr "Assets"
