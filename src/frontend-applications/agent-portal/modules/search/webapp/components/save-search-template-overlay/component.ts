@@ -16,6 +16,7 @@ import { EventService } from '../../../../base-components/webapp/core/EventServi
 import { ContextEvents } from '../../../../base-components/webapp/core/ContextEvents';
 import { SearchContext } from '../../core/SearchContext';
 import { KIXModulesService } from '../../../../base-components/webapp/core/KIXModulesService';
+import { ObjectIcon } from '../../../../icon/model/ObjectIcon';
 
 declare const bootstrap: any;
 
@@ -32,10 +33,14 @@ class Component extends AbstractMarkoComponent<ComponentState, SearchContext> {
     public async onMount(): Promise<void> {
         await super.onMount();
         this.state.translations = await TranslationService.createTranslationObject([
-            'Translatable#Cancel', 'Translatable#Save', 'Translatable#Search Title'
+            'Translatable#Title', 'Translatable#Cancel', 'Translatable#Save',
+            'Translatable#Search Title', 'Translatable#Save Search',
+            'Translatable#Description', 'Translatable#Icon'
         ]);
 
         const cache = this.context?.getSearchCache();
+        this.state.description = cache?.description || '';
+        this.state.icon = cache?.icon || null;
 
         // saved search?
         if (cache?.name) {
@@ -47,6 +52,8 @@ class Component extends AbstractMarkoComponent<ComponentState, SearchContext> {
             if (savedSearch) {
                 this.state.newSearch = false;
                 this.loadedSearchId = cache.id;
+                this.state.description = savedSearch.description || '';
+                this.state.icon = savedSearch.icon || null;
 
                 // own shared search
                 if (savedSearch.userId) {
@@ -65,7 +72,29 @@ class Component extends AbstractMarkoComponent<ComponentState, SearchContext> {
             this.state.name = event?.target?.value !== '' ? event.target.value : null;
             this.validateTitle();
         }, 200);
+    }
 
+    public descriptionChanged(event: any): void {
+        this.state.description = event?.target?.value || '';
+    }
+
+    public toggleIconChooser(): void {
+        this.state.showIconChooser = !this.state.showIconChooser;
+    }
+
+    public iconChanged(icon: string | ObjectIcon): void {
+        this.state.icon = icon;
+        this.state.showIconChooser = false;
+    }
+
+    public resetIcon(): void {
+        this.state.icon = null;
+        this.state.showIconChooser = false;
+    }
+
+    public getPreviewIcon(): string | ObjectIcon {
+        const cache = this.context?.getSearchCache();
+        return this.state.icon || SearchService.getInstance().getSearchIcon(cache?.objectType);
     }
 
     public shareChanged(event: any): void {
@@ -166,7 +195,13 @@ class Component extends AbstractMarkoComponent<ComponentState, SearchContext> {
     }
 
     private async saveSearch(id?: string): Promise<void> {
-        await this.context?.saveCache(id, this.state.name, this.state.share);
+        await this.context?.saveCache(
+            id,
+            this.state.name,
+            this.state.share,
+            this.state.description,
+            this.state.icon
+        );
         BrowserUtil.openSuccessOverlay('Translatable#Search successfully saved.');
 
         EventService.getInstance().publish(ContextEvents.CONTEXT_DISPLAY_TEXT_CHANGED, this.context);

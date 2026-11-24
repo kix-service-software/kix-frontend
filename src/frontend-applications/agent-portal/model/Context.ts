@@ -446,7 +446,12 @@ export abstract class Context {
         if (this.configuration.customizable) {
             userWidgets = await this.getUserWidgetList('content');
         }
-        const widgets = this.mergeWidgetLists(content, userWidgets);
+        const widgets = userWidgets.length
+            ? this.mergeWidgetLists(
+                [...content, ...(this.configuration.others || [])],
+                userWidgets
+            )
+            : content;
 
         const allowedWidgets = await this.filterAllowedWidgets(widgets);
         return allowedWidgets;

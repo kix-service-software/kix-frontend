@@ -128,10 +128,14 @@ export abstract class SearchContext extends Context {
         return title;
     }
 
-    public async saveCache(id: string, name: string, share?: boolean): Promise<void> {
+    public async saveCache(
+        id: string, name: string, share?: boolean, description?: string, icon?: string | ObjectIcon
+    ): Promise<void> {
         if (this.searchCache) {
             const search = SearchCache.create(this.searchCache, !id);
             search.name = name;
+            search.description = description || '';
+            search.icon = icon || null;
 
             if (id) {
                 search.id = id;
