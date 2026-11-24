@@ -25,7 +25,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/core
 │  └─ licenseFile: node_modules/@babel/core/LICENSE
-├─ @babel/generator@7.29.8
+├─ @babel/generator@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -39,21 +39,21 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-annotate-as-pure
 │  └─ licenseFile: node_modules/@babel/helper-annotate-as-pure/LICENSE
-├─ @babel/helper-compilation-targets@7.29.7
+├─ @babel/helper-compilation-targets@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-compilation-targets
 │  └─ licenseFile: node_modules/@babel/helper-compilation-targets/LICENSE
-├─ @babel/helper-create-class-features-plugin@7.29.7
+├─ @babel/helper-create-class-features-plugin@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-create-class-features-plugin
 │  └─ licenseFile: node_modules/@babel/helper-create-class-features-plugin/LICENSE
-├─ @babel/helper-create-regexp-features-plugin@7.29.7
+├─ @babel/helper-create-regexp-features-plugin@7.29.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -72,7 +72,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-globals
 │  └─ licenseFile: node_modules/@babel/helper-globals/LICENSE
-├─ @babel/helper-member-expression-to-functions@7.29.7
+├─ @babel/helper-member-expression-to-functions@7.29.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -86,7 +86,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-module-imports
 │  └─ licenseFile: node_modules/@babel/helper-module-imports/LICENSE
-├─ @babel/helper-module-transforms@7.29.7
+├─ @babel/helper-module-transforms@7.29.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -121,14 +121,14 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-replace-supers
 │  └─ licenseFile: node_modules/@babel/helper-replace-supers/LICENSE
-├─ @babel/helper-skip-transparent-expression-wrappers@7.29.7
+├─ @babel/helper-skip-transparent-expression-wrappers@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-skip-transparent-expression-wrappers
 │  └─ licenseFile: node_modules/@babel/helper-skip-transparent-expression-wrappers/LICENSE
-├─ @babel/helper-string-parser@7.29.7
+├─ @babel/helper-string-parser@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -149,21 +149,21 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-validator-option
 │  └─ licenseFile: node_modules/@babel/helper-validator-option/LICENSE
-├─ @babel/helper-wrap-function@7.29.7
+├─ @babel/helper-wrap-function@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helper-wrap-function
 │  └─ licenseFile: node_modules/@babel/helper-wrap-function/LICENSE
-├─ @babel/helpers@7.29.7
+├─ @babel/helpers@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/helpers
 │  └─ licenseFile: node_modules/@babel/helpers/LICENSE
-├─ @babel/parser@7.29.9
+├─ @babel/parser@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -261,7 +261,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-block-scoped-functions
 │  └─ licenseFile: node_modules/@babel/plugin-transform-block-scoped-functions/LICENSE
-├─ @babel/plugin-transform-block-scoping@7.29.7
+├─ @babel/plugin-transform-block-scoping@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -275,28 +275,28 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-class-properties
 │  └─ licenseFile: node_modules/@babel/plugin-transform-class-properties/LICENSE
-├─ @babel/plugin-transform-class-static-block@7.29.7
+├─ @babel/plugin-transform-class-static-block@7.29.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-class-static-block
 │  └─ licenseFile: node_modules/@babel/plugin-transform-class-static-block/LICENSE
-├─ @babel/plugin-transform-classes@7.29.7
+├─ @babel/plugin-transform-classes@7.29.11
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-classes
 │  └─ licenseFile: node_modules/@babel/plugin-transform-classes/LICENSE
-├─ @babel/plugin-transform-computed-properties@7.29.7
+├─ @babel/plugin-transform-computed-properties@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-computed-properties
 │  └─ licenseFile: node_modules/@babel/plugin-transform-computed-properties/LICENSE
-├─ @babel/plugin-transform-destructuring@7.29.7
+├─ @babel/plugin-transform-destructuring@7.29.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -310,7 +310,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-dotall-regex
 │  └─ licenseFile: node_modules/@babel/plugin-transform-dotall-regex/LICENSE
-├─ @babel/plugin-transform-duplicate-keys@7.29.7
+├─ @babel/plugin-transform-duplicate-keys@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -331,7 +331,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-dynamic-import
 │  └─ licenseFile: node_modules/@babel/plugin-transform-dynamic-import/LICENSE
-├─ @babel/plugin-transform-explicit-resource-management@7.29.7
+├─ @babel/plugin-transform-explicit-resource-management@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -345,14 +345,14 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-exponentiation-operator
 │  └─ licenseFile: node_modules/@babel/plugin-transform-exponentiation-operator/LICENSE
-├─ @babel/plugin-transform-export-namespace-from@7.29.7
+├─ @babel/plugin-transform-export-namespace-from@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-export-namespace-from
 │  └─ licenseFile: node_modules/@babel/plugin-transform-export-namespace-from/LICENSE
-├─ @babel/plugin-transform-for-of@7.29.7
+├─ @babel/plugin-transform-for-of@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -394,28 +394,28 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-member-expression-literals
 │  └─ licenseFile: node_modules/@babel/plugin-transform-member-expression-literals/LICENSE
-├─ @babel/plugin-transform-modules-amd@7.29.7
+├─ @babel/plugin-transform-modules-amd@7.29.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-modules-amd
 │  └─ licenseFile: node_modules/@babel/plugin-transform-modules-amd/LICENSE
-├─ @babel/plugin-transform-modules-commonjs@7.29.7
+├─ @babel/plugin-transform-modules-commonjs@7.29.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-modules-commonjs
 │  └─ licenseFile: node_modules/@babel/plugin-transform-modules-commonjs/LICENSE
-├─ @babel/plugin-transform-modules-systemjs@7.29.8
+├─ @babel/plugin-transform-modules-systemjs@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-modules-systemjs
 │  └─ licenseFile: node_modules/@babel/plugin-transform-modules-systemjs/LICENSE
-├─ @babel/plugin-transform-modules-umd@7.29.7
+├─ @babel/plugin-transform-modules-umd@7.29.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -506,7 +506,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-property-literals
 │  └─ licenseFile: node_modules/@babel/plugin-transform-property-literals/LICENSE
-├─ @babel/plugin-transform-regenerator@7.29.8
+├─ @babel/plugin-transform-regenerator@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -534,7 +534,7 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/plugin-transform-shorthand-properties
 │  └─ licenseFile: node_modules/@babel/plugin-transform-shorthand-properties/LICENSE
-├─ @babel/plugin-transform-spread@7.29.8
+├─ @babel/plugin-transform-spread@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -602,7 +602,7 @@
 │  ├─ repository: https://github.com/babel/preset-modules
 │  ├─ path: node_modules/@babel/preset-modules
 │  └─ licenseFile: node_modules/@babel/preset-modules/LICENSE
-├─ @babel/runtime@7.29.7
+├─ @babel/runtime@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
@@ -616,21 +616,21 @@
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/template
 │  └─ licenseFile: node_modules/@babel/template/LICENSE
-├─ @babel/traverse@7.29.8
+├─ @babel/traverse@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/traverse
 │  └─ licenseFile: node_modules/@babel/traverse/LICENSE
-├─ @babel/types@7.29.8
+├─ @babel/types@7.29.15
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/babel/babel
 │  ├─ publisher: The Babel Team
 │  ├─ url: https://babel.dev/team
 │  ├─ path: node_modules/@babel/types
 │  └─ licenseFile: node_modules/@babel/types/LICENSE
-├─ @codemirror/autocomplete@6.20.3
+├─ @codemirror/autocomplete@6.20.4
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/autocomplete
 │  ├─ publisher: Marijn Haverbeke
@@ -710,7 +710,7 @@
 │  ├─ url: http://marijnhaverbeke.nl
 │  ├─ path: node_modules/@codemirror/lang-yaml
 │  └─ licenseFile: node_modules/@codemirror/lang-yaml/LICENSE
-├─ @codemirror/language@6.12.4
+├─ @codemirror/language@6.13.1
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/language
 │  ├─ publisher: Marijn Haverbeke
@@ -718,7 +718,7 @@
 │  ├─ url: http://marijnhaverbeke.nl
 │  ├─ path: node_modules/@codemirror/language
 │  └─ licenseFile: node_modules/@codemirror/language/LICENSE
-├─ @codemirror/legacy-modes@6.5.4
+├─ @codemirror/legacy-modes@6.5.5
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/legacy-modes
 │  ├─ publisher: Marijn Haverbeke
@@ -726,7 +726,7 @@
 │  ├─ url: http://marijnhaverbeke.nl
 │  ├─ path: node_modules/@codemirror/legacy-modes
 │  └─ licenseFile: node_modules/@codemirror/legacy-modes/LICENSE
-├─ @codemirror/lint@6.9.7
+├─ @codemirror/lint@6.9.8
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/lint
 │  ├─ publisher: Marijn Haverbeke
@@ -750,7 +750,15 @@
 │  ├─ url: http://marijnhaverbeke.nl
 │  ├─ path: node_modules/@codemirror/state
 │  └─ licenseFile: node_modules/@codemirror/state/LICENSE
-├─ @codemirror/view@6.43.13
+├─ @codemirror/streamparser@6.0.0
+│  ├─ licenses: MIT
+│  ├─ repository: git+https://code.haverbeke.berlin/codemirror/streamparser
+│  ├─ publisher: Marijn Haverbeke
+│  ├─ email: marijn@haverbeke.berlin
+│  ├─ url: http://marijnhaverbeke.nl
+│  ├─ path: node_modules/@codemirror/streamparser
+│  └─ licenseFile: node_modules/@codemirror/streamparser/LICENSE
+├─ @codemirror/view@6.43.15
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/codemirror/view
 │  ├─ publisher: Marijn Haverbeke
@@ -795,12 +803,12 @@
 │  ├─ repository: https://github.com/csstools/postcss-plugins
 │  ├─ path: node_modules/@csstools/css-tokenizer
 │  └─ licenseFile: node_modules/@csstools/css-tokenizer/LICENSE.md
-├─ @csstools/selector-resolve-nested@4.0.1
+├─ @csstools/selector-resolve-nested@4.0.2
 │  ├─ licenses: MIT-0
 │  ├─ repository: https://github.com/csstools/postcss-plugins
 │  ├─ path: node_modules/@csstools/selector-resolve-nested
 │  └─ licenseFile: node_modules/@csstools/selector-resolve-nested/LICENSE.md
-├─ @csstools/selector-specificity@6.0.0
+├─ @csstools/selector-specificity@6.0.1
 │  ├─ licenses: MIT-0
 │  ├─ repository: https://github.com/csstools/postcss-plugins
 │  ├─ path: node_modules/@csstools/selector-specificity
@@ -880,7 +888,7 @@
 │  ├─ url: http://delved.org
 │  ├─ path: node_modules/@fastify/redis
 │  └─ licenseFile: node_modules/@fastify/redis/LICENSE
-├─ @fastify/routes@6.0.3
+├─ @fastify/routes@6.0.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/fastify/fastify-routes
 │  ├─ publisher: Cemre Mengu
@@ -954,6 +962,10 @@
 │  ├─ email: ben@npmjs.com
 │  ├─ path: node_modules/@isaacs/cliui
 │  └─ licenseFile: node_modules/@isaacs/cliui/LICENSE.txt
+├─ @isaacs/nonrecursive-glob-match@1.1.0
+│  ├─ licenses: BlueOak-1.0.0
+│  ├─ path: node_modules/@isaacs/nonrecursive-glob-match
+│  └─ licenseFile: node_modules/@isaacs/nonrecursive-glob-match/LICENSE.md
 ├─ @jridgewell/gen-mapping@0.3.13
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/jridgewell/sourcemaps
@@ -968,7 +980,7 @@
 │  ├─ email: justin@ridgewell.name
 │  ├─ path: node_modules/@jridgewell/remapping
 │  └─ licenseFile: node_modules/@jridgewell/remapping/LICENSE
-├─ @jridgewell/resolve-uri@3.1.2
+├─ @jridgewell/resolve-uri@3.1.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/jridgewell/resolve-uri
 │  ├─ publisher: Justin Ridgewell
@@ -1007,23 +1019,23 @@
 │  ├─ repository: https://github.com/lasso-js/lasso-marko-taglib
 │  ├─ path: node_modules/@lasso/marko-taglib
 │  └─ licenseFile: node_modules/@lasso/marko-taglib/LICENSE
-├─ @lezer/common@1.5.2
+├─ @lezer/common@1.5.6
 │  ├─ licenses: MIT
-│  ├─ repository: https://github.com/lezer-parser/common
+│  ├─ repository: git+https://code.haverbeke.berlin/lezer/common
 │  ├─ publisher: Marijn Haverbeke
 │  ├─ email: marijn@haverbeke.berlin
 │  ├─ path: node_modules/@lezer/common
 │  └─ licenseFile: node_modules/@lezer/common/LICENSE
-├─ @lezer/css@1.3.8
+├─ @lezer/css@1.3.9
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/lezer/css
 │  ├─ publisher: Marijn Haverbeke
 │  ├─ email: marijn@haverbeke.berlin
 │  ├─ path: node_modules/@lezer/css
 │  └─ licenseFile: node_modules/@lezer/css/LICENSE
-├─ @lezer/highlight@1.2.3
+├─ @lezer/highlight@1.2.5
 │  ├─ licenses: MIT
-│  ├─ repository: https://github.com/lezer-parser/highlight
+│  ├─ repository: git+https://code.haverbeke.berlin/lezer/highlight
 │  ├─ publisher: Marijn Haverbeke
 │  ├─ email: marijn@haverbeke.berlin
 │  ├─ path: node_modules/@lezer/highlight
@@ -1035,7 +1047,7 @@
 │  ├─ email: marijn@haverbeke.berlin
 │  ├─ path: node_modules/@lezer/html
 │  └─ licenseFile: node_modules/@lezer/html/LICENSE
-├─ @lezer/javascript@1.5.5
+├─ @lezer/javascript@1.5.6
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/lezer/javascript
 │  ├─ publisher: Marijn Haverbeke
@@ -1049,14 +1061,14 @@
 │  ├─ email: rulfzid@gmail.com
 │  ├─ path: node_modules/@lezer/json
 │  └─ licenseFile: node_modules/@lezer/json/LICENSE
-├─ @lezer/lr@1.4.10
+├─ @lezer/lr@1.4.12
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/lezer/lr
 │  ├─ publisher: Marijn Haverbeke
 │  ├─ email: marijn@haverbeke.berlin
 │  ├─ path: node_modules/@lezer/lr
 │  └─ licenseFile: node_modules/@lezer/lr/LICENSE
-├─ @lezer/markdown@1.7.2
+├─ @lezer/markdown@1.8.1
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/lezer/markdown
 │  ├─ publisher: Marijn Haverbeke
@@ -1085,14 +1097,6 @@
 │  ├─ url: https://lukeed.com
 │  ├─ path: node_modules/@lukeed/ms
 │  └─ licenseFile: node_modules/@lukeed/ms/license
-├─ @luxass/strip-json-comments@2.0.1
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/luxass/strip-json-comments
-│  ├─ publisher: Lucas Nørgård
-│  ├─ email: lucasnrgaard@gmail.com
-│  ├─ url: https://luxass.dev
-│  ├─ path: node_modules/@luxass/strip-json-comments
-│  └─ licenseFile: node_modules/@luxass/strip-json-comments/LICENSE
 ├─ @marijn/find-cluster-break@1.0.4
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/marijn/find-cluster-break
@@ -1106,7 +1110,7 @@
 │  ├─ publisher: Dylan Piercey
 │  ├─ email: dpiercey@ebay.com
 │  └─ path: node_modules/@marko/babel-utils
-├─ @marko/compiler@5.42.6
+├─ @marko/compiler@5.43.6
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Dylan Piercey
@@ -1120,7 +1124,7 @@
 │  ├─ email: dpiercey@ebay.com
 │  ├─ path: node_modules/@marko/fastify
 │  └─ licenseFile: node_modules/@marko/fastify/LICENSE
-├─ @marko/runtime-tags@6.3.53
+├─ @marko/runtime-tags@6.5.2
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ path: node_modules/@marko/runtime-tags
@@ -1142,84 +1146,49 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/@remirror/core-constants
 │  └─ licenseFile: node_modules/@remirror/core-constants/LICENSE
-├─ @scalar/client-side-rendering@0.4.3
+├─ @scalar/client-side-rendering@0.4.23
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/client-side-rendering
 │  └─ licenseFile: node_modules/@scalar/client-side-rendering/LICENSE
-├─ @scalar/fastify-api-reference@1.71.0
+├─ @scalar/fastify-api-reference@1.83.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/fastify-api-reference
 │  └─ licenseFile: node_modules/@scalar/fastify-api-reference/LICENSE
-├─ @scalar/helpers@0.13.0
+├─ @scalar/helpers@0.19.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/helpers
 │  └─ licenseFile: node_modules/@scalar/helpers/LICENSE
-├─ @scalar/json-magic@0.15.0
+├─ @scalar/json-magic@0.22.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/json-magic
 │  └─ licenseFile: node_modules/@scalar/json-magic/LICENSE
-├─ @scalar/json-schema-validator@0.1.4
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/scalar/scalar
-│  ├─ publisher: Scalar
-│  ├─ url: https://github.com/scalar
-│  ├─ path: node_modules/@scalar/json-schema-validator
-│  └─ licenseFile: node_modules/@scalar/json-schema-validator/LICENSE
-├─ @scalar/openapi-parser@0.29.5
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/scalar/scalar
-│  ├─ publisher: Scalar
-│  ├─ url: https://github.com/scalar
-│  ├─ path: node_modules/@scalar/openapi-parser
-│  └─ licenseFile: node_modules/@scalar/openapi-parser/LICENSE
-├─ @scalar/openapi-types@0.9.7
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/scalar/scalar
-│  ├─ publisher: Scalar
-│  ├─ url: https://github.com/scalar
-│  ├─ path: node_modules/@scalar/openapi-types
-│  └─ licenseFile: node_modules/@scalar/openapi-types/README.md
-├─ @scalar/openapi-upgrader@0.3.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/scalar/scalar
-│  ├─ publisher: Scalar
-│  ├─ url: https://github.com/scalar
-│  ├─ path: node_modules/@scalar/openapi-upgrader
-│  └─ licenseFile: node_modules/@scalar/openapi-upgrader/LICENSE
-├─ @scalar/openapi-validator@0.1.4
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/scalar/scalar
-│  ├─ publisher: Scalar
-│  ├─ url: https://github.com/scalar
-│  ├─ path: node_modules/@scalar/openapi-validator
-│  └─ licenseFile: node_modules/@scalar/openapi-validator/LICENSE
-├─ @scalar/schemas@0.11.0
+├─ @scalar/schemas@0.20.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/schemas
 │  └─ licenseFile: node_modules/@scalar/schemas/README.md
-├─ @scalar/types@0.21.0
+├─ @scalar/types@0.32.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
 │  ├─ url: https://github.com/scalar
 │  ├─ path: node_modules/@scalar/types
 │  └─ licenseFile: node_modules/@scalar/types/LICENSE
-├─ @scalar/validation@0.6.4
+├─ @scalar/validation@0.6.9
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/scalar/scalar
 │  ├─ publisher: Scalar
@@ -1237,12 +1206,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/core
 │  └─ licenseFile: node_modules/@tiptap/core/LICENSE.md
-├─ @tiptap/core@3.31.3
+├─ @tiptap/core@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/core
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/core/LICENSE.md
-├─ @tiptap/extension-blockquote@3.31.3
+├─ @tiptap/extension-blockquote@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-blockquote
@@ -1262,12 +1231,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-bullet-list
 │  └─ licenseFile: node_modules/@tiptap/extension-bullet-list/LICENSE.md
-├─ @tiptap/extension-code-block@3.31.3
+├─ @tiptap/extension-code-block@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-code-block
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-code-block/LICENSE.md
-├─ @tiptap/extension-code@3.31.3
+├─ @tiptap/extension-code@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-code
@@ -1277,12 +1246,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-color
 │  └─ licenseFile: node_modules/@tiptap/extension-color/LICENSE.md
-├─ @tiptap/extension-document@3.31.3
+├─ @tiptap/extension-document@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-document
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-document/LICENSE.md
-├─ @tiptap/extension-dropcursor@3.31.3
+├─ @tiptap/extension-dropcursor@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-dropcursor
@@ -1292,12 +1261,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-floating-menu
 │  └─ licenseFile: node_modules/@tiptap/extension-floating-menu/LICENSE.md
-├─ @tiptap/extension-gapcursor@3.31.3
+├─ @tiptap/extension-gapcursor@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-gapcursor
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-gapcursor/LICENSE.md
-├─ @tiptap/extension-hard-break@3.31.3
+├─ @tiptap/extension-hard-break@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-hard-break
@@ -1312,7 +1281,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-highlight
 │  └─ licenseFile: node_modules/@tiptap/extension-highlight/LICENSE.md
-├─ @tiptap/extension-horizontal-rule@3.31.3
+├─ @tiptap/extension-horizontal-rule@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-horizontal-rule
@@ -1327,12 +1296,12 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-link
 │  └─ licenseFile: node_modules/@tiptap/extension-link/LICENSE.md
-├─ @tiptap/extension-list-item@3.31.3
+├─ @tiptap/extension-list-item@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list-item
 │  └─ licenseFile: node_modules/@tiptap/starter-kit/node_modules/@tiptap/extension-list-item/LICENSE.md
-├─ @tiptap/extension-list-keymap@3.31.3
+├─ @tiptap/extension-list-keymap@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list-keymap
@@ -1342,7 +1311,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list
 │  └─ licenseFile: node_modules/@tiptap/extension-list/LICENSE.md
-├─ @tiptap/extension-list@3.31.3
+├─ @tiptap/extension-list@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-list
@@ -1367,7 +1336,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-placeholder
 │  └─ licenseFile: node_modules/@tiptap/extension-placeholder/LICENSE.md
-├─ @tiptap/extension-strike@3.31.3
+├─ @tiptap/extension-strike@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-strike
@@ -1412,7 +1381,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-text-style
 │  └─ licenseFile: node_modules/@tiptap/extension-text-style/LICENSE.md
-├─ @tiptap/extension-text@3.31.3
+├─ @tiptap/extension-text@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extension-text
@@ -1427,7 +1396,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extensions
 │  └─ licenseFile: node_modules/@tiptap/extensions/LICENSE.md
-├─ @tiptap/extensions@3.31.3
+├─ @tiptap/extensions@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/extensions
@@ -1437,7 +1406,7 @@
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/pm
 │  └─ licenseFile: node_modules/@tiptap/pm/LICENSE.md
-├─ @tiptap/pm@3.31.3
+├─ @tiptap/pm@3.35.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ueberdosis/tiptap
 │  ├─ path: node_modules/@tiptap/pm
@@ -1597,7 +1566,7 @@
 │  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
 │  ├─ path: node_modules/@types/d3-transition
 │  └─ licenseFile: node_modules/@types/d3-transition/LICENSE
-├─ @types/d3-zoom@3.0.8
+├─ @types/d3-zoom@3.0.9
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
 │  ├─ path: node_modules/@types/d3-zoom
@@ -1612,27 +1581,12 @@
 │  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
 │  ├─ path: node_modules/@types/geojson
 │  └─ licenseFile: node_modules/@types/geojson/LICENSE
-├─ @types/linkify-it@5.0.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
-│  ├─ path: node_modules/@types/linkify-it
-│  └─ licenseFile: node_modules/@types/linkify-it/LICENSE
-├─ @types/markdown-it@14.2.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
-│  ├─ path: node_modules/@types/markdown-it
-│  └─ licenseFile: node_modules/@types/markdown-it/LICENSE
-├─ @types/mdurl@2.0.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
-│  ├─ path: node_modules/@types/mdurl
-│  └─ licenseFile: node_modules/@types/mdurl/LICENSE
-├─ @types/node@22.20.4
+├─ @types/node@22.20.5
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
 │  ├─ path: node_modules/@types/node
 │  └─ licenseFile: node_modules/@types/node/LICENSE
-├─ @types/readable-stream@4.0.24
+├─ @types/readable-stream@4.0.25
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/DefinitelyTyped/DefinitelyTyped
 │  ├─ path: node_modules/@types/readable-stream
@@ -1666,7 +1620,7 @@
 │  ├─ repository: https://github.com/acornjs/acorn-jsx
 │  ├─ path: node_modules/acorn-jsx
 │  └─ licenseFile: node_modules/acorn-jsx/LICENSE
-├─ acorn@8.18.0
+├─ acorn@8.19.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/acornjs/acorn
 │  ├─ path: node_modules/acorn
@@ -1692,30 +1646,24 @@
 │  ├─ url: http://n8.io/
 │  ├─ path: node_modules/agent-base
 │  └─ licenseFile: node_modules/http-proxy-agent/node_modules/agent-base/LICENSE
-├─ ajv-draft-04@1.0.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/ajv-validator/ajv-draft-04
-│  ├─ publisher: Evgeny Poberezkin
-│  ├─ path: node_modules/ajv-draft-04
-│  └─ licenseFile: node_modules/ajv-draft-04/LICENSE
 ├─ ajv-formats@2.1.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ajv-validator/ajv-formats
 │  ├─ publisher: Evgeny Poberezkin
 │  ├─ path: node_modules/ajv-formats
-│  └─ licenseFile: node_modules/@fastify/ajv-compiler/node_modules/ajv-formats/LICENSE
+│  └─ licenseFile: node_modules/ajv-formats/LICENSE
 ├─ ajv-formats@3.0.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ajv-validator/ajv-formats
 │  ├─ publisher: Evgeny Poberezkin
 │  ├─ path: node_modules/ajv-formats
-│  └─ licenseFile: node_modules/ajv-formats/LICENSE
+│  └─ licenseFile: node_modules/fast-json-stringify/node_modules/ajv-formats/LICENSE
 ├─ ajv@8.20.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ajv-validator/ajv
 │  ├─ publisher: Evgeny Poberezkin
 │  ├─ path: node_modules/ajv
-│  └─ licenseFile: node_modules/ajv/LICENSE
+│  └─ licenseFile: node_modules/@fastify/ajv-compiler/node_modules/ajv/LICENSE
 ├─ ansi-colors@4.1.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/doowb/ansi-colors
@@ -1739,7 +1687,7 @@
 │  ├─ url: sindresorhus.com
 │  ├─ path: node_modules/ansi-regex
 │  └─ licenseFile: node_modules/string-width-cjs/node_modules/ansi-regex/license
-├─ ansi-regex@6.3.0
+├─ ansi-regex@6.6.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/chalk/ansi-regex
 │  ├─ publisher: Sindre Sorhus
@@ -1804,6 +1752,11 @@
 │  ├─ repository: https://github.com/nodeca/argparse
 │  ├─ path: node_modules/argparse
 │  └─ licenseFile: node_modules/argparse/LICENSE
+├─ argparse@3.0.4
+│  ├─ licenses: PSF-2.0
+│  ├─ repository: https://github.com/nodeca/argparse
+│  ├─ path: node_modules/argparse
+│  └─ licenseFile: node_modules/markdown-it/node_modules/argparse/LICENSE
 ├─ assert@2.1.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserify/commonjs-assert
@@ -1863,7 +1816,7 @@
 │  ├─ email: hello@matteocollina.com
 │  ├─ path: node_modules/avvio
 │  └─ licenseFile: node_modules/avvio/LICENSE
-├─ axios@1.20.0
+├─ axios@1.21.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/axios/axios
 │  ├─ publisher: Matt Zabriskie
@@ -2188,13 +2141,19 @@
 │  ├─ repository: https://github.com/juliangruber/balanced-match
 │  ├─ path: node_modules/balanced-match
 │  └─ licenseFile: node_modules/balanced-match/LICENSE.md
-├─ bare-addon-resolve@1.10.1
+├─ bare-addon-resolve@1.12.0
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/holepunchto/bare-addon-resolve
 │  ├─ publisher: Holepunch
 │  ├─ path: node_modules/bare-addon-resolve
 │  └─ licenseFile: node_modules/bare-addon-resolve/LICENSE
-├─ bare-module-resolve@1.12.5
+├─ bare-host-parser@1.0.0
+│  ├─ licenses: Apache-2.0
+│  ├─ repository: https://github.com/holepunchto/bare-host-parser
+│  ├─ publisher: Holepunch
+│  ├─ path: node_modules/bare-host-parser
+│  └─ licenseFile: node_modules/bare-host-parser/LICENSE
+├─ bare-module-resolve@1.12.6
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/holepunchto/bare-module-resolve
 │  ├─ publisher: Holepunch
@@ -2213,7 +2172,7 @@
 │  ├─ email: t.jameson.little@gmail.com
 │  ├─ path: node_modules/base64-js
 │  └─ licenseFile: node_modules/base64-js/LICENSE
-├─ baseline-browser-mapping@2.11.25
+├─ baseline-browser-mapping@2.11.39
 │  ├─ licenses: Apache-2.0
 │  ├─ repository: https://github.com/web-platform-dx/baseline-browser-mapping
 │  ├─ path: node_modules/baseline-browser-mapping
@@ -2237,7 +2196,7 @@
 │  ├─ email: me@feedic.com
 │  ├─ path: node_modules/boolbase
 │  └─ licenseFile: node_modules/boolbase/README.md
-├─ bowser@2.14.1
+├─ bowser@2.15.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/bowser-js/bowser
 │  ├─ publisher: Dustin Diaz
@@ -2245,7 +2204,7 @@
 │  ├─ url: http://dustindiaz.com
 │  ├─ path: node_modules/bowser
 │  └─ licenseFile: node_modules/bowser/LICENSE
-├─ brace-expansion@1.1.21
+├─ brace-expansion@1.1.22
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/juliangruber/brace-expansion
 │  ├─ publisher: Julian Gruber
@@ -2253,7 +2212,7 @@
 │  ├─ url: http://juliangruber.com
 │  ├─ path: node_modules/brace-expansion
 │  └─ licenseFile: node_modules/babel-core/node_modules/brace-expansion/LICENSE
-├─ brace-expansion@2.1.7
+├─ brace-expansion@2.1.8
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/juliangruber/brace-expansion
 │  ├─ publisher: Julian Gruber
@@ -2261,7 +2220,7 @@
 │  ├─ url: http://juliangruber.com
 │  ├─ path: node_modules/brace-expansion
 │  └─ licenseFile: node_modules/@fastify/static/node_modules/brace-expansion/LICENSE
-├─ brace-expansion@5.0.12
+├─ brace-expansion@5.1.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/juliangruber/brace-expansion
 │  ├─ path: node_modules/brace-expansion
@@ -2280,7 +2239,7 @@
 │  ├─ email: andrey@sitnik.ru
 │  ├─ path: node_modules/browserslist
 │  └─ licenseFile: node_modules/babel-preset-env/node_modules/browserslist/LICENSE
-├─ browserslist@4.29.0
+├─ browserslist@4.29.6
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserslist/browserslist
 │  ├─ publisher: Andrey Sitnik
@@ -2342,7 +2301,7 @@
 │  ├─ email: ljharb@gmail.com
 │  ├─ path: node_modules/call-bound
 │  └─ licenseFile: node_modules/call-bound/LICENSE
-├─ caniuse-lite@1.0.30001810
+├─ caniuse-lite@1.0.30001827
 │  ├─ licenses: CC-BY-4.0
 │  ├─ repository: https://github.com/browserslist/caniuse-lite
 │  ├─ publisher: Ben Briggs
@@ -2463,7 +2422,7 @@
 │  ├─ url: http://debuggable.com/
 │  ├─ path: node_modules/combined-stream
 │  └─ licenseFile: node_modules/combined-stream/License
-├─ commander@14.0.3
+├─ commander@15.1.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/tj/commander.js
 │  ├─ publisher: TJ Holowaychuk
@@ -2571,7 +2530,7 @@
 │  ├─ publisher: Luca Ban - Mesqueeb
 │  ├─ path: node_modules/copy-anything
 │  └─ licenseFile: node_modules/copy-anything/LICENSE
-├─ core-js-compat@3.50.0
+├─ core-js-compat@3.51.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/zloirock/core-js
 │  ├─ publisher: Denis Pushkarev
@@ -2637,13 +2596,6 @@
 │  ├─ url: http://feedic.com
 │  ├─ path: node_modules/css-what
 │  └─ licenseFile: node_modules/css-what/LICENSE
-├─ cssesc@3.0.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/mathiasbynens/cssesc
-│  ├─ publisher: Mathias Bynens
-│  ├─ url: https://mathiasbynens.be/
-│  ├─ path: node_modules/cssesc
-│  └─ licenseFile: node_modules/cssesc/LICENSE-MIT.txt
 ├─ csso@3.5.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/css/csso
@@ -2657,224 +2609,224 @@
 │  ├─ repository: https://github.com/jsdom/cssstyle
 │  ├─ path: node_modules/cssstyle
 │  └─ licenseFile: node_modules/cssstyle/LICENSE
-├─ csstype@3.2.3
+├─ csstype@3.2.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/frenic/csstype
 │  ├─ publisher: Fredrik Nicol
 │  ├─ email: fredrik.nicol@gmail.com
 │  ├─ path: node_modules/csstype
 │  └─ licenseFile: node_modules/csstype/LICENSE
-├─ d3-array@3.2.4
+├─ d3-array@3.2.5
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-array
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-array
 │  └─ licenseFile: node_modules/d3-array/LICENSE
-├─ d3-axis@3.0.0
+├─ d3-axis@3.0.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-axis
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-axis
 │  └─ licenseFile: node_modules/d3-axis/LICENSE
-├─ d3-brush@3.0.0
+├─ d3-brush@3.0.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-brush
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-brush
 │  └─ licenseFile: node_modules/d3-brush/LICENSE
-├─ d3-chord@3.0.1
+├─ d3-chord@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-chord
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-chord
 │  └─ licenseFile: node_modules/d3-chord/LICENSE
-├─ d3-color@3.1.0
+├─ d3-color@3.1.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-color
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-color
 │  └─ licenseFile: node_modules/d3-color/LICENSE
-├─ d3-contour@4.0.2
+├─ d3-contour@4.0.3
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-contour
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-contour
 │  └─ licenseFile: node_modules/d3-contour/LICENSE
-├─ d3-delaunay@6.0.4
+├─ d3-delaunay@6.0.6
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-delaunay
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-delaunay
 │  └─ licenseFile: node_modules/d3-delaunay/LICENSE
-├─ d3-dispatch@3.0.1
+├─ d3-dispatch@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-dispatch
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-dispatch
 │  └─ licenseFile: node_modules/d3-dispatch/LICENSE
-├─ d3-drag@3.0.0
+├─ d3-drag@3.0.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-drag
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-drag
 │  └─ licenseFile: node_modules/d3-drag/LICENSE
-├─ d3-dsv@3.0.1
+├─ d3-dsv@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-dsv
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-dsv
 │  └─ licenseFile: node_modules/d3-dsv/LICENSE
-├─ d3-ease@3.0.1
+├─ d3-ease@3.0.2
 │  ├─ licenses: BSD-3-Clause
 │  ├─ repository: https://github.com/d3/d3-ease
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-ease
 │  └─ licenseFile: node_modules/d3-ease/LICENSE
-├─ d3-fetch@3.0.1
+├─ d3-fetch@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-fetch
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-fetch
 │  └─ licenseFile: node_modules/d3-fetch/LICENSE
-├─ d3-force@3.0.0
+├─ d3-force@3.0.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-force
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-force
 │  └─ licenseFile: node_modules/d3-force/LICENSE
-├─ d3-format@3.1.2
+├─ d3-format@3.1.3
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-format
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-format
 │  └─ licenseFile: node_modules/d3-format/LICENSE
-├─ d3-geo@3.1.1
+├─ d3-geo@3.1.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-geo
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-geo
 │  └─ licenseFile: node_modules/d3-geo/LICENSE
-├─ d3-hierarchy@3.1.2
+├─ d3-hierarchy@3.1.3
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-hierarchy
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-hierarchy
 │  └─ licenseFile: node_modules/d3-hierarchy/LICENSE
-├─ d3-interpolate@3.0.1
+├─ d3-interpolate@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-interpolate
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-interpolate
 │  └─ licenseFile: node_modules/d3-interpolate/LICENSE
-├─ d3-path@3.1.0
+├─ d3-path@3.1.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-path
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-path
 │  └─ licenseFile: node_modules/d3-path/LICENSE
-├─ d3-polygon@3.0.1
+├─ d3-polygon@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-polygon
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-polygon
 │  └─ licenseFile: node_modules/d3-polygon/LICENSE
-├─ d3-quadtree@3.0.1
+├─ d3-quadtree@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-quadtree
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-quadtree
 │  └─ licenseFile: node_modules/d3-quadtree/LICENSE
-├─ d3-random@3.0.1
+├─ d3-random@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-random
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-random
 │  └─ licenseFile: node_modules/d3-random/LICENSE
-├─ d3-scale-chromatic@3.1.0
+├─ d3-scale-chromatic@3.1.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-scale-chromatic
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-scale-chromatic
 │  └─ licenseFile: node_modules/d3-scale-chromatic/LICENSE
-├─ d3-scale@4.0.2
+├─ d3-scale@4.0.3
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-scale
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-scale
 │  └─ licenseFile: node_modules/d3-scale/LICENSE
-├─ d3-selection@3.0.0
+├─ d3-selection@3.0.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-selection
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-selection
 │  └─ licenseFile: node_modules/d3-selection/LICENSE
-├─ d3-shape@3.2.0
+├─ d3-shape@3.2.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-shape
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-shape
 │  └─ licenseFile: node_modules/d3-shape/LICENSE
-├─ d3-time-format@4.1.0
+├─ d3-time-format@4.1.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-time-format
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-time-format
 │  └─ licenseFile: node_modules/d3-time-format/LICENSE
-├─ d3-time@3.1.0
+├─ d3-time@3.1.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-time
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-time
 │  └─ licenseFile: node_modules/d3-time/LICENSE
-├─ d3-timer@3.0.1
+├─ d3-timer@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-timer
 │  ├─ publisher: Mike Bostock
 │  ├─ url: http://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-timer
 │  └─ licenseFile: node_modules/d3-timer/LICENSE
-├─ d3-transition@3.0.1
+├─ d3-transition@3.0.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-transition
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-transition
 │  └─ licenseFile: node_modules/d3-transition/LICENSE
-├─ d3-zoom@3.0.0
+├─ d3-zoom@3.0.1
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3-zoom
 │  ├─ publisher: Mike Bostock
 │  ├─ url: https://bost.ocks.org/mike
 │  ├─ path: node_modules/d3-zoom
 │  └─ licenseFile: node_modules/d3-zoom/LICENSE
-├─ d3@7.9.0
+├─ d3@7.9.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/d3/d3
 │  ├─ publisher: Mike Bostock
@@ -3026,7 +2978,7 @@
 │  ├─ url: https://cure53.de/
 │  ├─ path: node_modules/dompurify
 │  └─ licenseFile: node_modules/tui-calendar/node_modules/dompurify/LICENSE
-├─ dompurify@3.4.15
+├─ dompurify@3.5.0
 │  ├─ licenses: (MPL-2.0 OR Apache-2.0)
 │  ├─ repository: https://github.com/cure53/DOMPurify
 │  ├─ publisher: Dr.-Ing. Mario Heiderich, Cure53
@@ -3068,7 +3020,7 @@
 │  ├─ url: http://jongleberry.com
 │  ├─ path: node_modules/ee-first
 │  └─ licenseFile: node_modules/ee-first/LICENSE
-├─ electron-to-chromium@1.5.437
+├─ electron-to-chromium@1.5.493
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/Kilian/electron-to-chromium
 │  ├─ publisher: Kilian Valkhof
@@ -3109,7 +3061,7 @@
 │  ├─ publisher: Arnout Kazemier
 │  ├─ path: node_modules/enabled
 │  └─ licenseFile: node_modules/enabled/LICENSE
-├─ encodeurl@1.0.2
+├─ encodeurl@1.0.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/pillarjs/encodeurl
 │  ├─ path: node_modules/encodeurl
@@ -3127,7 +3079,7 @@
 │  ├─ publisher: Felix Boehm
 │  ├─ email: me@feedic.com
 │  ├─ path: node_modules/entities
-│  └─ licenseFile: node_modules/markdown-it/node_modules/entities/LICENSE
+│  └─ licenseFile: node_modules/dom-serializer/node_modules/entities/LICENSE
 ├─ entities@6.0.1
 │  ├─ licenses: BSD-2-Clause
 │  ├─ repository: https://github.com/fb55/entities
@@ -3143,6 +3095,13 @@
 │  ├─ path: node_modules/entities
 │  └─ licenseFile: node_modules/htmlparser2/node_modules/entities/LICENSE
 ├─ entities@8.1.0
+│  ├─ licenses: BSD-2-Clause
+│  ├─ repository: https://github.com/fb55/entities
+│  ├─ publisher: Felix Boehm
+│  ├─ email: me@feedic.com
+│  ├─ path: node_modules/entities
+│  └─ licenseFile: node_modules/markdown-it/node_modules/entities/LICENSE
+├─ entities@9.0.0
 │  ├─ licenses: BSD-2-Clause
 │  ├─ repository: https://github.com/fb55/entities
 │  ├─ publisher: Felix Boehm
@@ -3316,22 +3275,22 @@
 │  ├─ email: yagiz@nizipli.com
 │  ├─ path: node_modules/fast-querystring
 │  └─ licenseFile: node_modules/fast-querystring/LICENSE
-├─ fast-uri@2.4.7
+├─ fast-uri@2.4.8
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/fastify/fast-uri
 │  ├─ publisher: Vincent Le Goff
 │  ├─ email: vince.legoff@gmail.com
 │  ├─ url: https://github.com/zekth
 │  ├─ path: node_modules/fast-uri
-│  └─ licenseFile: node_modules/@fastify/ajv-compiler/node_modules/fast-uri/LICENSE
-├─ fast-uri@3.1.8
+│  └─ licenseFile: node_modules/fast-uri/LICENSE
+├─ fast-uri@3.1.9
 │  ├─ licenses: BSD-3-Clause
 │  ├─ repository: https://github.com/fastify/fast-uri
 │  ├─ publisher: Vincent Le Goff
 │  ├─ email: vince.legoff@gmail.com
 │  ├─ url: https://github.com/zekth
 │  ├─ path: node_modules/fast-uri
-│  └─ licenseFile: node_modules/fast-uri/LICENSE
+│  └─ licenseFile: node_modules/@fastify/ajv-compiler/node_modules/ajv/node_modules/fast-uri/LICENSE
 ├─ fastest-levenshtein@1.0.16
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ka-weihe/fastest-levenshtein
@@ -3371,11 +3330,11 @@
 │  ├─ url: http://delved.org
 │  ├─ path: node_modules/fastify-plugin
 │  └─ licenseFile: node_modules/@fastify/redis/node_modules/fastify-plugin/LICENSE
-├─ fastify-plugin@6.0.0
+├─ fastify-plugin@6.0.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/fastify/fastify-plugin
 │  ├─ publisher: Tomas Della Vedova - @delvedor
-│  ├─ url: http://delved.org
+│  ├─ url: https://delvedor.dev
 │  ├─ path: node_modules/fastify-plugin
 │  └─ licenseFile: node_modules/@fastify/routes/node_modules/fastify-plugin/LICENSE
 ├─ fastify@4.29.1
@@ -3424,7 +3383,7 @@
 │  ├─ publisher: Arnout Kazemier
 │  ├─ path: node_modules/fn.name
 │  └─ licenseFile: node_modules/fn.name/LICENSE
-├─ follow-redirects@1.16.0
+├─ follow-redirects@1.16.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/follow-redirects/follow-redirects
 │  ├─ publisher: Ruben Verborgh
@@ -3549,11 +3508,11 @@
 │  ├─ email: ljharb@gmail.com
 │  ├─ path: node_modules/gopd
 │  └─ licenseFile: node_modules/gopd/LICENSE
-├─ graceful-fs@4.2.11
-│  ├─ licenses: ISC
+├─ graceful-fs@4.2.12
+│  ├─ licenses: BlueOak-1.0.0
 │  ├─ repository: https://github.com/isaacs/node-graceful-fs
 │  ├─ path: node_modules/graceful-fs
-│  └─ licenseFile: node_modules/graceful-fs/LICENSE
+│  └─ licenseFile: node_modules/graceful-fs/LICENSE.md
 ├─ has-ansi@2.0.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/sindresorhus/has-ansi
@@ -3615,7 +3574,7 @@
 │  ├─ url: https://domenic.me/
 │  ├─ path: node_modules/html-encoding-sniffer
 │  └─ licenseFile: node_modules/html-encoding-sniffer/LICENSE.txt
-├─ htmljs-parser@5.15.1
+├─ htmljs-parser@5.22.2
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/htmljs-parser
 │  ├─ path: node_modules/htmljs-parser
@@ -3769,7 +3728,7 @@
 │  ├─ url: http://ljharb.codes
 │  ├─ path: node_modules/is-callable
 │  └─ licenseFile: node_modules/is-callable/LICENSE
-├─ is-core-module@2.17.0
+├─ is-core-module@2.18.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/inspect-js/is-core-module
 │  ├─ publisher: Jordan Harband
@@ -3963,7 +3922,7 @@
 │  ├─ repository: https://github.com/epoberezkin/json-schema-traverse
 │  ├─ publisher: Evgeny Poberezkin
 │  ├─ path: node_modules/json-schema-traverse
-│  └─ licenseFile: node_modules/json-schema-traverse/LICENSE
+│  └─ licenseFile: node_modules/@fastify/ajv-compiler/node_modules/json-schema-traverse/LICENSE
 ├─ json5@0.5.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/aseemk/json5
@@ -3998,7 +3957,7 @@
 │  ├─ publisher: auth0
 │  ├─ path: node_modules/jsonwebtoken
 │  └─ licenseFile: node_modules/jsonwebtoken/LICENSE
-├─ juice@12.1.3
+├─ juice@12.2.6
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/Automattic/juice
 │  ├─ path: node_modules/juice
@@ -4116,12 +4075,12 @@
 │  ├─ url: http://delved.org
 │  ├─ path: node_modules/light-my-request
 │  └─ licenseFile: node_modules/light-my-request/LICENSE
-├─ linkify-it@5.0.2
+├─ linkify-it@6.1.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/markdown-it/linkify-it
 │  ├─ path: node_modules/linkify-it
 │  └─ licenseFile: node_modules/linkify-it/LICENSE
-├─ linkifyjs@4.3.3
+├─ linkifyjs@4.4.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nfrasser/linkifyjs
 │  ├─ publisher: Nick Frasser
@@ -4247,7 +4206,7 @@
 │  ├─ email: i@izs.me
 │  ├─ path: node_modules/lru-cache
 │  └─ licenseFile: node_modules/lru-cache/LICENSE
-├─ magic-string@0.30.21
+├─ magic-string@1.4.5
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/Rich-Harris/magic-string
 │  ├─ publisher: Rich Harris
@@ -4261,7 +4220,7 @@
 │  ├─ url: https://sindresorhus.com
 │  ├─ path: node_modules/make-dir
 │  └─ licenseFile: node_modules/less/node_modules/make-dir/license
-├─ markdown-it@14.3.2
+├─ markdown-it@15.0.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/markdown-it/markdown-it
 │  ├─ path: node_modules/markdown-it
@@ -4279,7 +4238,7 @@
 │  ├─ email: pnidem@gmail.com
 │  ├─ path: node_modules/marko-loader
 │  └─ licenseFile: node_modules/marko-loader/LICENSE
-├─ marko@5.39.42
+├─ marko@5.43.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/marko-js/marko
 │  ├─ publisher: Patrick Steele-Idem
@@ -4363,7 +4322,7 @@
 │  ├─ url: http://github.com/broofa
 │  ├─ path: node_modules/mime
 │  └─ licenseFile: node_modules/mime/LICENSE
-├─ minimatch@10.2.6
+├─ minimatch@11.0.9
 │  ├─ licenses: BlueOak-1.0.0
 │  ├─ repository: https://github.com/isaacs/minimatch
 │  ├─ publisher: Isaac Z. Schlueter
@@ -4444,19 +4403,19 @@
 │  ├─ repository: https://github.com/vercel/ms
 │  ├─ path: node_modules/ms
 │  └─ licenseFile: node_modules/ms/license.md
-├─ multer@2.4.0
+├─ multer@2.5.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/expressjs/multer
 │  ├─ path: node_modules/multer
 │  └─ licenseFile: node_modules/multer/LICENSE
-├─ nanoid@3.3.19
+├─ nanoid@3.3.20
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ai/nanoid
 │  ├─ publisher: Andrey Sitnik
 │  ├─ email: andrey@sitnik.ru
 │  ├─ path: node_modules/nanoid
 │  └─ licenseFile: node_modules/juice/node_modules/nanoid/LICENSE
-├─ nanoid@5.1.16
+├─ nanoid@6.0.2
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/ai/nanoid
 │  ├─ publisher: Andrey Sitnik
@@ -4487,7 +4446,7 @@
 │  ├─ repository: https://github.com/jshttp/negotiator
 │  ├─ path: node_modules/negotiator
 │  └─ licenseFile: node_modules/compression/node_modules/negotiator/LICENSE
-├─ node-releases@2.0.57
+├─ node-releases@2.0.65
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/chicoxyzzy/node-releases
 │  ├─ publisher: Sergey Rubanov
@@ -4524,7 +4483,7 @@
 │  ├─ email: puleos@gmail.com
 │  ├─ path: node_modules/object-hash
 │  └─ licenseFile: node_modules/object-hash/LICENSE
-├─ object-inspect@1.13.4
+├─ object-inspect@1.14.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/inspect-js/object-inspect
 │  ├─ publisher: James Halliday
@@ -4560,6 +4519,11 @@
 │  ├─ path: node_modules/on-exit-leak-free
 │  └─ licenseFile: node_modules/on-exit-leak-free/LICENSE
 ├─ on-finished@2.4.1
+│  ├─ licenses: MIT
+│  ├─ repository: https://github.com/jshttp/on-finished
+│  ├─ path: node_modules/on-finished
+│  └─ licenseFile: node_modules/send/node_modules/on-finished/LICENSE
+├─ on-finished@2.4.2
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/jshttp/on-finished
 │  ├─ path: node_modules/on-finished
@@ -4732,7 +4696,7 @@
 │  ├─ email: ljharb@gmail.com
 │  ├─ path: node_modules/possible-typed-array-names
 │  └─ licenseFile: node_modules/possible-typed-array-names/LICENSE
-├─ postcss-nesting@14.0.1
+├─ postcss-nesting@14.0.3
 │  ├─ licenses: MIT-0
 │  ├─ repository: https://github.com/csstools/postcss-plugins
 │  ├─ path: node_modules/postcss-nesting
@@ -4744,12 +4708,12 @@
 │  ├─ email: andrey@sitnik.es
 │  ├─ path: node_modules/postcss-safe-parser
 │  └─ licenseFile: node_modules/juice/node_modules/postcss-safe-parser/LICENSE
-├─ postcss-selector-parser@7.1.6
+├─ postcss-selector-parser@7.2.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss-selector-parser
 │  ├─ path: node_modules/postcss-selector-parser
 │  └─ licenseFile: node_modules/postcss-selector-parser/LICENSE-MIT
-├─ postcss@8.5.28
+├─ postcss@8.5.33
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/postcss/postcss
 │  ├─ publisher: Andrey Sitnik
@@ -4763,7 +4727,7 @@
 │  ├─ email: bn@cs.stanford.edu
 │  ├─ path: node_modules/private
 │  └─ licenseFile: node_modules/private/LICENSE
-├─ probe-image-size@7.4.0
+├─ probe-image-size@7.5.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nodeca/probe-image-size
 │  ├─ path: node_modules/probe-image-size
@@ -4774,7 +4738,7 @@
 │  ├─ publisher: Tomas Della Vedova
 │  ├─ path: node_modules/process-warning
 │  └─ licenseFile: node_modules/process-warning/LICENSE
-├─ process-warning@5.1.0
+├─ process-warning@5.1.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/fastify/process-warning
 │  ├─ publisher: Tomas Della Vedova
@@ -4794,7 +4758,7 @@
 │  ├─ email: pnidem@gmail.com
 │  ├─ path: node_modules/property-handlers
 │  └─ licenseFile: node_modules/property-handlers/LICENSE
-├─ prosemirror-changeset@2.4.3
+├─ prosemirror-changeset@2.4.6
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-changeset
 │  ├─ path: node_modules/prosemirror-changeset
@@ -4809,14 +4773,14 @@
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-commands
 │  ├─ path: node_modules/prosemirror-commands
 │  └─ licenseFile: node_modules/prosemirror-commands/LICENSE
-├─ prosemirror-dropcursor@1.8.3
+├─ prosemirror-dropcursor@1.8.4
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-dropcursor
 │  ├─ path: node_modules/prosemirror-dropcursor
 │  └─ licenseFile: node_modules/prosemirror-dropcursor/LICENSE
-├─ prosemirror-example-setup@1.2.3
+├─ prosemirror-example-setup@1.2.4
 │  ├─ licenses: MIT
-│  ├─ repository: https://github.com/prosemirror/prosemirror-example-setup
+│  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-example-setup
 │  ├─ path: node_modules/prosemirror-example-setup
 │  └─ licenseFile: node_modules/prosemirror-example-setup/LICENSE
 ├─ prosemirror-gapcursor@1.4.1
@@ -4824,14 +4788,14 @@
 │  ├─ repository: https://github.com/prosemirror/prosemirror-gapcursor
 │  ├─ path: node_modules/prosemirror-gapcursor
 │  └─ licenseFile: node_modules/prosemirror-gapcursor/LICENSE
-├─ prosemirror-history@1.5.0
+├─ prosemirror-history@1.5.2
 │  ├─ licenses: MIT
-│  ├─ repository: https://github.com/prosemirror/prosemirror-history
+│  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-history
 │  ├─ path: node_modules/prosemirror-history
 │  └─ licenseFile: node_modules/prosemirror-history/LICENSE
-├─ prosemirror-inputrules@1.5.1
+├─ prosemirror-inputrules@1.7.0
 │  ├─ licenses: MIT
-│  ├─ repository: https://github.com/prosemirror/prosemirror-inputrules
+│  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-inputrules
 │  ├─ path: node_modules/prosemirror-inputrules
 │  └─ licenseFile: node_modules/prosemirror-inputrules/LICENSE
 ├─ prosemirror-keymap@1.2.3
@@ -4839,7 +4803,7 @@
 │  ├─ repository: https://github.com/prosemirror/prosemirror-keymap
 │  ├─ path: node_modules/prosemirror-keymap
 │  └─ licenseFile: node_modules/prosemirror-keymap/LICENSE
-├─ prosemirror-markdown@1.13.8
+├─ prosemirror-markdown@1.14.0
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-markdown
 │  ├─ path: node_modules/prosemirror-markdown
@@ -4849,19 +4813,19 @@
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-menu
 │  ├─ path: node_modules/prosemirror-menu
 │  └─ licenseFile: node_modules/prosemirror-menu/LICENSE
-├─ prosemirror-model@1.25.12
+├─ prosemirror-model@1.25.13
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-model
 │  ├─ path: node_modules/prosemirror-model
 │  └─ licenseFile: node_modules/prosemirror-model/LICENSE
-├─ prosemirror-schema-basic@1.2.4
+├─ prosemirror-schema-basic@1.2.5
 │  ├─ licenses: MIT
-│  ├─ repository: https://github.com/prosemirror/prosemirror-schema-basic
+│  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-schema-basic
 │  ├─ path: node_modules/prosemirror-schema-basic
 │  └─ licenseFile: node_modules/prosemirror-schema-basic/LICENSE
-├─ prosemirror-schema-list@1.5.1
+├─ prosemirror-schema-list@1.6.1
 │  ├─ licenses: MIT
-│  ├─ repository: https://github.com/prosemirror/prosemirror-schema-list
+│  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-schema-list
 │  ├─ path: node_modules/prosemirror-schema-list
 │  └─ licenseFile: node_modules/prosemirror-schema-list/LICENSE
 ├─ prosemirror-state@1.4.4
@@ -4879,12 +4843,12 @@
 │  ├─ repository: https://github.com/remirror/remirror
 │  ├─ path: node_modules/prosemirror-trailing-node
 │  └─ licenseFile: node_modules/prosemirror-trailing-node/LICENSE
-├─ prosemirror-transform@1.12.1
+├─ prosemirror-transform@1.12.7
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-transform
 │  ├─ path: node_modules/prosemirror-transform
 │  └─ licenseFile: node_modules/prosemirror-transform/LICENSE
-├─ prosemirror-view@1.42.5
+├─ prosemirror-view@1.43.1
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/prosemirror/prosemirror-view
 │  ├─ path: node_modules/prosemirror-view
@@ -4941,7 +4905,7 @@
 │  ├─ url: https://github.com/kriskowal
 │  ├─ path: node_modules/q
 │  └─ licenseFile: node_modules/q/LICENSE
-├─ qs@6.16.0
+├─ qs@6.17.1
 │  ├─ licenses: BSD-3-Clause
 │  ├─ repository: https://github.com/ljharb/qs
 │  ├─ path: node_modules/qs
@@ -5044,7 +5008,7 @@
 │  ├─ repository: https://github.com/nodejs/readable-stream
 │  ├─ path: node_modules/readable-stream
 │  └─ licenseFile: node_modules/fastify-multer/node_modules/readable-stream/LICENSE
-├─ readable-stream@4.7.0
+├─ readable-stream@4.8.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nodejs/readable-stream
 │  ├─ path: node_modules/readable-stream
@@ -5083,14 +5047,14 @@
 │  ├─ email: mjr@ranney.com
 │  ├─ path: node_modules/redis
 │  └─ licenseFile: node_modules/redis/LICENSE
-├─ regenerate-unicode-properties@10.2.2
+├─ regenerate-unicode-properties@10.3.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/mathiasbynens/regenerate-unicode-properties
 │  ├─ publisher: Mathias Bynens
 │  ├─ url: https://mathiasbynens.be/
 │  ├─ path: node_modules/regenerate-unicode-properties
 │  └─ licenseFile: node_modules/regenerate-unicode-properties/LICENSE-MIT.txt
-├─ regenerate@1.4.2
+├─ regenerate@1.5.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/mathiasbynens/regenerate
 │  ├─ publisher: Mathias Bynens
@@ -5118,7 +5082,7 @@
 │  ├─ url: https://mathiasbynens.be/
 │  ├─ path: node_modules/regexpu-core
 │  └─ licenseFile: node_modules/babel-plugin-transform-es2015-unicode-regex/node_modules/regexpu-core/LICENSE-MIT.txt
-├─ regexpu-core@6.4.0
+├─ regexpu-core@6.5.4
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/mathiasbynens/regexpu-core
 │  ├─ publisher: Mathias Bynens
@@ -5147,7 +5111,7 @@
 │  ├─ email: julian.viereck@gmail.com
 │  ├─ path: node_modules/regjsparser
 │  └─ licenseFile: node_modules/babel-plugin-transform-es2015-unicode-regex/node_modules/regjsparser/LICENSE.BSD
-├─ regjsparser@0.13.3
+├─ regjsparser@0.14.1
 │  ├─ licenses: BSD-2-Clause
 │  ├─ repository: https://github.com/jviereck/regjsparser
 │  ├─ publisher: 'Julian Viereck'
@@ -5198,16 +5162,23 @@
 │  ├─ email: sindresorhus@gmail.com
 │  ├─ url: sindresorhus.com
 │  ├─ path: node_modules/resolve-from
-│  └─ licenseFile: node_modules/lasso/node_modules/resolve-from/license
-├─ resolve-from@5.0.0
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/sindresorhus/resolve-from
-│  ├─ publisher: Sindre Sorhus
-│  ├─ email: sindresorhus@gmail.com
-│  ├─ url: sindresorhus.com
-│  ├─ path: node_modules/resolve-from
 │  └─ licenseFile: node_modules/resolve-from/license
-├─ resolve@1.22.12
+├─ resolve-sync@1.3.0
+│  ├─ licenses: MIT
+│  ├─ repository: https://github.com/marko-js/resolve-sync
+│  ├─ publisher: Dylan Piercey
+│  ├─ email: dpiercey@ebay.com
+│  ├─ path: node_modules/resolve-sync
+│  └─ licenseFile: node_modules/resolve-sync/LICENSE
+├─ resolve.exports@2.0.4
+│  ├─ licenses: MIT
+│  ├─ repository: https://github.com/lukeed/resolve.exports
+│  ├─ publisher: Luke Edwards
+│  ├─ email: luke.edwards05@gmail.com
+│  ├─ url: https://lukeed.com
+│  ├─ path: node_modules/resolve.exports
+│  └─ licenseFile: node_modules/resolve.exports/license
+├─ resolve@1.22.14
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserify/resolve
 │  ├─ publisher: James Halliday
@@ -5334,19 +5305,19 @@
 │  ├─ url: https://github.com/jonschlinkert
 │  ├─ path: node_modules/self-closing-tags
 │  └─ licenseFile: node_modules/self-closing-tags/LICENSE
-├─ semver@5.7.2
+├─ semver@5.7.3
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/npm/node-semver
 │  ├─ publisher: GitHub Inc.
 │  ├─ path: node_modules/semver
 │  └─ licenseFile: node_modules/babel-preset-env/node_modules/semver/LICENSE
-├─ semver@6.3.1
+├─ semver@6.3.2
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/npm/node-semver
 │  ├─ publisher: GitHub Inc.
 │  ├─ path: node_modules/semver
 │  └─ licenseFile: node_modules/semver/LICENSE
-├─ semver@7.8.5
+├─ semver@7.8.6
 │  ├─ licenses: ISC
 │  ├─ repository: https://github.com/npm/node-semver
 │  ├─ publisher: GitHub Inc.
@@ -5359,7 +5330,7 @@
 │  ├─ email: tj@vision-media.ca
 │  ├─ path: node_modules/send
 │  └─ licenseFile: node_modules/send/LICENSE
-├─ set-cookie-parser@2.7.2
+├─ set-cookie-parser@2.7.3
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nfriedly/set-cookie-parser
 │  ├─ publisher: Nathan Friedly
@@ -5450,7 +5421,7 @@
 │  ├─ email: hello@matteocollina.com
 │  ├─ path: node_modules/sonic-boom
 │  └─ licenseFile: node_modules/sonic-boom/LICENSE
-├─ source-map-js@1.2.1
+├─ source-map-js@1.2.4
 │  ├─ licenses: BSD-3-Clause
 │  ├─ repository: https://github.com/7rulnik/source-map-js
 │  ├─ publisher: Valentin 7rulnik Semirulnik
@@ -5521,14 +5492,6 @@
 │  ├─ url: http://substack.net
 │  ├─ path: node_modules/stream-browserify
 │  └─ licenseFile: node_modules/stream-browserify/LICENSE
-├─ stream-parser@0.3.1
-│  ├─ licenses: MIT
-│  ├─ repository: https://github.com/TooTallNate/node-stream-parser
-│  ├─ publisher: Nathan Rajlich
-│  ├─ email: nathan@tootallnate.net
-│  ├─ url: http://tootallnate.net
-│  ├─ path: node_modules/stream-parser
-│  └─ licenseFile: node_modules/stream-parser/LICENSE
 ├─ streamsearch@1.1.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/mscdex/streamsearch
@@ -5597,7 +5560,7 @@
 │  ├─ url: https://sindresorhus.com
 │  ├─ path: node_modules/strip-json-comments
 │  └─ licenseFile: node_modules/strip-json-comments/license
-├─ style-mod@4.1.4
+├─ style-mod@4.1.5
 │  ├─ licenses: MIT
 │  ├─ repository: git+https://code.haverbeke.berlin/marijn/style-mod
 │  ├─ publisher: Marijn Haverbeke
@@ -5634,7 +5597,7 @@
 │  ├─ url: https://sindresorhus.com
 │  ├─ path: node_modules/tagged-tag
 │  └─ licenseFile: node_modules/tagged-tag/license
-├─ terser@5.51.2
+├─ terser@5.51.4
 │  ├─ licenses: BSD-2-Clause
 │  ├─ repository: https://github.com/terser/terser
 │  ├─ publisher: Mihai Bazon
@@ -5798,7 +5761,7 @@
 │  ├─ url: http://substack.net
 │  ├─ path: node_modules/typedarray
 │  └─ licenseFile: node_modules/typedarray/LICENSE
-├─ uc.micro@2.1.0
+├─ uc.micro@3.0.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/markdown-it/uc.micro
 │  ├─ path: node_modules/uc.micro
@@ -5823,7 +5786,12 @@
 │  ├─ repository: https://github.com/nodejs/undici
 │  ├─ path: node_modules/undici-types
 │  └─ licenseFile: node_modules/undici-types/LICENSE
-├─ undici@7.24.4
+├─ undici@7.30.2
+│  ├─ licenses: MIT
+│  ├─ repository: https://github.com/nodejs/undici
+│  ├─ path: node_modules/undici
+│  └─ licenseFile: node_modules/cheerio/node_modules/undici/LICENSE
+├─ undici@8.13.1
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/nodejs/undici
 │  ├─ path: node_modules/undici
@@ -5863,7 +5831,7 @@
 │  ├─ email: opensrc@ryanzim.com
 │  ├─ path: node_modules/universalify
 │  └─ licenseFile: node_modules/universalify/LICENSE
-├─ update-browserslist-db@1.3.3
+├─ update-browserslist-db@1.4.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/browserslist/update-db
 │  ├─ publisher: Andrey Sitnik
@@ -6040,7 +6008,7 @@
 │  ├─ url: http://blog.izs.me/
 │  ├─ path: node_modules/wrappy
 │  └─ licenseFile: node_modules/wrappy/LICENSE
-├─ ws@8.21.3
+├─ ws@8.23.0
 │  ├─ licenses: MIT
 │  ├─ repository: https://github.com/websockets/ws
 │  ├─ publisher: Einar Otto Stangvik
@@ -6085,7 +6053,7 @@
 │  ├─ email: eemeli@gmail.com
 │  ├─ path: node_modules/yaml
 │  └─ licenseFile: node_modules/yaml/LICENSE
-└─ zod@4.6.5
+└─ zod@4.6.7
    ├─ licenses: MIT
    ├─ repository: https://github.com/colinhacks/zod
    ├─ publisher: Colin McDonnell

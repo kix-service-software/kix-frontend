@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -83,6 +83,7 @@ class Component extends AbstractMarkoComponent<ComponentState> {
                 );
             }
 
+            const oldTitle = this.state.title;
             if (columnConfig?.defaultText) {
                 this.state.title = await TranslationService.translate(
                     columnConfig.defaultText
@@ -104,7 +105,17 @@ class Component extends AbstractMarkoComponent<ComponentState> {
                     objectIds
                 );
             }
+            // when title changed, set sort aria label
+            if (oldTitle !== this.state.title) {
+                this.setAriaLabelSort(this.state.title);
+            }
         }
+    }
+
+    private async setAriaLabelSort(columnTitle: string): Promise<void> {
+        this.state.ariaLabelSort = await TranslationService.translate(
+            'Translatable#Sort {0} Column', [columnTitle]
+        );
     }
 
     private setSize(): void {

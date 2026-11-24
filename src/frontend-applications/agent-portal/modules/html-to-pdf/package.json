@@ -10,6 +10,19 @@
             "html-to-pdf-module": {
                 "module": "kix-module.extension"
             }
+        },
+        "kix:admin-module": {
+            "html-to-pdf-template-admin-module": {
+                "module": "admin-module.extension"
+            }
+        },
+        "kix:configuration": {
+            "new-print-template-dialog-configuration": {
+                "module": "./configuration/new-print-template-dialog-configuration.extension"
+            },
+            "edit-print-template-dialog-configuration": {
+                "module": "./configuration/edit-print-template-dialog-configuration.extension"
+            }
         }
     }
 }

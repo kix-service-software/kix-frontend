@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -131,6 +131,10 @@ class TabLaneComponent extends AbstractMarkoComponent<ComponentState> {
                 TabContainerEvent.CHANGE_TAB
             ]
         );
+
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Scroll tabs to the left', 'Translatable#Scroll tabs to the right'
+        ]);
 
         this.state.prepared = true;
     }

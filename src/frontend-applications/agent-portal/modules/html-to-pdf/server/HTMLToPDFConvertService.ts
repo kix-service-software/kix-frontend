@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -15,15 +15,15 @@ import { KIXObjectServiceRegistry } from '../../../server/services/KIXObjectServ
 import { ObjectResponse } from '../../../server/services/ObjectResponse';
 import { HTMLToPDF } from '../model/HTMLToPDF';
 
-export class HTMLToPDFService extends KIXObjectAPIService {
+export class HTMLToPDFConvertService extends KIXObjectAPIService {
 
-    private static INSTANCE: HTMLToPDFService;
+    private static INSTANCE: HTMLToPDFConvertService;
 
-    public static getInstance(): HTMLToPDFService {
-        if (!HTMLToPDFService.INSTANCE) {
-            HTMLToPDFService.INSTANCE = new HTMLToPDFService();
+    public static getInstance(): HTMLToPDFConvertService {
+        if (!HTMLToPDFConvertService.INSTANCE) {
+            HTMLToPDFConvertService.INSTANCE = new HTMLToPDFConvertService();
         }
-        return HTMLToPDFService.INSTANCE;
+        return HTMLToPDFConvertService.INSTANCE;
     }
 
     protected RESOURCE_URI: string = this.buildUri('system', 'htmltopdf', 'convert');

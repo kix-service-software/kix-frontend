@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -51,12 +51,15 @@ export abstract class KIXObject extends BindableObject {
         this.displayValues = [];
         this.displayIcons = [];
         if (object) {
+            // SUSPECTED BUG: for...in also iterates over Prototyp-Methods/Accessors.
+            //      Will override override Prototyp-Methods/Accessors of subclass
             for (const key in object) {
                 if (typeof object[key] !== 'undefined') {
                     this[key] = object[key];
                 }
             }
 
+            // SUSBECTED BUG: uses shallow alias, not own copy
             this.displayValues = object.displayValues ? object.displayValues : [];
             this.DynamicFields = object.DynamicFields?.map((df) => new DynamicFieldValue(df));
 

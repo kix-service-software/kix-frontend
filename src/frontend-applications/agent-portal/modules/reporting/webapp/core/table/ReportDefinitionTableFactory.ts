@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -100,15 +100,13 @@ export class ReportDefinitionTableFactory extends TableFactory {
             case ReportDefinitionProperty.AVAILABLE_OUTPUT_FORMATS:
                 config = new DefaultColumnConfiguration(null, null, null,
                     property, true, false, true, false, 150, true, true, true,
-                    DataType.STRING, true, 'reportdefinition-outputformat-list-cell',
-                    undefined, undefined, undefined, undefined, undefined, undefined, true
+                    DataType.STRING, true, 'reportdefinition-outputformat-list-cell'
                 );
                 break;
             case ReportDefinitionProperty.CREATE_NEW_REPORT:
                 config = new DefaultColumnConfiguration(null, null, null,
                     ReportDefinitionProperty.CREATE_NEW_REPORT, true, false, false, true, 150,
-                    false, false, false, DataType.STRING, false, 'create-new-report-cell',
-                    undefined, undefined, undefined, undefined, undefined, undefined, true
+                    false, false, false, DataType.STRING, false, 'create-new-report-cell'
                 );
                 break;
             case ReportDefinitionProperty.REPORTS:

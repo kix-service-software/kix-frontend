@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -9,12 +9,14 @@
 
 import { IServiceExtension } from '../../server/extensions/IServiceExtension';
 import { KIXExtension } from '../../../../server/model/KIXExtension';
-import { HTMLToPDFService } from './server/HTMLToPDFService';
+import { HTMLToPDFConvertService } from './server/HTMLToPDFConvertService';
+import { HTMLToPDFTemplateService } from './server/HTMLToPDFTemplateService';
 
 class Extension extends KIXExtension implements IServiceExtension {
 
     public async initServices(): Promise<void> {
-        HTMLToPDFService.getInstance();
+        HTMLToPDFConvertService.getInstance();
+        HTMLToPDFTemplateService.getInstance();
     }
 
 }

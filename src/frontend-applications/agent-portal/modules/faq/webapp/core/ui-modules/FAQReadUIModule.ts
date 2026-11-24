@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -12,7 +12,8 @@ import { KIXObjectType } from '../../../../../model/kix/KIXObjectType';
 import {
     FAQArticleTableFactory, FAQArticleHistoryTableFactory,
     FAQLabelProvider, FAQCategoryLabelProvider, FAQArticleHistoryLabelProvider, FAQService, FAQArticleFormService,
-    FAQArticleSearchDefinition, FAQArticleSearchContext, FAQArticleVoteAction, LoadFAQAricleAction
+    FAQArticleSearchDefinition, FAQArticleSearchContext, FAQArticleVoteAction, LoadFAQAricleAction,
+    FAQPrintAction
 } from '..';
 import { TableFactoryService } from '../../../../table/webapp/core/factory/TableFactoryService';
 import { LabelService } from '../../../../../modules/base-components/webapp/core/LabelService';
@@ -102,6 +103,7 @@ export class UIModule implements IUIModule {
     private registerActions(): void {
         ActionFactory.getInstance().registerAction('faq-article-vote-action', FAQArticleVoteAction);
         ActionFactory.getInstance().registerAction('load-faq-article-action', LoadFAQAricleAction);
+        ActionFactory.getInstance().registerAction('faq-print-action', FAQPrintAction);
     }
 
 }

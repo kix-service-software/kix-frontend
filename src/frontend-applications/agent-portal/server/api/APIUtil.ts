@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -52,6 +52,7 @@ export class APIUtil {
     }
 
     public static getClientRequestId(req: FastifyRequest): string {
+        // SUSPECTED BUG: Missing fallback to query value
         const application = APIUtil.getHeaderValue(req, APIHeader.KIX_APPLICATION);
         return (req as any).cookies[`${application}-clientRequestId`];
     }
@@ -68,6 +69,7 @@ export class APIUtil {
                 ).catch(() => new ObjectResponse<ObjectIcon>());
 
                 const icons = objectResponse?.objects || [];
+                // SUSPECTED BUG: returns `undefined` for `icons = [undefined]`
                 return icons?.length ? icons[0] : null;
             }
         }
@@ -92,9 +94,11 @@ export class APIUtil {
             ).catch(() => new ObjectResponse<SysConfigOption>());
 
             const defaultLangConfig = response?.objects || [];
+            // SUSPECTED BUG: Missing fallback, when `data[defaultLangConfig[0].Value]` is not defined
             if (defaultLangConfig && defaultLangConfig.length) {
                 imprintLink = data[defaultLangConfig[0].Value];
             } else {
+                // SUSPECTED BUG: Missing fallback, when `data['en']` is not defined
                 imprintLink = data['en'];
             }
         }
@@ -162,6 +166,7 @@ export class APIUtil {
                 for (const lang of langs) {
                     const l = lang.split(';');
                     for (const dlang in defaultLangs) {
+                        // SUSPECTED BUG: Unescaped RegExp (Cause ReDoS on pathological inputs)
                         if (l[0].match(dlang)) {
                             return dlang;
                         }

@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -14,7 +14,6 @@ import { ComponentContent } from '../../../../base-components/webapp/core/Compon
 import { ConfirmOverlayContent } from '../../../../base-components/webapp/core/ConfirmOverlayContent';
 import { OverlayService } from '../../../../base-components/webapp/core/OverlayService';
 import { OverlayType } from '../../../../base-components/webapp/core/OverlayType';
-import { ContextService } from '../../../../base-components/webapp/core/ContextService';
 import { ReportingContext } from '../context/ReportingContext';
 import { EventService } from '../../../../base-components/webapp/core/EventService';
 import { ApplicationEvent } from '../../../../base-components/webapp/core/ApplicationEvent';
@@ -22,7 +21,7 @@ import { Row } from '../../../../table/model/Row';
 import { KIXObjectService } from '../../../../base-components/webapp/core/KIXObjectService';
 import { Report } from '../../../model/Report';
 import { StringContent } from '../../../../base-components/webapp/core/StringContent';
-import { ToastContent } from '../../../../base-components/webapp/core/ToastContent';
+import { BrowserUtil } from '../../../../base-components/webapp/core/BrowserUtil';
 
 export class ReportDeleteAction extends AbstractAction<any, ReportingContext> {
 
@@ -84,11 +83,7 @@ export class ReportDeleteAction extends AbstractAction<any, ReportingContext> {
 
         setTimeout(() => {
             this.context?.loadReportDefinitions();
-            const content = new ComponentContent(
-                'toast',
-                new ToastContent('kix-icon-check', 'Translatable#Report(s) deleted.')
-            );
-            OverlayService.getInstance().openOverlay(OverlayType.SUCCESS_TOAST, null, content, '');
+            BrowserUtil.openSuccessOverlay('Translatable#Report(s) deleted.');
         }, 1000);
 
         EventService.getInstance().publish(ApplicationEvent.APP_LOADING, { loading: false, hint: '' });

@@ -78,7 +78,7 @@ msgstr "Niveau d'accès"
 msgid "Access denied"
 msgstr "Accès refusé"
 
-msgid "Accessibility is currently not fully supported for the calendar."
+msgid "Accessible_Description_Calendar_not_supported"
 msgstr ""
 
 msgid "Account Information"
@@ -533,6 +533,9 @@ msgstr "Exportation CSV"
 msgid "CW"
 msgstr "CW"
 
+msgid "Calendar"
+msgstr ""
+
 msgid "Can not create link ({0})"
 msgstr "Impossible de créer un lien ({0})"
 
@@ -657,6 +660,9 @@ msgstr "Fermer la superposition"
 
 msgid "Close Sidebar"
 msgstr "Fermer la barre latérale"
+
+msgid "Close Tab"
+msgstr ""
 
 msgid "Close all open tabs"
 msgstr "Fermer tous les onglets ouverts"
@@ -1529,7 +1535,7 @@ msgstr "Nom de fichier"
 msgid "Filter"
 msgstr "Filtre"
 
-msgid "Filter Column"
+msgid "Filter {0} Column"
 msgstr ""
 
 msgid "Filter Conditions"
@@ -1666,6 +1672,9 @@ msgstr "Type HTTP"
 
 msgid "Has access token"
 msgstr "Possède un jeton d'accès"
+
+msgid "Header"
+msgstr ""
 
 msgid "Hello"
 msgstr "Bonjour"
@@ -3180,6 +3189,9 @@ msgstr "Comptes de messagerie supprimés avec succès."
 msgid "Mail Filter Details"
 msgstr "Détails du filtre de courrier"
 
+msgid "Main Menu"
+msgstr ""
+
 msgid "Manuals"
 msgstr "Manuels"
 
@@ -3682,6 +3694,9 @@ msgstr "Tickets de contact ouverts"
 msgid "Open Tickets of Organisation"
 msgstr "Tickets ouverts de l'organisation"
 
+msgid "Open info modal"
+msgstr ""
+
 msgid "Open left sidebar"
 msgstr "Ouvrir la barre latérale gauche"
 
@@ -4108,6 +4123,9 @@ msgstr "Rafraîchir l'application"
 
 msgid "Refresh Interval(sec)"
 msgstr "Intervalle de rafraîchissement (sec)"
+
+msgid "Refresh Tab"
+msgstr ""
 
 msgid "RegEx"
 msgstr "RegEx"
@@ -4699,6 +4717,9 @@ msgstr "Ordre de tri"
 
 msgid "Sort order:"
 msgstr "Ordre de tri :"
+
+msgid "Sort {0} Column"
+msgstr ""
 
 msgid "Sortable"
 msgstr "Triable"

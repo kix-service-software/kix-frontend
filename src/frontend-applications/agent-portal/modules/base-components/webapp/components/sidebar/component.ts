@@ -1,11 +1,23 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
  * did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
  * --
  */
+
+/* eslint-disable max-lines-per-function */
+/**
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
+ * --
+ * This software comes with ABSOLUTELY NO WARRANTY. For details, see
+ * the enclosed file LICENSE for license information (GPL3). If you
+ * did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
+ * --
+ */
+
+/* eslint-disable max-lines-per-function */
 
 import { TranslationService } from '../../../../translation/webapp/core/TranslationService';
 import { AbstractMarkoComponent } from '../../core/AbstractMarkoComponent';
@@ -45,7 +57,6 @@ class Component extends AbstractMarkoComponent<ComponentState> {
                     if (index !== -1) {
                         this.state.contextList.splice(index, 1);
                     }
-                    await this.syncActiveSidebarState();
                 } else if (eventId === ContextEvents.CONTEXT_CHANGED) {
                     if (data?.instanceId && !this.state.contextList.some((c) => c.instanceId === data.instanceId)) {
                         this.state.contextList.push(data);

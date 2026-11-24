@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -126,6 +126,10 @@ class Component extends AbstractMarkoComponent<ComponentState> {
 
         const widgetType = this.context.widgetService.getWidgetType(this.state.instanceId, this.context);
         const views = DataViewService.getInstance().getDataViews(objectType, widgetType);
+
+        for (const view of views) {
+            view.name = await TranslationService.translate(view.name);
+        };
 
         this.state.dataViews = views;
         this.state.hasViews = views.length > 0;
@@ -460,7 +464,8 @@ class Component extends AbstractMarkoComponent<ComponentState> {
     private async prepareActions(): Promise<void> {
         if (this.state.widgetConfiguration) {
             this.state.actions = await ActionFactory.getInstance().generateActions(
-                this.state.widgetConfiguration.actions, this.state.table, this.context.instanceId
+                this.state.widgetConfiguration.actions, this.state.table, this.context.instanceId,
+                undefined, this.state.widgetConfiguration
             );
 
             this.context.widgetService.registerActions(this.state.instanceId, this.state.actions);

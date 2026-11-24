@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -55,9 +55,12 @@ export class DateFormValue extends ObjectFormValue<string> {
 
     public async setFormValue(value: any, force?: boolean): Promise<void> {
         if (typeof value === 'string') {
-            const dateValue = await PlaceholderService.getInstance().replacePlaceholders(value.trim(), this.object);
-            if (dateValue?.length > 0) {
-                value = DateTimeUtil.getKIXDateString(dateValue);
+            const isConfigMode = this.objectValueMapper?.objectFormHandler?.configurationMode;
+            if (!isConfigMode) {
+                const dateValue = await PlaceholderService.getInstance().replacePlaceholders(value.trim(), this.object);
+                if (dateValue?.length > 0) {
+                    value = DateTimeUtil.getKIXDateString(dateValue);
+                }
             }
         }
 
@@ -72,7 +75,9 @@ export class DateFormValue extends ObjectFormValue<string> {
                 // clear if value does not match field type
                 (this.isRelativeTimeValue && this.value.match(/-/)) ||
                 (!this.isRelativeTimeValue && !this.value.match(/-/))
-            )
+            ) &&
+            // but keep placeholder in configuration mode
+            !PlaceholderService.getInstance().extractPlaceholders(this.value)
         ) {
             this.value = null;
         }

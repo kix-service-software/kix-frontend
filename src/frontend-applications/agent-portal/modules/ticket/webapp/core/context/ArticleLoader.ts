@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -47,6 +47,7 @@ export class ArticleLoader {
     ) { }
 
     public queueArticle(articleId: number, cb: (article: Article) => void): void {
+        // SUSPECTED BUG: queuing the same articleId twice overrides first callback
         this.articleIds.set(articleId, cb);
         this.load();
     }
@@ -141,6 +142,7 @@ export class ArticleLoader {
                 contact = article.From;
             }
         } else {
+            // SUSPECTED BUG: missing guard for article = null/undefined
             contact = (article.CreatedBy as User)?.Contact;
         }
 
@@ -153,6 +155,8 @@ export class ArticleLoader {
                 KIXObjectType.SYS_CONFIG_OPTION, [ArticleColorsConfiguration.CONFIGURATION_ID]
             ).catch((): SysConfigOption[] => []);
 
+            // SUSPECTED BUG: method is called for every article,
+            //  better set cache on failed request to prevent N api calls
             if (Array.isArray(options) && options.length) {
                 try {
                     this.articleColorConfiguration = JSON.parse(options[0].Value);
@@ -214,6 +218,7 @@ export class ArticleLoader {
         }
 
         if (articleFilter?.filterDate) {
+            // SUSPECTED BUG: missing guard for articleFilter = null/undefined
             const operator = articleFilter.filterDateBefore
                 ? SearchOperator.LESS_THAN_OR_EQUAL
                 : SearchOperator.GREATER_THAN_OR_EQUAL;
@@ -222,11 +227,13 @@ export class ArticleLoader {
                 new FilterCriteria(
                     TicketProperty.ARTICLE_CREATE_TIME, operator,
                     FilterDataType.DATETIME, FilterType.AND,
+                    // SUSPECTED BUG: missing guard for articleFilter = null/undefined
                     `${articleFilter.filterDate} ${articleFilter.filterDateBefore ? '23:59:59' : '00:00:00'}`
                 )
             );
         }
 
+        // SUSPECTED BUG: missing guard for articleFilter = null/undefined
         if (articleFilter.filterUnread) {
             loadingOptions.filter.push(
                 new FilterCriteria(
@@ -236,6 +243,7 @@ export class ArticleLoader {
             );
         }
 
+        // SUSPECTED BUG: missing guard for articleFilter = null/undefined
         if (articleFilter.fulltext) {
             loadingOptions.filter.push(
                 new FilterCriteria(
@@ -245,6 +253,7 @@ export class ArticleLoader {
             );
         }
 
+        // SUSPECTED BUG: missing guard for articleFilter = null/undefined
         if (articleFilter.filterMyArticles) {
             const currentUser = await AgentService.getInstance().getCurrentUser();
             loadingOptions.filter.push(

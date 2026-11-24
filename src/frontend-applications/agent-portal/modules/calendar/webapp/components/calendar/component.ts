@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -40,7 +40,7 @@ class Component extends AbstractMarkoComponent<ComponentState> {
 
         this.state.translations = await TranslationService.createTranslationObject([
             'Translatable#Next', 'Translatable#Previous', 'Translatable#View Today',
-            'Translatable#Accessibility is currently not fully supported for the calendar.',
+            'Translatable#Accessible_Description_Calendar_not_supported',
             'Translatable#change view to month', 'Translatable#change view to week',
             'Translatable#disable calendar', 'Translatable#enable calendar'
         ]);

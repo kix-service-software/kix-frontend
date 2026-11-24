@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -70,8 +70,7 @@ export class JobRunHistoryTableFactory extends TableFactory {
             ),
             new DefaultColumnConfiguration(
                 null, null, null, JobRunProperty.LOGS, false, true, true, false, undefined,
-                false, false, false, DataType.STRING, false, 'job-run-log-download-cell', 'Translatable#Download log',
-                undefined, undefined, undefined, undefined, undefined, true
+                false, false, false, DataType.STRING, false, 'job-run-log-download-cell', 'Translatable#Download log'
             )
         ];
 
