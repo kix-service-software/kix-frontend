@@ -146,6 +146,13 @@ class Component extends AbstractMarkoComponent<ComponentState> {
     private async loadContextWidgets(): Promise<void> {
         let contextWidgets: ConfiguredWidget[] = this.context?.getConfiguration()[this.contextWidgetList];
 
+        if (this.contextWidgetList === 'content') {
+            contextWidgets = [
+                ...(contextWidgets || []),
+                ...(this.context?.getConfiguration().others || [])
+            ];
+        }
+
         const nodes: TreeNode[] = [];
         if (Array.isArray(contextWidgets)) {
             contextWidgets = contextWidgets.filter(

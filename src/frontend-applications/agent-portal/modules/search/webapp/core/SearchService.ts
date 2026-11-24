@@ -373,6 +373,50 @@ export class SearchService {
         return this.searchDefinitions.find((sd) => sd.objectType === objectType);
     }
 
+    public async prepareSavedSearchCriteria(
+        searchCache: SearchCache
+    ): Promise<FilterCriteria[]> {
+        const searchDefinition = this.getSearchDefinition(searchCache.objectType);
+
+        if (!searchDefinition) {
+            throw new Error(`No search definition for ${searchCache.objectType}`);
+        }
+
+        const criteria: FilterCriteria[] = JSON.parse(
+            JSON.stringify(searchCache.criteria || [])
+        );
+        const dynamicFieldFilter = searchDefinition.getDFNamesByCriteria(criteria);
+
+        let preparedCriteria = await searchDefinition.prepareFormFilterCriteria(criteria);
+        preparedCriteria = this.prepareCriteria(preparedCriteria);
+
+        const loadingOptions = await searchDefinition.getLoadingOptions(
+            preparedCriteria,
+            null,
+            searchCache.sortAttribute,
+            searchCache.sortDescending,
+            dynamicFieldFilter
+        );
+
+        const result = loadingOptions.filter || [];
+
+        for (const criterion of result) {
+            if (Array.isArray(criterion.value)) {
+                for (let i = 0; i < criterion.value.length; i++) {
+                    criterion.value[i] = await PlaceholderService.getInstance().replacePlaceholders(
+                        criterion.value[i]?.toString()
+                    );
+                }
+            } else {
+                criterion.value = await PlaceholderService.getInstance().replacePlaceholders(
+                    criterion.value?.toString()
+                );
+            }
+        }
+
+        return result;
+    }
+
     private prepareCriteria(criteria: FilterCriteria[]): FilterCriteria[] {
         const prepareCriteria: FilterCriteria[] = [];
 
@@ -494,7 +538,7 @@ export class SearchService {
                 searchDisplayText = `(${s.userDisplayText}) - ${s.name}`;
             }
             return new Bookmark(
-                searchDisplayText, this.getSearchIcon(s.objectType), 'load-search-action', { id: s.id, name: s.name }, [],
+                searchDisplayText, s.icon || this.getSearchIcon(s.objectType), 'load-search-action', { id: s.id, name: s.name }, [],
                 s.userId ? 'Translatable#Shared Search' : 'Translatable#Searches'
             );
         });

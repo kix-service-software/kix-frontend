@@ -11,6 +11,7 @@ import { KIXObject } from '../../../model/kix/KIXObject';
 import { KIXObjectType } from '../../../model/kix/KIXObjectType';
 import { FilterCriteria } from '../../../model/FilterCriteria';
 import { IdService } from '../../../model/IdService';
+import { ObjectIcon } from '../../icon/model/ObjectIcon';
 import { SearchService } from '../webapp/core/SearchService';
 
 export class SearchCache<T extends KIXObject = KIXObject> {
@@ -35,7 +36,9 @@ export class SearchCache<T extends KIXObject = KIXObject> {
         public sortAttribute: string = null,
         public sortDescending: boolean = false,
         public userId?: number,
-        public userDisplayText?: string
+        public userDisplayText?: string,
+        public description?: string,
+        public icon?: string | ObjectIcon
     ) {
         if (!id) {
             this.id = IdService.generateDateBasedId('SearchCache');
@@ -69,7 +72,7 @@ export class SearchCache<T extends KIXObject = KIXObject> {
             searchCache.objectType, criteria, [],
             searchCache.fulltextValue, searchCache.primaryValue, searchCache.name,
             searchCache.limit, searchCache.sortAttribute, searchCache.sortDescending,
-            searchCache.userId, searchCache.userDisplayText
+            searchCache.userId, searchCache.userDisplayText, searchCache.description, searchCache.icon
         );
     }
 
