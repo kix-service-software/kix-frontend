@@ -49,14 +49,15 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                       : "",
             ]
         >
-            <div 
+            <div
                 id="widget-title-" + state.instanceId
                 class=[
                     "widget-title",
                     {
                         "with-icon": input.icon,
                     },
-                ]>
+                ]
+            >
                 <if(input.icon)>
                     <icon
                         icon=input.icon
@@ -178,9 +179,14 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
             </if>
 
             <if(input.content)>
-                <${
-                    component.isSidebarWidget() ? "div" : null
-                } class="scroll-container">
+                <${component.isSidebarWidget() ? "div" : null} class=[
+                    {
+                        "scroll-container":
+                            typeof input.useScrollContainer !== "undefined"
+                                ? input.useScrollContainer
+                                : true,
+                    },
+                ]>
                     <${input.content} key=state.instanceId/>
                 </>
             </if>
@@ -216,9 +222,14 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                 </if>
 
                 <if(input.content)>
-                    <${
-                        component.isSidebarWidget() ? "div" : null
-                    } class="scroll-container">
+                    <${component.isSidebarWidget() ? "div" : null} class=[
+                        {
+                            "scroll-container":
+                                typeof input.useScrollContainer !== "undefined"
+                                    ? input.useScrollContainer
+                                    : true,
+                        },
+                    ]>
                         <${input.content} key=state.instanceId/>
                     </>
                 </if>

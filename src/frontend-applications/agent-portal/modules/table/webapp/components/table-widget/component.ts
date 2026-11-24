@@ -464,7 +464,8 @@ class Component extends AbstractMarkoComponent<ComponentState> {
     private async prepareActions(): Promise<void> {
         if (this.state.widgetConfiguration) {
             this.state.actions = await ActionFactory.getInstance().generateActions(
-                this.state.widgetConfiguration.actions, this.state.table, this.context.instanceId
+                this.state.widgetConfiguration.actions, this.state.table, this.context.instanceId,
+                undefined, this.state.widgetConfiguration
             );
 
             this.context.widgetService.registerActions(this.state.instanceId, this.state.actions);

@@ -4050,6 +4050,9 @@ msgstr "Einmal pro Tag"
 msgid "Open"
 msgstr "Offen"
 
+msgid "Open Menu:"
+msgstr ""
+
 msgid "Open Sidebar"
 msgstr "Seitenleiste öffnen"
 

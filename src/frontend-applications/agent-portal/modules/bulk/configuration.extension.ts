@@ -18,6 +18,7 @@ import { KIXObjectType } from '../../model/kix/KIXObjectType';
 import { ContextMode } from '../../model/ContextMode';
 
 import { KIXExtension } from '../../../../server/model/KIXExtension';
+import { BulkConfigurationItem, BulkConfiguration } from './model/BulkConfiguration';
 
 class Extension extends KIXExtension implements IConfigurationExtension {
 
@@ -45,6 +46,15 @@ class Extension extends KIXExtension implements IConfigurationExtension {
                 ], [], [], [], []
             )
         );
+
+        const bulkConfiguration = new BulkConfiguration(
+            [
+                new BulkConfigurationItem(KIXObjectType.TICKET, true),
+                new BulkConfigurationItem(KIXObjectType.CONFIG_ITEM, true)
+            ]
+        );
+        configurations.push(bulkConfiguration);
+
         return configurations;
     }
 

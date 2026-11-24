@@ -118,14 +118,12 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
 
                 try {
                     const id = await this.formhandler?.commit();
-                    if (id) {
-                        const targetContextId = this.context?.descriptor?.targetContextId;
-                        await ContextService.getInstance().removeContext(
-                            this.context?.instanceId, targetContextId, id, true, true
-                        );
+                    const targetContextId = this.context?.descriptor?.targetContextId;
+                    await ContextService.getInstance().removeContext(
+                        this.context?.instanceId, targetContextId, id, true, true
+                    );
 
-                        await BrowserUtil.openSuccessOverlay('Translatable#Success');
-                    }
+                    await BrowserUtil.openSuccessOverlay('Translatable#Success');
                     resolve();
                 } catch (e) {
                     reject(e);
