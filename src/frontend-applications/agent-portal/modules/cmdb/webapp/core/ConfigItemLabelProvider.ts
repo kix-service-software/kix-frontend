@@ -354,12 +354,11 @@ export class ConfigItemLabelProvider extends LinkableObjectLabelProvider<ConfigI
         const deploymentIcon = await LabelService.getInstance().getIcons(
             asset, ConfigItemProperty.CUR_DEPL_STATE_ID
         );
+        const assetName = await LabelService.getInstance().getObjectText(asset);
         const label = new Label(
             asset, asset.ConfigItemID, ciIcon?.[0],
-            asset.Name, null, asset.Name, true, [...incidentIcons, ...deploymentIcon]
+            assetName, null, assetName, true, [...incidentIcons, ...deploymentIcon]
         );
-
-        const assetName = await LabelService.getInstance().getObjectText(asset);
 
         label.modalDescriptor = new ModalDescriptor(
             'config-item-info', { configItem: asset }, assetName
