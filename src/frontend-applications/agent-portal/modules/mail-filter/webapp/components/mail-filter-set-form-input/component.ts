@@ -14,7 +14,6 @@ import { MailFilterSetManager } from '../../core';
 import { MailFilterSet } from '../../../model/MailFilterSet';
 import { ObjectPropertyValue } from '../../../../../model/ObjectPropertyValue';
 import { TranslationService } from '../../../../../modules/translation/webapp/core/TranslationService';
-import { ContextService } from '../../../../base-components/webapp/core/ContextService';
 
 class Component extends FormInputComponent<any[], ComponentState> {
 
@@ -25,7 +24,6 @@ class Component extends FormInputComponent<any[], ComponentState> {
         super.onCreate(input);
         this.state = new ComponentState();
         this.formListenerId = IdService.generateDateBasedId('mail-filter-set-form-listener-');
-        this.prepareTranslations();
     }
 
     public onInput(input: any): void {
@@ -34,6 +32,11 @@ class Component extends FormInputComponent<any[], ComponentState> {
 
     public async onMount(): Promise<void> {
         await super.onMount();
+
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Set Email Header', 'Translatable#Helptext_Admin_MailFilter_SetEmailHeader_EmailHeader',
+            'Translatable#Set Value', 'Translatable#Helptext_Admin_MailFilter_SetEmailHeader_Value',
+        ]);
     }
 
     protected async prepareMount(): Promise<void> {
@@ -82,21 +85,6 @@ class Component extends FormInputComponent<any[], ComponentState> {
                     new ObjectPropertyValue(set.Key, null, set.Value, [], false, true, null, null, null, set.Key)
                 );
             });
-        }
-    }
-
-    private async prepareTranslations(): Promise<void> {
-        const translations: string[] = await TranslationService.createTranslationArray(
-            [
-                'Translatable#Set Email Header', 'Translatable#Helptext_Admin_MailFilter_SetEmailHeader_EmailHeader',
-                'Translatable#Set Value', 'Translatable#Helptext_Admin_MailFilter_SetEmailHeader_Value',
-            ]
-        );
-        if (translations && !!translations.length) {
-            this.state.translations.set('HeaderTitle', translations[0]);
-            this.state.translations.set('HeaderHint', translations[1]);
-            this.state.translations.set('ValueTitle', translations[2]);
-            this.state.translations.set('ValueHint', translations[3]);
         }
     }
 }
