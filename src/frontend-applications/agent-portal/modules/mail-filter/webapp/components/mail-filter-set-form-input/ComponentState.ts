@@ -14,7 +14,6 @@ export class ComponentState extends FormInputComponentState {
 
     public constructor(
         public setManager: MailFilterSetManager = null,
-        public translations: Map<string, string> = new Map(),
     ) {
         super();
     }

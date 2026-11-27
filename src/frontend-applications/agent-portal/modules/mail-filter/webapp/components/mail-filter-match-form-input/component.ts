@@ -24,7 +24,6 @@ class Component extends FormInputComponent<any[], ComponentState> {
         super.onCreate(input);
         this.state = new ComponentState();
         this.formListenerId = IdService.generateDateBasedId('mail-filter-match-form-listener-');
-        this.prepareTranslations();
     }
 
     public onInput(input: any): void {
@@ -33,6 +32,12 @@ class Component extends FormInputComponent<any[], ComponentState> {
 
     public async onMount(): Promise<void> {
         await super.onMount();
+
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Email Header', 'Translatable#Helptext_Admin_MailFilter_FilterConditions_EmailHeader',
+            'Translatable#Negate', 'Translatable#Helptext_Admin_MailFilter_FilterConditions_Negate',
+            'Translatable#Pattern', 'Translatable#Helptext_Admin_MailFilter_FilterConditions_Pattern',
+        ]);
     }
 
     protected async prepareMount(): Promise<void> {
@@ -84,24 +89,6 @@ class Component extends FormInputComponent<any[], ComponentState> {
                     )
                 );
             });
-        }
-    }
-
-    private async prepareTranslations(): Promise<void> {
-        const translations: string[] = await TranslationService.createTranslationArray(
-            [
-                'Translatable#Email Header', 'Translatable#Helptext_Admin_MailFilter_FilterConditions_EmailHeader',
-                'Translatable#Negate', 'Translatable#Helptext_Admin_MailFilter_FilterConditions_Negate',
-                'Translatable#Pattern', 'Translatable#Helptext_Admin_MailFilter_FilterConditions_Pattern',
-            ]
-        );
-        if (translations && !!translations.length) {
-            this.state.translations.set('HeaderTitle', translations[0]);
-            this.state.translations.set('HeaderHint', translations[1]);
-            this.state.translations.set('NegateTitle', translations[2]);
-            this.state.translations.set('NegateHint', translations[3]);
-            this.state.translations.set('PatternTitle', translations[4]);
-            this.state.translations.set('PatternHint', translations[5]);
         }
     }
 }
