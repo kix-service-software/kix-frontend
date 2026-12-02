@@ -270,6 +270,11 @@ export function moveCursorAfterRemovedLink(editor: any, position: number): void 
 }
 
 export function applyLastUsedMarks(ed: any): void {
+    // KIX-17673: no scrollIntoView:false here on purpose, unlike in
+    // applyDefaultsIntoEmptyBlock below. This runs only on active user
+    // interaction (keydown / textinput / beforeinput), where the editor is
+    // already focused and visible, so focus() resolves to a no-op and
+    // scrolling to the caret is exactly what the user expects.
     let ch = ed.chain().focus();
     const s = ed.storage || {};
 
@@ -1296,7 +1301,17 @@ export function applyDefaultsIntoEmptyBlock(ed: any): void {
         return;
     }
 
-    let chain = ed.chain().focus();
+    // KIX-17673: deliberately NO focus() here. This runs on editor mount and on
+    // selection updates. tiptap's focus() always calls view.focus() inside
+    // delayedFocus() (scrollIntoView only controls the additional scroll, not
+    // the focus), so a focus() on mount would pull the DOM caret into the editor
+    // even when other form fields precede it - keyboard users would have to tab
+    // back up to start the form. The typography defaults below are applied as
+    // stored marks: for an empty selection tiptap's setMark/setFontFamily/... use
+    // tr.addStoredMark(), so they still take effect on the first keystroke
+    // without focusing or scrolling. This mirrors setPlainTypingDefaults() and
+    // installEmptyDocDefaultReset(), which already work without focus().
+    let chain = ed.chain();
     const lastFont = ed.storage.lastFontFamily || null;
     const lastSize = ed.storage.lastFontSize || null;
     const lastColor = ed.storage.lastFontColor || null;
