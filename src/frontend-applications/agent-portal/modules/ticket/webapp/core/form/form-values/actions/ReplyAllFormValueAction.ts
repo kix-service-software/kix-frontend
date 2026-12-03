@@ -48,7 +48,11 @@ export class ReplyAllFormValueAction extends FormValueAction {
                 const systemAddresses = await KIXObjectService.loadObjects<SystemAddress>(
                     KIXObjectType.SYSTEM_ADDRESS
                 );
-                const filterList: string[] = systemAddresses.map((sa) => sa.Name);
+                // Lowercase filter list so reply-all excludes system addresses
+                // regardless of their capitalization.
+                const filterList: string[] = systemAddresses
+                    .map((sa) => sa.Name?.toLowerCase())
+                    .filter((name): name is string => Boolean(name));
 
                 this.setNewObjectValue(
                     replyArticle.toList, filterList,
@@ -83,15 +87,22 @@ export class ReplyAllFormValueAction extends FormValueAction {
 
             const newAddresses: string[] = [];
             referenceList.forEach((r) => {
-                if (!currentRecipients.some((cr) => cr.email === r.email) && !filterList.includes(r.email)) {
+                // Compare in lowercase to skip system addresses and duplicates
+                // independently of capitalization; keep the original address for display.
+                const normalizedEmail = r.email?.toLowerCase();
+                const alreadyListed = currentRecipients.some(
+                    (cr) => cr.email?.toLowerCase() === normalizedEmail
+                );
+
+                if (normalizedEmail && !alreadyListed && !filterList.includes(normalizedEmail)) {
                     if (r.realName) {
                         newAddresses.push(`"${r.realName}" <${r.email}>`);
                     } else {
                         newAddresses.push(r.email);
                     }
 
-                    // extend filter
-                    filterList.push(r.email);
+                    // Extend the filter with the normalized address.
+                    filterList.push(normalizedEmail);
                 }
             });
 
