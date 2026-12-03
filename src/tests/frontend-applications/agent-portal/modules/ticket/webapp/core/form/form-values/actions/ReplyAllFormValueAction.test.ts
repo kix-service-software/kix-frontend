@@ -169,6 +169,55 @@ describe('ReplyAllFormValueAction', () => {
                 'regular recipient must be added'
             ).to.be.true;
         });
+
+        it('Should deduplicate across the shared TO and CC filter lists case-insensitively', async () => {
+            // TO and CC share one mutable filter list inside run(); added addresses
+            // are filtered from the following list as well.
+            const replyArticle = new Article({
+                ArticleID: 13,
+                To: 'John.Doe@Example.com',
+                Cc: 'JOHN.DOE@example.com'
+            } as any);
+            const formTicket = { Articles: [new Article({ To: '', Cc: '' } as any)] };
+            stubLoader([], replyArticle);
+
+            const stubs = createMapperStub();
+            await createAction(stubs.mapper, 13, formTicket).run({});
+
+            expect(stubs.to.value.length, 'TO recipient is added once').to.equal(1);
+            expect(stubs.to.value[0], 'TO recipient keeps original capitalization')
+                .to.include('John.Doe@Example.com');
+            expect(
+                stubs.cc.value.length,
+                'CC duplicate differing only in case must not be added again'
+            ).to.equal(0);
+        });
+
+        it('Should ignore a system address whose name is an empty string', async () => {
+            const replyArticle = new Article({
+                ArticleID: 15,
+                To: 'replytest@email.org, colleague@test.com'
+            } as any);
+            const formTicket = { Articles: [new Article({ To: '' } as any)] };
+            stubLoader([{ Name: '' }, { Name: 'ReplyTest@email.org' }], replyArticle);
+
+            const stubs = createMapperStub();
+            await createAction(stubs.mapper, 15, formTicket).run({});
+
+            const added: string[] = stubs.to.value;
+            expect(
+                added.some((v) => v.toLowerCase().includes('replytest@email.org')),
+                'named system address must still be filtered'
+            ).to.be.false;
+            expect(
+                added.some((v) => v.toLowerCase().includes('colleague@test.com')),
+                'regular recipient must be added'
+            ).to.be.true;
+            expect(
+                added.some((v) => v.includes('undefined')),
+                'empty system address name must not leak into recipients'
+            ).to.be.false;
+        });
     });
 
     describe('setNewObjectValue', () => {
