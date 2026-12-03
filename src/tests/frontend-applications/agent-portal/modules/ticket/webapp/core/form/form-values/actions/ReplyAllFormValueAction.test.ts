@@ -10,17 +10,17 @@
 import * as chai from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 
-import { ReplyAllFormValueAction } from './ReplyAllFormValueAction';
-import { Article } from '../../../../../model/Article';
-import { ArticleReceiver } from '../../../../../model/ArticleReceiver';
-import { ArticleProperty } from '../../../../../model/ArticleProperty';
-import { KIXObjectType } from '../../../../../../../model/kix/KIXObjectType';
-import { KIXObjectService } from '../../../../../../base-components/webapp/core/KIXObjectService';
+import { KIXObjectType } from '../../../../../../../../../../frontend-applications/agent-portal/model/kix/KIXObjectType';
+import { KIXObjectService } from '../../../../../../../../../../frontend-applications/agent-portal/modules/base-components/webapp/core/KIXObjectService';
+import { Article } from '../../../../../../../../../../frontend-applications/agent-portal/modules/ticket/model/Article';
+import { ArticleProperty } from '../../../../../../../../../../frontend-applications/agent-portal/modules/ticket/model/ArticleProperty';
+import { ArticleReceiver } from '../../../../../../../../../../frontend-applications/agent-portal/modules/ticket/model/ArticleReceiver';
+import { ReplyAllFormValueAction } from '../../../../../../../../../../frontend-applications/agent-portal/modules/ticket/webapp/core/form/form-values/actions/ReplyAllFormValueAction';
 
 chai.use(chaiAsPromised);
 const expect = chai.expect;
 
-describe('Agent Portal / Modules / Ticket / FormValueActions / ReplyAllFormValueAction', () => {
+describe('ReplyAllFormValueAction', () => {
 
     // Recipient form value stub capturing what reply-all writes into the TO/CC field.
     function createFormValueStub(): any {
@@ -70,20 +70,20 @@ describe('Agent Portal / Modules / Ticket / FormValueActions / ReplyAllFormValue
 
         // Wires an action whose context resolves to the given ticket and referenced article.
         function createAction(
-            stubs: { mapper: any }, referencedArticleId: number, formTicket: any
+            mapper: any, referencedArticleId: number, formTicket: any
         ): ReplyAllFormValueAction {
-            const action = new ReplyAllFormValueAction(null as any, stubs.mapper as any);
+            const action = new ReplyAllFormValueAction(null as any, mapper);
             (action as any).referencedArticleId = referencedArticleId;
             (action as any).context = {
-                getObjectId: async () => 1,
-                getObject: async () => formTicket
+                getObjectId: async (): Promise<number> => 1,
+                getObject: async (): Promise<any> => formTicket
             };
             return action;
         }
 
         // Stubs the object loader for system addresses and the referenced article.
         function stubLoader(systemAddresses: any[], replyArticle: Article): void {
-            KIXObjectService.loadObjects = (async (objectType: any) => {
+            KIXObjectService.loadObjects = (async (objectType: any): Promise<any[]> => {
                 if (objectType === KIXObjectType.SYSTEM_ADDRESS) {
                     return systemAddresses;
                 }
@@ -95,12 +95,14 @@ describe('Agent Portal / Modules / Ticket / FormValueActions / ReplyAllFormValue
         }
 
         it('Should filter a system address that differs only in capitalization', async () => {
-            const replyArticle = new Article({ ArticleID: 5, To: 'replytest@email.org, colleague@test.com' } as any);
+            const replyArticle = new Article(
+                { ArticleID: 5, To: 'replytest@email.org, colleague@test.com' } as any
+            );
             const formTicket = { Articles: [new Article({ To: '' } as any)] };
             stubLoader([{ Name: 'ReplyTest@email.org' }], replyArticle);
 
             const stubs = createMapperStub();
-            await createAction(stubs, 5, formTicket).run({});
+            await createAction(stubs.mapper, 5, formTicket).run({});
 
             const added: string[] = stubs.to.value;
             expect(
@@ -114,12 +116,14 @@ describe('Agent Portal / Modules / Ticket / FormValueActions / ReplyAllFormValue
         });
 
         it('Should filter a system address from the CC list as well', async () => {
-            const replyArticle = new Article({ ArticleID: 7, Cc: 'support@company.org, partner@external.com' } as any);
+            const replyArticle = new Article(
+                { ArticleID: 7, Cc: 'support@company.org, partner@external.com' } as any
+            );
             const formTicket = { Articles: [new Article({ Cc: '' } as any)] };
             stubLoader([{ Name: 'Support@Company.org' }], replyArticle);
 
             const stubs = createMapperStub();
-            await createAction(stubs, 7, formTicket).run({});
+            await createAction(stubs.mapper, 7, formTicket).run({});
 
             const added: string[] = stubs.cc.value;
             expect(
@@ -138,7 +142,7 @@ describe('Agent Portal / Modules / Ticket / FormValueActions / ReplyAllFormValue
             stubLoader([{ Name: 'ReplyTest@email.org' }], replyArticle);
 
             const stubs = createMapperStub();
-            await createAction(stubs, 9, formTicket).run({});
+            await createAction(stubs.mapper, 9, formTicket).run({});
 
             const added: string[] = stubs.to.value;
             expect(added.length, 'one recipient should be added').to.equal(1);
@@ -146,12 +150,14 @@ describe('Agent Portal / Modules / Ticket / FormValueActions / ReplyAllFormValue
         });
 
         it('Should ignore system addresses without a name', async () => {
-            const replyArticle = new Article({ ArticleID: 11, To: 'replytest@email.org, colleague@test.com' } as any);
+            const replyArticle = new Article(
+                { ArticleID: 11, To: 'replytest@email.org, colleague@test.com' } as any
+            );
             const formTicket = { Articles: [new Article({ To: '' } as any)] };
             stubLoader([{ Name: undefined }, { Name: 'ReplyTest@email.org' }], replyArticle);
 
             const stubs = createMapperStub();
-            await createAction(stubs, 11, formTicket).run({});
+            await createAction(stubs.mapper, 11, formTicket).run({});
 
             const added: string[] = stubs.to.value;
             expect(
@@ -178,38 +184,85 @@ describe('Agent Portal / Modules / Ticket / FormValueActions / ReplyAllFormValue
             (action as any).setNewObjectValue(referenceList, filterList, article, property);
         }
 
+        function createAction(mapper: any): ReplyAllFormValueAction {
+            return new ReplyAllFormValueAction(null as any, mapper);
+        }
+
         it('Should not add a recipient already present with different capitalization', () => {
             const stubs = createMapperStub();
-            const action = new ReplyAllFormValueAction(null as any, stubs.mapper as any);
             const article = new Article({ To: 'Existing@Test.com' } as any);
             const referenceList = [new ArticleReceiver('existing@test.com', 'Existing')];
 
-            callSetNewObjectValue(action, referenceList, [], article, ArticleProperty.TO);
+            callSetNewObjectValue(
+                createAction(stubs.mapper), referenceList, [], article, ArticleProperty.TO
+            );
 
             expect(stubs.to.value.length, 'duplicate recipient must not be added').to.equal(0);
         });
 
         it('Should not add a recipient contained in the case-insensitive filter list', () => {
             const stubs = createMapperStub();
-            const action = new ReplyAllFormValueAction(null as any, stubs.mapper as any);
             const article = new Article({ To: '' } as any);
             const referenceList = [new ArticleReceiver('Blocked@System.org', 'Blocked')];
 
-            callSetNewObjectValue(action, referenceList, ['blocked@system.org'], article, ArticleProperty.TO);
+            callSetNewObjectValue(
+                createAction(stubs.mapper), referenceList, ['blocked@system.org'], article, ArticleProperty.TO
+            );
 
             expect(stubs.to.value.length, 'filtered recipient must not be added').to.equal(0);
         });
 
         it('Should add a recipient that is neither present nor filtered', () => {
             const stubs = createMapperStub();
-            const action = new ReplyAllFormValueAction(null as any, stubs.mapper as any);
             const article = new Article({ To: '' } as any);
             const referenceList = [new ArticleReceiver('new@test.com', 'New')];
 
-            callSetNewObjectValue(action, referenceList, [], article, ArticleProperty.TO);
+            callSetNewObjectValue(
+                createAction(stubs.mapper), referenceList, [], article, ArticleProperty.TO
+            );
 
             expect(stubs.to.value.length, 'new recipient must be added').to.equal(1);
             expect(stubs.to.value[0], 'added value keeps the address').to.include('new@test.com');
+        });
+
+        it('Should skip a recipient without an email address', () => {
+            const stubs = createMapperStub();
+            const article = new Article({ To: '' } as any);
+            const referenceList = [
+                new ArticleReceiver(undefined, 'No Email'),
+                new ArticleReceiver('colleague@test.com', 'Colleague')
+            ];
+
+            callSetNewObjectValue(
+                createAction(stubs.mapper), referenceList, [], article, ArticleProperty.TO
+            );
+
+            const added: string[] = stubs.to.value;
+            expect(added.length, 'only the recipient with an email is added').to.equal(1);
+            expect(
+                added.some((v) => v.includes('undefined')),
+                'recipient without email must never be rendered'
+            ).to.be.false;
+            expect(added[0], 'added recipient keeps the display format')
+                .to.equal('"Colleague" <colleague@test.com>');
+        });
+
+        it('Should deduplicate recipients of the same list that differ only in capitalization', () => {
+            const stubs = createMapperStub();
+            const article = new Article({ To: '' } as any);
+            const referenceList = [
+                new ArticleReceiver('John.Doe@Example.com', 'John Doe'),
+                new ArticleReceiver('john.doe@example.com', 'J Doe')
+            ];
+
+            callSetNewObjectValue(
+                createAction(stubs.mapper), referenceList, [], article, ArticleProperty.TO
+            );
+
+            const added: string[] = stubs.to.value;
+            expect(added.length, 'same address in different case must appear once').to.equal(1);
+            expect(added[0], 'first occurrence keeps its original capitalization')
+                .to.equal('"John Doe" <John.Doe@Example.com>');
         });
     });
 });
