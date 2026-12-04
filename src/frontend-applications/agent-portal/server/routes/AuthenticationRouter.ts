@@ -18,6 +18,7 @@ import { MFAService } from '../../modules/multifactor-authentication/server/MFAS
 import { LoggingService } from '../../../../server/services/LoggingService';
 import { IMarkoApplication } from '../extensions/IMarkoApplication';
 import { APIUtil } from '../api/APIUtil';
+import { RedirectUtil } from '../api/RedirectUtil';
 import { doSSOLogin } from './SSOAuthentication';
 import { MarkoService } from '../services/MarkoService';
 import { UserType } from '../../modules/user/model/UserType';
@@ -75,8 +76,10 @@ async function routeToLoginPage(req: FastifyRequest, reply: FastifyReply): Promi
             const pwResetEnabled = await AuthenticationService.getInstance().getUserPasswordResetEnabled();
             const pwResetState = req.query['pwResetState']?.toString();
 
-            const url = req.query['redirectUrl'];
-            const redirectUrl = url ? decodeURIComponent(url) : '/';
+            // CWE-601 (KIX-17681): this value is rendered into the login template and later
+            // posted back to POST /session. The baseRoute is applied there, so it is
+            // intentionally not prefixed here.
+            const redirectUrl = RedirectUtil.sanitize(req.query['redirectUrl']);
 
             const userLang = await APIUtil.getPageLanguage(req);
 

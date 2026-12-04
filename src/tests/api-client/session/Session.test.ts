@@ -103,6 +103,89 @@ describe('SessionAPIClient', () => {
 
     });
 
+    // CWE-601 (KIX-17681): the navigation sink is the last line of defense, so it has
+    // to reject the same payload classes as the server side even though the server
+    // must never emit them.
+    describe('login - redirect target guard', () => {
+
+        async function loginWithRedirectTarget(target: unknown): Promise<string> {
+            (global as any).window = { location: { href: '' } };
+            mockResponse = {
+                status: 201,
+                json: async () => ({ redirectUrl: target })
+            };
+
+            const result = await SessionAPIClient.login('user', 'pass', 'token', '/redirect', undefined, false);
+
+            // the login itself still succeeds, only the navigation target is corrected
+            expect(result.success).true;
+            return (global as any).window.location.href;
+        }
+
+        const hostileTargets: unknown[] = [
+            'https://evil.com',
+            'http://evil.com/x',
+            '//evil.com',
+            '/\\evil.com',
+            'javascript:alert(1)',
+            'data:text/html,base64',
+            '/\t/evil.com',
+            '/\n/evil.com',
+            '/\u0000evil.com',
+            '/../http://evil.com',
+            '/./admin',
+            '/tickets/..',
+            '%2F%2Fevil.com',
+            'evil.com',
+            '',
+            null,
+            undefined,
+            42,
+            ['/tickets/3'],
+            { toString: () => '/tickets/3' }
+        ];
+
+        hostileTargets.forEach((target) => {
+            it(`should fall back to / for ${JSON.stringify(String(target))}`, async () => {
+                expect(await loginWithRedirectTarget(target)).equals('/');
+            });
+        });
+
+        it('should never navigate to a foreign host', async () => {
+            for (const target of hostileTargets) {
+                const href = await loginWithRedirectTarget(target);
+                expect(href).to.not.contain('evil.com');
+                expect(href).to.not.contain('javascript:');
+            }
+        });
+
+        const allowedTargets: Array<[string, string]> = [
+            ['/tickets/3', '/tickets/3'],
+            ['/', '/'],
+            ['/foo?a=b&c=d', '/foo?a=b&c=d'],
+            ['/%2F%2Fevil.com', '/%2F%2Fevil.com']
+        ];
+
+        allowedTargets.forEach(([target, expected]) => {
+            it(`should keep the legitimate target ${target}`, async () => {
+                expect(await loginWithRedirectTarget(target)).equals(expected);
+            });
+        });
+
+        it('should not navigate at all for a fakeLogin', async () => {
+            (global as any).window = { location: { href: '' } };
+            mockResponse = {
+                status: 201,
+                json: async () => ({ redirectUrl: 'https://evil.com' })
+            };
+
+            await SessionAPIClient.login('user', 'pass', 'token', '/redirect', undefined, true);
+
+            expect((global as any).window.location.href).equals('');
+        });
+
+    });
+
     describe('logout', () => {
 
         it('should remove the browser listener and redirect to auth on 204', async () => {
