@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-02-14 13:12+0200\n"
-"PO-Revision-Date: 2026-10-27 15:21+0000\n"
-"Last-Translator: jkirrbach <Joshua.Kirrbach@kixdesk.com>\n"
+"PO-Revision-Date: 2026-12-04 13:21+0000\n"
+"Last-Translator: mlohrisch <Matthias.Lohrisch@kixdesk.com>\n"
 "Language-Team: German <http://weblate.vm.devel.cape-it.de/projects/kix18/"
 "frontend-app/de/>\n"
 "Language: de\n"
@@ -287,17 +287,22 @@ msgid ""
 "All runs for this job will be deleted. Depending on the number of runs, this "
 "may take a while."
 msgstr ""
+"Alle Durchläufe für diesen Job werden gelöscht. Je nach Anzahl der "
+"Durchläufe kann dies eine Weile dauern."
 
 msgid "All runs of the job have been deleted."
-msgstr ""
+msgstr "Alle Durchläufe des Jobs wurden gelöscht."
 
 msgid "All runs of the job that are older than {0} days have been deleted."
 msgstr ""
+"Alle Ausführungen des Jobs, die älter als {0} Tage sind, wurden gelöscht."
 
 msgid ""
 "All runs of the job that are older than {0} days will be deleted. Depending "
 "on the number of runs, this may take a while."
 msgstr ""
+"Alle Ausführungen des Jobs, die älter als {0} Tage sind, werden gelöscht. Je "
+"nach Anzahl der Ausführungen kann dies eine Weile dauern."
 
 msgid "All tickets"
 msgstr "Alle Tickets"
@@ -333,7 +338,7 @@ msgid "An error occurred while deleting the search template."
 msgstr "Beim Löschen der Suchvorlage ist ein Fehler aufgetreten."
 
 msgid "An error occurred while removing the print templates."
-msgstr ""
+msgstr "Beim Entfernen der Druckvorlagen ist ein Fehler aufgetreten."
 
 msgid "An error occurred."
 msgstr "Es ist ein Fehler aufgetreten."
@@ -643,13 +648,13 @@ msgid "Classes"
 msgstr "Klassen"
 
 msgid "Clean Up"
-msgstr ""
+msgstr "Bereinigung"
 
 msgid "Clean Up job runs"
-msgstr ""
+msgstr "Der Bereinigungsvorgang wird ausgeführt"
 
 msgid "Clean Up job runs older than XX days (24h)"
-msgstr ""
+msgstr "Der Bereinigungsvorgang läuft bereits länger als XX Tage (24 Stunden)."
 
 msgid "Clear"
 msgstr "Leeren"
@@ -700,7 +705,7 @@ msgid "Collapse All"
 msgstr "Alle einklappen"
 
 msgid "Collapse all"
-msgstr "Alle einklappen"
+msgstr "Alle ausklappen"
 
 msgid "Collapse node"
 msgstr "Knoten zusammenklappen"
@@ -709,7 +714,7 @@ msgid "Collapse widget"
 msgstr "Widget einklappen"
 
 msgid "Column Icon"
-msgstr "Spaltensymbol"
+msgstr "Spalten-Symbol"
 
 msgid "Column Title"
 msgstr "Spaltentitel"
@@ -1199,7 +1204,7 @@ msgid "Edit Personal Settings"
 msgstr "Persönliche Einstellungen bearbeiten"
 
 msgid "Edit Print Template"
-msgstr ""
+msgstr "Druckvorlage bearbeiten"
 
 msgid "Edit Priority"
 msgstr "Priorität bearbeiten"
@@ -1361,7 +1366,7 @@ msgid "Error"
 msgstr "Fehler"
 
 msgid "Error on create:"
-msgstr "Fehler bei Erstellen:"
+msgstr "Fehler beim Erstellen:"
 
 msgid "Error on form page validation:"
 msgstr "Fehler beim Validieren des Formulars:"
@@ -1454,10 +1459,10 @@ msgid "FAQ Article History"
 msgstr "FAQ Artikel Historie"
 
 msgid "FAQ Article could not be printed"
-msgstr ""
+msgstr "Der FAQ Artikel konnte nicht gedruckt werden"
 
 msgid "FAQ Article has printed"
-msgstr ""
+msgstr "Der FAQ Artikel wurde gedruckt"
 
 msgid "FAQ Articles successfully removed."
 msgstr "FAQ Artikel erfolgreich entfernt."
@@ -1568,7 +1573,7 @@ msgid "Filter Log Level"
 msgstr "Log Level einschränken"
 
 msgid "Filter in list"
-msgstr "Filtern in Liste"
+msgstr "In der Liste filtern"
 
 msgid "Filter successfully removed."
 msgstr "Filter wurde(n) erfolgreich gelöscht."
@@ -3442,10 +3447,10 @@ msgid "It is not an array of hashs, or the field is empty!"
 msgstr ""
 
 msgid "It is not an array of strings, or the field is empty!"
-msgstr ""
+msgstr "Es handelt sich nicht um ein String-Array, oder das Feld ist leer!"
 
 msgid "It is not an hash, or the field is empty!"
-msgstr ""
+msgstr "Es handelt sich nicht um einen Hash, oder das Feld ist leer!"
 
 msgid "Item Separator"
 msgstr "Einzeleintrag-Separator"
@@ -3685,7 +3690,7 @@ msgid "Month(s)"
 msgstr "Monat(e)"
 
 msgid "Multifactor Authentication"
-msgstr "Multifaktor-Authentifizierung"
+msgstr "Mehrfaktor-Authentifizierung"
 
 msgid "Multiple"
 msgstr "Mehrfach"
@@ -3694,11 +3699,15 @@ msgid ""
 "Multiple contacts are assigned to the asset. Please select one contact for "
 "which the ticket will be created."
 msgstr ""
+"Dem Objekt sind mehrere Ansprechpartner zugeordnet. Bitte wählen Sie einen "
+"Ansprechpartner aus, für den das Ticket erstellt werden soll."
 
 msgid ""
 "Multiple organisations are assigned to the asset. Please select one "
 "organisation for which the ticket will be created."
 msgstr ""
+"Dem Asset sind mehrere Organisationen zugeordnet. Bitte wählen Sie eine "
+"Organisation aus, für die das Ticket erstellt werden soll."
 
 msgid "My Articles"
 msgstr "Meine Artikel"
@@ -3848,7 +3857,7 @@ msgid "New Password"
 msgstr "Neues Passwort"
 
 msgid "New Print Template"
-msgstr ""
+msgstr "Neue Druckvorlage"
 
 msgid "New Priority"
 msgstr "Neue Priorität"
@@ -3953,7 +3962,7 @@ msgid "No Channel"
 msgstr "Kein Kanal"
 
 msgid "No PDF generated for this FAQ Article"
-msgstr ""
+msgstr "Für diesen FAQ-Artikel wurde kein PDF erstellt"
 
 msgid "No article available."
 msgstr "Kein Artikel verfügbar."
@@ -3992,7 +4001,7 @@ msgid "No."
 msgstr "Nr."
 
 msgid "Not all Print Templates could be removed."
-msgstr ""
+msgstr "Es konnten nicht alle Druckvorlagen entfernt werden."
 
 msgid "Not available (not any more or not yet)"
 msgstr "Noch nicht verfügbar / nicht mehr verfügbar"
@@ -4151,7 +4160,7 @@ msgid "Open toolbar"
 msgstr "Toolbar Öffnen"
 
 msgid "Open with Enter"
-msgstr "Mit der Eingabetaste öffnen"
+msgstr "Mit Enter öffnen"
 
 msgid "Opens a hint overlay"
 msgstr "Öffnet ein Hinweis-Overlay"
@@ -4378,6 +4387,9 @@ msgid ""
 "object action or automation. Deleting a PDF template anyway will cause "
 "failure of such. Are you sure?"
 msgstr ""
+"Bitte stellen Sie sicher, dass die folgenden {0} PDF-Vorlagen nicht von "
+"Objektaktionen oder Jobs verwendet werden. Das Löschen einer PDF-Vorlage "
+"führt in diesem Fall zu einem Fehler. Sind Sie sicher?"
 
 msgid "Please enter a search term for an organisation."
 msgstr "Bitte geben Sie einen Suchbegriff für eine Organisation ein."
@@ -4422,7 +4434,7 @@ msgid "Prepare Attachments ({0}/{1})"
 msgstr "Vorbereitung Anlagen ({0}/{1})"
 
 msgid "Prepare FAQ Article for print"
-msgstr ""
+msgstr "FAQ-Artikel für den Druck vorbereiten"
 
 msgid "Prepare File Download"
 msgstr "Vorbereitung Datei-Download"
@@ -4452,13 +4464,13 @@ msgid "Print"
 msgstr "Drucken"
 
 msgid "Print Template"
-msgstr ""
+msgstr "Druckvorlage"
 
 msgid "Print Templates"
-msgstr ""
+msgstr "Druckvorlagen"
 
 msgid "Print Templates successfully removed."
-msgstr ""
+msgstr "Druckvorlagen wurden erfolgreich entfernt."
 
 msgid "Prio"
 msgstr "Prio"
@@ -4656,7 +4668,7 @@ msgid "Remove FAQ Categories"
 msgstr "FAQ Kategorien entfernen"
 
 msgid "Remove Filter"
-msgstr "Filter löschen"
+msgstr "Filter entfernen"
 
 msgid "Remove Jobs"
 msgstr "Jobs Entfernen"
@@ -4692,7 +4704,7 @@ msgid "Remove Types"
 msgstr "Typen löschen"
 
 msgid "Remove Widget"
-msgstr ""
+msgstr "Widget entfernen"
 
 msgid "Remove dependency to organisation"
 msgstr "Abhängigkeit zur Organisation lösen"
@@ -4931,7 +4943,7 @@ msgid "Scroll to article"
 msgstr "Zum Artikel scrollen"
 
 msgid "Search"
-msgstr "Suchen"
+msgstr "Suche"
 
 msgid "Search Assets"
 msgstr "Nach Assets suchen"
@@ -4973,7 +4985,7 @@ msgid "Search Templates"
 msgstr "Suchvorlagen"
 
 msgid "Search Tickets"
-msgstr "Nach Tickets suchen"
+msgstr "Tickets suchen"
 
 msgid "Search Title"
 msgstr "Name der Suche"
@@ -4982,7 +4994,7 @@ msgid "Search by tag"
 msgstr "Suche anhand Tags"
 
 msgid "Search communication history"
-msgstr "Kommunikationshistorie durchsuchen"
+msgstr "Kommunikationsverlauf durchsuchen"
 
 msgid "Search defaults for {0} reseted."
 msgstr "Standard-Sucheinstellungen für {0} zurückgesetzt."
@@ -5024,10 +5036,10 @@ msgid "Select"
 msgstr "Wählen"
 
 msgid "Select All"
-msgstr "Alle auswählen"
+msgstr "Alles auswählen"
 
 msgid "Select None"
-msgstr "Keine auswählen"
+msgstr "Nichts auswählen"
 
 msgid "Select all"
 msgstr "Alle auswählen"
@@ -5042,7 +5054,7 @@ msgid "Select file"
 msgstr "Datei auswählen"
 
 msgid "Select icon"
-msgstr ""
+msgstr "Symbol auswählen"
 
 msgid "Select image file"
 msgstr "Bilddatei wählen"
@@ -5138,7 +5150,7 @@ msgid "Show Links"
 msgstr "Zeige Links"
 
 msgid "Show all"
-msgstr "Alles anzeigen"
+msgstr "Alle anzeigen"
 
 msgid "Show filter"
 msgstr "Filter anzeigen"
@@ -5294,7 +5306,7 @@ msgid "Subject with Ticketnumber"
 msgstr "Betreff mit Ticketnummer"
 
 msgid "Submit"
-msgstr "Übernehmen"
+msgstr "Absenden"
 
 msgid "Substitute"
 msgstr "Vertretung"
@@ -5471,7 +5483,7 @@ msgid "The following {0} entries will be deleted. Are you sure?"
 msgstr "Die ausgewählten {0} Einträge werden gelöscht. Sind Sie sicher?"
 
 msgid "The number of days given is not a whole number."
-msgstr ""
+msgstr "Die angegebene Anzahl von Tagen ist keine ganze Zahl."
 
 msgid "The password is changed for Admin."
 msgstr "Das Passwort für Admin wurde geändert."
@@ -5669,7 +5681,7 @@ msgid "Today"
 msgstr "Heute"
 
 msgid "Toggle password visibility"
-msgstr "Passwort-Sichtbarkeit umschalten"
+msgstr "Anzeige des Passworts ein- und ausblenden"
 
 msgid "Toggle row"
 msgstr "Zeile umschalten"
@@ -5777,7 +5789,7 @@ msgid "Use KIX CSS"
 msgstr "KIX CSS verwenden"
 
 msgid "Use default icon"
-msgstr ""
+msgstr "Standard-Symbol verwenden"
 
 msgid "User"
 msgstr "Nutzer"
@@ -5843,7 +5855,7 @@ msgid "View"
 msgstr "Ansicht"
 
 msgid "View Log File"
-msgstr "Log File Anzeigen"
+msgstr "Log-Datei anzeigen"
 
 msgid "View Today"
 msgstr "Heute anzeigen"
@@ -6110,7 +6122,7 @@ msgid "search ..."
 msgstr "suchen ..."
 
 msgid "send to background"
-msgstr "im Hintergrund ausführen"
+msgstr "In den Hintergrund verschieben"
 
 msgid "setup_assistant_add_mail_account_text"
 msgstr ""
