@@ -11,6 +11,7 @@ import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { AuthenticationService } from '../../../../../server/services/AuthenticationService';
 import { LoginRequest } from '../../../modules/base-components/webapp/core/LoginRequest';
 import { APIUtil } from '../APIUtil';
+import { RedirectUtil } from '../RedirectUtil';
 import { PermissionService } from '../../services/PermissionService';
 import { HttpService } from '../../services/HttpService';
 import { loginSchema, logoutSchema, validateTokenSchema, permissionCheckSchema, getCurrentUserSchema } from './SessionSchema';
@@ -48,8 +49,10 @@ async function login(req: FastifyRequest, reply: FastifyReply): Promise<void> {
             const { baseRoute, application } = APIUtil.getRequestData(req);
             (reply as any).clearCookie('authNoSSO');
             AuthenticationService.setSessionCookie(req, application, token);
-            const redirect = loginData.redirectUrl ? loginData.redirectUrl : '/';
-            const redirectUrl = `${baseRoute}${redirect}`;
+            // CWE-601 (KIX-17681): the body value is not URL-encoded, so it is validated
+            // as-is. `baseRoute` originates from the client controlled `kix-base-route`
+            // request header and is therefore validated as well.
+            const redirectUrl = RedirectUtil.sanitize(loginData.redirectUrl, baseRoute);
             status = 201;
             result = { redirectUrl };
         } catch (e) {
