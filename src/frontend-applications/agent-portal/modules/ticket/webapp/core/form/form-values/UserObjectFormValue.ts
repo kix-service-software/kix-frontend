@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -117,6 +117,8 @@ export class UserObjectFormValue extends SelectObjectFormValue {
     }
 
     public resetSearch(): void {
+        // SUSPECTED BUG: loadInitialUser() rejects > rejection is unhandled
+        //  > produces `Uncaught (in promise)` console error
         this.loadInitialUser();
     }
 
@@ -133,6 +135,7 @@ export class UserObjectFormValue extends SelectObjectFormValue {
     }
 
     protected async updateValue(): Promise<void> {
+        // SUSPECTED BUG: [] is truthy > guard passes > Number([]) is 0 > unnecessary API call
         if (this.value) {
             const userId: number = Array.isArray(this.value) && this.value.length
                 ? Number(this.value[0])

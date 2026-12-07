@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -85,6 +85,7 @@ export class DynamicFieldDateTimeFormValue extends DateTimeFormValue {
         }
     }
 
+    // SUSPECTED BUG: different date formats used to set limits
     private setDatesLimit(config: any, disablePast = false, disableFuture = false): void {
         if (disablePast) {
             const date = new Date();
@@ -121,6 +122,7 @@ export class DynamicFieldDateTimeFormValue extends DateTimeFormValue {
 
     private parseYearsToInt(year: string): number {
         let number;
+        // SUSPECTED BUG: `Number.parseInt` never throws. Will provide `NaN`
         try {
             number = Number.parseInt(year);
         }

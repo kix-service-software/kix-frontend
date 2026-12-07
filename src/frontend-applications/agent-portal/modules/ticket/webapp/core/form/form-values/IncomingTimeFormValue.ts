@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -28,6 +28,7 @@ export class IncomingTimeFormValue extends DateTimeFormValue {
 
         const article = await this.getReferencedArticle();
         if (article) {
+            // SUSPECTED BUG: IncomingTime undefined or '' sets invalid Date
             const date = new Date(Number(article.IncomingTime) * 1000);
             value = date;
         }
@@ -46,12 +47,15 @@ export class IncomingTimeFormValue extends DateTimeFormValue {
 
     public async postInitFormValue(): Promise<void> {
         this.objectBindingId = this.object?.addBinding(ArticleProperty.CHANNEL_ID, async (value: number) => {
+            // SUSPECTED BUG: `handleEnable` rejects > unhandled Promise Rejection
             this.handleEnable(value);
         });
     }
 
     public destroy(): void {
         if (this.objectBindingId) {
+            // SUSPECTED BUG: missing guards on undefined objectValueMapper or object
+            // SUSPECTED BUG: call of removeBindings is not idempotent
             this.objectValueMapper.object.removeBindings([this.objectBindingId]);
         }
         super.destroy();
@@ -82,6 +86,7 @@ export class IncomingTimeFormValue extends DateTimeFormValue {
 
     private async getReferencedArticle(): Promise<Article> {
         const context = ContextService.getInstance().getActiveContext();
+        // SUSPECTED BUG: missing guard for undefined context
         let article = context.getAdditionalInformation('REFERENCED_ARTICLE');
 
         const refArticleId = context?.getAdditionalInformation('ARTICLE_UPDATE_ID');
@@ -94,6 +99,7 @@ export class IncomingTimeFormValue extends DateTimeFormValue {
     }
 
     public async setFormValue(value: any, force?: boolean): Promise<void> {
+        // SUSPECTED BUG: conversion of null, '', ' ', false, true, [1000] to unexpected dates
         if (!isNaN(value)) {
             value = new Date(Number(value));
         }
@@ -101,6 +107,8 @@ export class IncomingTimeFormValue extends DateTimeFormValue {
     }
 
     public setObjectValue(value: any): Promise<void> {
+        // SUSPECTED BUG: 0, '', false pass value to super
+        //  inconsistent behavior to setFormValue
         if (value) {
             value = DateTimeUtil.getKIXDateTimeString(value);
         }

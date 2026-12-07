@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -30,12 +30,12 @@ export class Component extends AbstractMarkoComponent<ComponentState, TicketCont
         await super.onMount();
         this.state.widgetConfiguration = await this.context?.getWidgetConfiguration(this.state.instanceId);
         await this.loadQueues(this.context);
-        if (!this.context?.queueId) {
-            await this.showMyTeams();
-        }
-        this.state.myTeamsActive = this.context?.queueId === 0;
 
-        this.state.activeNode = this.getActiveNode(this.context?.queueId);
+        if (!this.context?.queueId) {
+            this.state.myTeamsActive = true;
+        } else {
+            this.state.activeNode = this.getActiveNode(this.context.queueId);
+        }
 
         this.prepareTicketStats(this.state.nodes);
 
@@ -43,10 +43,11 @@ export class Component extends AbstractMarkoComponent<ComponentState, TicketCont
             function (data: Context, eventId: string): void {
                 if (data?.instanceId !== this.contextInstanceId) return;
                 if (this.context?.queueId) {
-                    this.state.activeNode = this.getActiveNode(this.context?.queueId);
+                    this.state.activeNode = this.getActiveNode(this.context.queueId);
+                    this.state.myTeamsActive = false;
                 } else {
                     this.state.activeNode = undefined;
-                    this.state.myTeamsActive = this.context?.queueId === 0;
+                    this.state.myTeamsActive = true;
                 }
             },
             [ContextEvents.CONTEXT_PARAMETER_CHANGED]

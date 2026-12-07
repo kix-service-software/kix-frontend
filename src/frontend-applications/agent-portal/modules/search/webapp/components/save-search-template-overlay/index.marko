@@ -1,5 +1,5 @@
 <!--
-Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
 --
 This software comes with ABSOLUTELY NO WARRANTY. For details, see
 the enclosed file LICENSE for license information (GPL3). If you
@@ -38,6 +38,55 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                 </if>
             </div>
         </div>
+
+        <div class="row">
+            <div class="mb-3">
+                <label class="form-label">
+                    <translation-string pattern="Translatable#Description"/>
+                </label>
+                <textarea
+                    class="form-control"
+                    rows="3"
+                    on-input("descriptionChanged")
+                >${state.description || ""}</textarea>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="mb-3 search-template-icon-setting">
+                <label class="form-label">
+                    <translation-string pattern="Translatable#Icon"/>
+                </label>
+                <div class="search-template-icon-actions">
+                    <span
+                        class="search-template-icon-preview"
+                        aria-hidden="true"
+                    >
+                        <icon icon=component.getPreviewIcon() showUnknown/>
+                    </span>
+                    <button
+                        type="button"
+                        class="kix-button form-button"
+                        on-click("toggleIconChooser")
+                    >
+                        <translation-string pattern="Translatable#Select icon"/>
+                    </button>
+                    <button
+                        type="button"
+                        class="kix-button form-button"
+                        on-click("resetIcon")
+                    >
+                        <translation-string pattern="Translatable#Use default icon"/>
+                    </button>
+                </div>
+                <if(state.showIconChooser)>
+                    <div class="search-template-icon-chooser">
+                        <icon-library-chooser on-iconChanged("iconChanged")/>
+                    </div>
+                </if>
+            </div>
+        </div>
+
         <div class="form-check form-switch">
             <input
                 class="form-check-input"

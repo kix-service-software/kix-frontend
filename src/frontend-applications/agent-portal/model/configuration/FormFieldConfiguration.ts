@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -65,6 +65,8 @@ export class FormFieldConfiguration implements IConfiguration {
             this.required = BrowserUtil.isBooleanTrue(required);
         }
 
+        // SUSPECTED BUG: Inconsistent cloning strategy: options is deep-cloned (JSON),
+        //                but fieldConfigurationIds, children, and fieldDependencies keep the original reference
         if (options) {
             this.options = JSON.parse(JSON.stringify(options));
         }

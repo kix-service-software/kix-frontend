@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -49,7 +49,14 @@ class TreeNodeComponent {
         const element = (this as any).getEl(this.state.nodeId);
         if (element) {
             if (this.state.node.navigationNode) {
-                BrowserUtil.scrollIntoViewIfNeeded(element);
+                const dropdown = element.closest('.select-input-list');
+                // Keep keyboard navigation visible without scrolling the surrounding form.
+                BrowserUtil.scrollIntoViewIfNeeded(
+                    element,
+                    dropdown?.parentElement
+                        ? { boundary: dropdown.parentElement }
+                        : {}
+                );
                 const parentElement = document.getElementById(this.focusField);
                 const inputElement = document.getElementById('form-list-input-' + this.treeId);
                 if (parentElement) {

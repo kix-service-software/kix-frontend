@@ -1,5 +1,5 @@
 <!--
-Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
 --
 This software comes with ABSOLUTELY NO WARRANTY. For details, see
 the enclosed file LICENSE for license information (GPL3). If you
@@ -12,6 +12,7 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
         <icon icon=(state.widget.configuration.icon)/>
         <input
             type="text"
+            aria-label=state.translations["Translatable#Title"]
             value=component.getTitle(state.widget.configuration.title)
             on-keyup("titleChanged")
             draggable="true"
@@ -25,10 +26,13 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
             <span class="kix-icon-gears" aria-hidden="true"/>
             ${state.settingsLabel}
         </button>
-        <span
+        <button
+            type="button"
             on-click("removeWidget")
             draggable="true"
-            class="fas fa-times close"/>
+            aria-label=state.translations["Translatable#Remove Widget"]
+            class="fas fa-times close">
+        </button>
     </div>
     <if(!state.minimized)>
         <div draggable="true" class="widget-configuration-container">
@@ -56,6 +60,7 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                                 <td>
                                     <form-list
                                         treeId=state.actionsTreeId
+                                        label=state.translations["Translatable#Actions"]
                                         multiselect
                                         freeText
                                         on-nodesChanged("actionsChanged")/>
@@ -63,22 +68,28 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                             </tr>
                             <tr>
                                 <td>
-                                    <translation-string pattern="Translatable#Small Widget"/>
+                                    <span id="small-widget-label-" + state.widget.instanceId>
+                                        <translation-string pattern="Translatable#Small Widget"/>
+                                    </span>
                                 </td>
                                 <td>
                                     <input
                                         type="checkbox"
+                                        aria-labelledby="small-widget-label-" + state.widget.instanceId
                                         on-click("widgetSizeChanged")
                                         checked=(state.widget.size === "small")>
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <translation-string pattern="Translatable#Minimizable"/>
+                                    <span id="minimizable-label-" + state.widget.instanceId>
+                                        <translation-string pattern="Translatable#Minimizable"/>
+                                    </span>
                                 </td>
                                 <td>
                                     <input
                                         type="checkbox"
+                                        aria-labelledby="minimizable-label-" + state.widget.instanceId
                                         on-click("minimizableChanged")
                                         checked=(
                                             state.widget.configuration
@@ -88,11 +99,14 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
                             </tr>
                             <tr>
                                 <td>
-                                    <translation-string pattern="Translatable#Minimized"/>
+                                    <span id="minimized-label-" + state.widget.instanceId>
+                                        <translation-string pattern="Translatable#Minimized"/>
+                                    </span>
                                 </td>
                                 <td>
                                     <input
                                         type="checkbox"
+                                        aria-labelledby="minimized-label-" + state.widget.instanceId
                                         on-click("minimizedChanged")
                                         checked=(
                                             state.widget.configuration.minimized

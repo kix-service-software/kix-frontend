@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -354,12 +354,11 @@ export class ConfigItemLabelProvider extends LinkableObjectLabelProvider<ConfigI
         const deploymentIcon = await LabelService.getInstance().getIcons(
             asset, ConfigItemProperty.CUR_DEPL_STATE_ID
         );
+        const assetName = await LabelService.getInstance().getObjectText(asset);
         const label = new Label(
             asset, asset.ConfigItemID, ciIcon?.[0],
-            asset.Name, null, asset.Name, true, [...incidentIcons, ...deploymentIcon]
+            assetName, null, assetName, true, [...incidentIcons, ...deploymentIcon]
         );
-
-        const assetName = await LabelService.getInstance().getObjectText(asset);
 
         label.modalDescriptor = new ModalDescriptor(
             'config-item-info', { configItem: asset }, assetName

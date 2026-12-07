@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -25,6 +25,7 @@ import { Error } from '../../../../server/model/Error';
 
 export class ObjectAPIClient extends APIClient {
 
+    // SUSPECTED BUG: missing implementation for cleanup or limitation of map size
     private static cachedCountMap: Map<string, [number, number, number]> = new Map();
 
     public static async loadDisplayValue(
@@ -33,6 +34,7 @@ export class ObjectAPIClient extends APIClient {
         const cacheKey = 'DisplayValue' + JSON.stringify({ objectType, objectId });
         let requestPromise = BrowserCacheService.getInstance().get(cacheKey, objectType);
         if (!requestPromise) {
+            // SUSPECTED BUG: missing cleanup of BrowserCacheService
             requestPromise = new Promise<string>((resolve, reject) => {
                 this.executeRequest(RequestMethod.GET, `/object/${objectType}/${objectId}/displayvalue`)
                     .then(async (response) => {
@@ -106,6 +108,7 @@ export class ObjectAPIClient extends APIClient {
                 );
             }
         } else {
+            // SUSPECTED BUG: cacheKey provided when cache=false
             requestPromise = this.createLoadRequestPromise<T>(
                 objectType, objectIds, params, loadingOptions?.limit, objectConstructors,
                 timeout, silent, collectionId, cacheKey
@@ -131,10 +134,12 @@ export class ObjectAPIClient extends APIClient {
                 oldController.abort();
             }
 
+            // SUSPECTED BUG: missing implementation for parameter timeout
             controller = new AbortController();
             CollectionManager.getInstance().set(collectionId, controller);
         }
 
+        // SUSPECTED BUG: controller not used in request
         const response = await fetch(this.getUrl(`/object/${objectType}`, objectIds, params), {
             method: 'GET',
             headers: this.prepareHeaders()
@@ -166,6 +171,7 @@ export class ObjectAPIClient extends APIClient {
             throw errorMessage;
         }
 
+        // SUSPECTED BUG: missing cleanup when status not in (200,403)
         if (collectionId) {
             CollectionManager.getInstance().delete(collectionId);
         }
@@ -241,11 +247,13 @@ export class ObjectAPIClient extends APIClient {
 
     @MessureExecutionPerformance('APIClient')
     public static async commitObject<T extends KIXObject = KIXObject>(object: T): Promise<number | string> {
+        // SUSPECTED BUG: URL `/object/undefined` on missing KIXObjectType in object instead of error
         const response = await this.executeRequest(
             RequestMethod.POST, `/object/${object?.KIXObjectType}`, { object }, { commit: 1 }
         );
 
         const result = await response.json();
+        // SUSPECTED BUG: missing null guard
         const objectId = result.id;
 
         BrowserCacheService.getInstance().deleteKeys(object.KIXObjectType);

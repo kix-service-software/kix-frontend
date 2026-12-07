@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -41,12 +41,18 @@ export class CompareConfigItemVersionContext extends Context {
 
     private handleURLParams(urlParams: URLSearchParams): void {
         if (urlParams && urlParams.has('versionIds')) {
-            const versionIdsString = decodeURI(urlParams.get('versionIds'));
+            // URLSearchParams.get() dekodiert %XX bereits; decodeURI hier ist
+            // redundant und für %2C falsch. Bei Double-Encoding: decodeURIComponent.
+            const versionIdsString = urlParams.get('versionIds') ?? '';
             if (versionIdsString) {
-                this.setAdditionalInformation('VERSION_IDS', versionIdsString.split(',').map((v) => Number(v)));
+                this.setAdditionalInformation(
+                    'VERSION_IDS',
+                    versionIdsString.split(',').map((v) => Number(v))
+                );
             }
         }
     }
+
 
     public async getUrl(): Promise<string> {
         let url: string = '';

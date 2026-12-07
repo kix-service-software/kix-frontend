@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -43,7 +43,8 @@ class Component extends AbstractMarkoComponent<ComponentState> {
         }
 
         this.state.translations = await TranslationService.createTranslationObject([
-            'Translatable#Scroll tabs to the left', 'Translatable#Scroll tabs to the right', 'Translatable#Close all open tabs', 'Translatable#Tab bar'
+            'Translatable#Scroll tabs to the left', 'Translatable#Scroll tabs to the right', 'Translatable#Close all open tabs',
+            'Translatable#Tab bar', 'Translatable#Refresh Tab', 'Translatable#Close Tab'
         ]);
     }
 

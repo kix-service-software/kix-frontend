@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -7,11 +7,18 @@
  * --
  */
 
+import { Error } from '../../../../../../server/model/Error';
 import { ObjectAPIClient } from '../../../../api-client/object/Object';
 import { FormContext } from '../../../../model/configuration/FormContext';
 import { KIXObject } from '../../../../model/kix/KIXObject';
 import { KIXObjectProperty } from '../../../../model/kix/KIXObjectProperty';
 import { KIXObjectType } from '../../../../model/kix/KIXObjectType';
+import { KIXObjectLoadingOptions } from '../../../../model/KIXObjectLoadingOptions';
+import { BrowserUtil } from '../../../base-components/webapp/core/BrowserUtil';
+import { KIXObjectService } from '../../../base-components/webapp/core/KIXObjectService';
+import { PlaceholderService } from '../../../base-components/webapp/core/PlaceholderService';
+import { PartialBulkError } from '../../../bulk/model/PartialBulkError';
+import { BulkRunner } from '../../../bulk/webapp/core/BulkRunner';
 import { DynamicFieldValue } from '../../../dynamic-fields/model/DynamicFieldValue';
 import { ObjectFormValue } from '../../model/FormValues/ObjectFormValue';
 import { ObjectFormValueMapper } from '../../model/ObjectFormValueMapper';
@@ -39,13 +46,78 @@ export class ObjectCommitHandler<T extends KIXObject = KIXObject> {
         }
     }
 
-    public async commitObject(): Promise<number | string> {
+    public async commitObject(objectIds?: Array<number | string>): Promise<number | string> {
+        let id: number | string;
+
+        if (Array.isArray(objectIds)) {
+            const { total, succeeded, failed } = await this.processObjectIds(objectIds);
+            if (failed > 0) {
+                throw new PartialBulkError(total, succeeded, failed);
+            }
+        } else {
+            id = await this.commitSingleObject();
+        }
+
+        return id;
+    }
+
+    // eslint-disable-next-line max-lines-per-function
+    protected async processObjectIds(
+        objectIds: Array<number | string>
+    ): Promise<{ total: number, succeeded: number, failed: number }> {
+        let finishedCount = 0;
+        let succeeded = 0;
+        let failed = 0;
+        let cancelBulkProcess = false;
+        const cancelBulk = (): void => {
+            cancelBulkProcess = true;
+        };
+
+        BrowserUtil.toggleLoadingShield(
+            'COMMIT_BULK_SHIELD', true, `0/${objectIds.length}`, 0, cancelBulk.bind(this)
+        );
+
+        for (const oid of objectIds) {
+            try {
+                await this.commitSingleObject(oid);
+                succeeded++;
+            } catch (e) {
+                const errorMsg = e instanceof Error ? e.Message : e.toString();
+                await BulkRunner.handleObjectEditError(null, finishedCount, objectIds.length, cancelBulk, errorMsg);
+                failed++;
+            }
+
+            if (cancelBulkProcess) {
+                break;
+            }
+
+            finishedCount++;
+
+            BrowserUtil.toggleLoadingShield(
+                'COMMIT_BULK_SHIELD', true, `${finishedCount}/${objectIds.length}`, 0, cancelBulk.bind(this)
+            );
+        }
+
+        BrowserUtil.toggleLoadingShield('COMMIT_BULK_SHIELD', false);
+
+        return { total: objectIds.length, succeeded, failed };
+    }
+
+    protected async commitSingleObject(sourceObjectId?: number | string): Promise<number | string> {
         const newObject = await this.prepareObject(this.objectValueMapper.object as any, this.objectValueMapper);
+        if (sourceObjectId) {
+            this.setObjectId(sourceObjectId, newObject);
+        }
+
         const id = await ObjectAPIClient.commitObject(newObject);
         for (const extension of this.extensions || []) {
             await extension.postCommitHandling(id, newObject);
         }
         return id;
+    }
+
+    protected setObjectId(objectId: number | string, object: KIXObject): void {
+        object.ObjectId = objectId;
     }
 
     public registerObjectCommitHandlerExtension(

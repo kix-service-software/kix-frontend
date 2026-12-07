@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -114,6 +114,8 @@ export class Column<T extends KIXObject = any> {
         if (!this.getColumnConfiguration()?.hasListFilter && !this.getTable().isBackendFilterSupported()) {
             const rows = this.getTable().getRows(true);
             const promises = [];
+            // SUSPECTED BUG: missing guard for r.getCell(this.getColumnId()) = null
+            // SUSPECTED BUG: missing guard for this.getTable().getRows(true) = null
             rows.forEach((r) => promises.push(r.getCell(this.getColumnId()).initDisplayValue()));
             await Promise.all(promises);
         }
@@ -154,6 +156,8 @@ export class Column<T extends KIXObject = any> {
     }
 
     public setSize(size: number): void {
+        // SUSPECTED BUG: this.columnConfiguration.size is read from ClientStorageService,
+        //  but not stored here
         this.columnConfiguration.size = size;
         EventService.getInstance().publish(
             TableEvent.COLUMN_RESIZED,

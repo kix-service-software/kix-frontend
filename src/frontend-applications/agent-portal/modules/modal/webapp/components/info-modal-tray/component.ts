@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -12,6 +12,7 @@ import { ComponentState } from './ComponentState';
 import { ContextService } from '../../../../base-components/webapp/core/ContextService';
 import { ModalDescriptor } from '../../../model/ModalDescriptor';
 import { KIXModulesService } from '../../../../base-components/webapp/core/KIXModulesService';
+import { TranslationService } from '../../../../translation/webapp/core/TranslationService';
 
 declare const bootstrap: any;
 
@@ -29,6 +30,10 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
 
     public async onMount(): Promise<void> {
         this.context = ContextService.getInstance().getActiveContext();
+
+        this.state.translations = await TranslationService.createTranslationObject([
+            'Translatable#Open info modal'
+        ]);
     }
 
     public onDestroy(): void {

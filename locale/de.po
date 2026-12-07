@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-02-14 13:12+0200\n"
-"PO-Revision-Date: 2026-10-06 08:21+0000\n"
-"Last-Translator: jbrueckner <Joerg.Brueckner@kixdesk.com>\n"
+"PO-Revision-Date: 2026-12-04 13:21+0000\n"
+"Last-Translator: mlohrisch <Matthias.Lohrisch@kixdesk.com>\n"
 "Language-Team: German <http://weblate.vm.devel.cape-it.de/projects/kix18/"
 "frontend-app/de/>\n"
 "Language: de\n"
@@ -77,8 +77,10 @@ msgstr "Zugriffsebene"
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
-msgid "Accessibility is currently not fully supported for the calendar."
+msgid "Accessible_Description_Calendar_not_supported"
 msgstr ""
+"Die Barrierefreiheit wird für den Kalender derzeit noch nicht vollständig "
+"unterstützt."
 
 msgid "Account Information"
 msgstr "Kontoinformationen"
@@ -126,7 +128,7 @@ msgid "Add email account for incoming mails"
 msgstr "E-Mail-Konto für eingehende E-Mails einrichten"
 
 msgid "Add field"
-msgstr ""
+msgstr "Feld hinzufügen"
 
 msgid "Add initial table"
 msgstr "Tabelle hinzufügen"
@@ -285,17 +287,22 @@ msgid ""
 "All runs for this job will be deleted. Depending on the number of runs, this "
 "may take a while."
 msgstr ""
+"Alle Durchläufe für diesen Job werden gelöscht. Je nach Anzahl der "
+"Durchläufe kann dies eine Weile dauern."
 
 msgid "All runs of the job have been deleted."
-msgstr ""
+msgstr "Alle Durchläufe des Jobs wurden gelöscht."
 
 msgid "All runs of the job that are older than {0} days have been deleted."
 msgstr ""
+"Alle Ausführungen des Jobs, die älter als {0} Tage sind, wurden gelöscht."
 
 msgid ""
 "All runs of the job that are older than {0} days will be deleted. Depending "
 "on the number of runs, this may take a while."
 msgstr ""
+"Alle Ausführungen des Jobs, die älter als {0} Tage sind, werden gelöscht. Je "
+"nach Anzahl der Ausführungen kann dies eine Weile dauern."
 
 msgid "All tickets"
 msgstr "Alle Tickets"
@@ -328,7 +335,10 @@ msgstr ""
 "finden Sie im System Log."
 
 msgid "An error occurred while deleting the search template."
-msgstr ""
+msgstr "Beim Löschen der Suchvorlage ist ein Fehler aufgetreten."
+
+msgid "An error occurred while removing the print templates."
+msgstr "Beim Entfernen der Druckvorlagen ist ein Fehler aufgetreten."
 
 msgid "An error occurred."
 msgstr "Es ist ein Fehler aufgetreten."
@@ -377,6 +387,15 @@ msgstr "Artikel wurde gedruckt"
 
 msgid "Asset"
 msgstr "Asset"
+
+msgid "Asset "
+msgstr ""
+
+msgid "Asset (Hardware)"
+msgstr ""
+
+msgid "Asset (Software)"
+msgstr ""
 
 msgid "Asset Class Details"
 msgstr "Assetklassendetails"
@@ -629,13 +648,13 @@ msgid "Classes"
 msgstr "Klassen"
 
 msgid "Clean Up"
-msgstr ""
+msgstr "Bereinigung"
 
 msgid "Clean Up job runs"
-msgstr ""
+msgstr "Der Bereinigungsvorgang wird ausgeführt"
 
 msgid "Clean Up job runs older than XX days (24h)"
-msgstr ""
+msgstr "Der Bereinigungsvorgang läuft bereits länger als XX Tage (24 Stunden)."
 
 msgid "Clear"
 msgstr "Leeren"
@@ -661,6 +680,9 @@ msgstr "Schließen"
 msgid "Close Sidebar"
 msgstr "Seitenleiste schließen"
 
+msgid "Close Tab"
+msgstr "Tab schließen"
+
 msgid "Close all open tabs"
 msgstr "Alle offenen Tabs schließen"
 
@@ -683,7 +705,7 @@ msgid "Collapse All"
 msgstr "Alle einklappen"
 
 msgid "Collapse all"
-msgstr "Alle einklappen"
+msgstr "Alle ausklappen"
 
 msgid "Collapse node"
 msgstr "Knoten zusammenklappen"
@@ -692,7 +714,7 @@ msgid "Collapse widget"
 msgstr "Widget einklappen"
 
 msgid "Column Icon"
-msgstr "Spaltensymbol"
+msgstr "Spalten-Symbol"
 
 msgid "Column Title"
 msgstr "Spaltentitel"
@@ -800,7 +822,7 @@ msgid "Contact Information"
 msgstr "Kontaktinformationen"
 
 msgid "Contact selection for new Ticket"
-msgstr ""
+msgstr "Kontaktauswahl für neues Ticket"
 
 msgid "Contacts"
 msgstr "Kontakte"
@@ -872,7 +894,7 @@ msgid "Create Type"
 msgstr "Typ wird angelegt"
 
 msgid "Create new report with \"{0}\" format."
-msgstr ""
+msgstr "Neuen Bericht im Format \"{0}\" erstellen."
 
 msgid "Create new search template"
 msgstr "Neue Suchvorlage erstellen"
@@ -968,7 +990,7 @@ msgid "Day(s)"
 msgstr "Tag(e)"
 
 msgid "Days"
-msgstr ""
+msgstr "Tage"
 
 msgid "Default"
 msgstr "Standard"
@@ -984,6 +1006,9 @@ msgstr "Vordefinierte Werte"
 
 msgid "Define notification template"
 msgstr "Benachrichtigungs-Layout definieren"
+
+msgid "Definition"
+msgstr ""
 
 msgid "Delete"
 msgstr "Löschen"
@@ -1178,6 +1203,9 @@ msgstr "Organisation bearbeiten"
 msgid "Edit Personal Settings"
 msgstr "Persönliche Einstellungen bearbeiten"
 
+msgid "Edit Print Template"
+msgstr "Druckvorlage bearbeiten"
+
 msgid "Edit Priority"
 msgstr "Priorität bearbeiten"
 
@@ -1323,7 +1351,7 @@ msgid "End value is not given"
 msgstr "Endwert fehlt"
 
 msgid "Enter filter value"
-msgstr ""
+msgstr "Filterwert eingeben"
 
 msgid "Enter search value"
 msgstr "Suchbegriff eingeben"
@@ -1338,7 +1366,7 @@ msgid "Error"
 msgstr "Fehler"
 
 msgid "Error on create:"
-msgstr "Fehler bei Erstellen:"
+msgstr "Fehler beim Erstellen:"
 
 msgid "Error on form page validation:"
 msgstr "Fehler beim Validieren des Formulars:"
@@ -1429,6 +1457,12 @@ msgstr "FAQ Artikel"
 
 msgid "FAQ Article History"
 msgstr "FAQ Artikel Historie"
+
+msgid "FAQ Article could not be printed"
+msgstr "Der FAQ Artikel konnte nicht gedruckt werden"
+
+msgid "FAQ Article has printed"
+msgstr "Der FAQ Artikel wurde gedruckt"
 
 msgid "FAQ Articles successfully removed."
 msgstr "FAQ Artikel erfolgreich entfernt."
@@ -1529,9 +1563,6 @@ msgstr "Dateiname"
 msgid "Filter"
 msgstr "Filter"
 
-msgid "Filter Column"
-msgstr ""
-
 msgid "Filter Conditions"
 msgstr "Filterbedingungen"
 
@@ -1542,10 +1573,13 @@ msgid "Filter Log Level"
 msgstr "Log Level einschränken"
 
 msgid "Filter in list"
-msgstr "Filtern in Liste"
+msgstr "In der Liste filtern"
 
 msgid "Filter successfully removed."
 msgstr "Filter wurde(n) erfolgreich gelöscht."
+
+msgid "Filter {0} Column"
+msgstr "Spalte {0} filtern"
 
 msgid "Filterable"
 msgstr "Filterbar"
@@ -1666,6 +1700,9 @@ msgstr "HTTP Type"
 msgid "Has access token"
 msgstr "Hat Zugriffstoken"
 
+msgid "Header"
+msgstr ""
+
 msgid "Hello"
 msgstr "Hallo"
 
@@ -1766,6 +1803,36 @@ msgid "Helptext_Admin_GeneralCatalogCreate_Validity"
 msgstr ""
 "Die General Catalog Klasse kann nur verwendet werden, wenn sie „gültig“ "
 "gesetzt ist."
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Comment"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Content"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Expands"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Footer"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Header"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_Page"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Definition_footer"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Name"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Object"
+msgstr ""
+
+msgid "Helptext_Admin_HTMLToPDF_Template_Validity"
+msgstr ""
 
 msgid "Helptext_Admin_JobCreateEdit_ActionSkip"
 msgstr ""
@@ -2625,8 +2692,7 @@ msgstr "Anschrift Stadt des Kontakts, wenn von Organisation abweichend"
 
 msgid "Helptext_Customers_ContactCreate_Comment"
 msgstr ""
-"Hier können Sie zusätzliche Informationen hinterlegen, die nur im Admin-"
-"Bereich angezeigt werden."
+"Hier können Sie zusätzliche Informationen zu diesem Kontakt hinterlegen."
 
 msgid "Helptext_Customers_ContactCreate_Country"
 msgstr "Anschrift Land des Kontakts, wenn von Organisation abweichend"
@@ -3213,13 +3279,13 @@ msgid "Hide"
 msgstr "Ausblenden"
 
 msgid "High Contrast"
-msgstr ""
+msgstr "Hoher Kontrast"
 
 msgid "Hint"
 msgstr "Hinweis"
 
 msgid "Hint overlay for"
-msgstr ""
+msgstr "Hinweis-Overlay für"
 
 msgid "Hint_Button_Description"
 msgstr "Öffnet ein Overlay mit einem Hinweistext für das Eingabefeld."
@@ -3359,6 +3425,9 @@ msgstr "Die eingegebene E-Mail-Adresse ist ungültig"
 msgid "Inserted email address must not be a system address ({0})."
 msgstr "Die eingegebene E-Mail-Adresse darf keine Systemadresse sein ({0})."
 
+msgid "Internal"
+msgstr ""
+
 msgid "Internal Field"
 msgstr "Intern"
 
@@ -3373,6 +3442,15 @@ msgstr "Ungültiges Datum bei 'Warten bis'"
 
 msgid "Is asynchronous"
 msgstr "Ist asynchron"
+
+msgid "It is not an array of hashs, or the field is empty!"
+msgstr ""
+
+msgid "It is not an array of strings, or the field is empty!"
+msgstr "Es handelt sich nicht um ein String-Array, oder das Feld ist leer!"
+
+msgid "It is not an hash, or the field is empty!"
+msgstr "Es handelt sich nicht um einen Hash, oder das Feld ist leer!"
 
 msgid "Item Separator"
 msgstr "Einzeleintrag-Separator"
@@ -3444,7 +3522,7 @@ msgid "Layer"
 msgstr "Layer"
 
 msgid "Left Sidebar"
-msgstr ""
+msgstr "Linke Sidebar"
 
 msgid "Legend"
 msgstr "Legende"
@@ -3551,6 +3629,9 @@ msgstr "E-Mail-Konten wurden erfolgreich gelöscht."
 msgid "Mail Filter Details"
 msgstr "Mailfilter Details"
 
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
 msgid "Manuals"
 msgstr "Handbücher"
 
@@ -3609,7 +3690,7 @@ msgid "Month(s)"
 msgstr "Monat(e)"
 
 msgid "Multifactor Authentication"
-msgstr "Multifaktor-Authentifizierung"
+msgstr "Mehrfaktor-Authentifizierung"
 
 msgid "Multiple"
 msgstr "Mehrfach"
@@ -3618,11 +3699,15 @@ msgid ""
 "Multiple contacts are assigned to the asset. Please select one contact for "
 "which the ticket will be created."
 msgstr ""
+"Dem Objekt sind mehrere Ansprechpartner zugeordnet. Bitte wählen Sie einen "
+"Ansprechpartner aus, für den das Ticket erstellt werden soll."
 
 msgid ""
 "Multiple organisations are assigned to the asset. Please select one "
 "organisation for which the ticket will be created."
 msgstr ""
+"Dem Asset sind mehrere Organisationen zugeordnet. Bitte wählen Sie eine "
+"Organisation aus, für die das Ticket erstellt werden soll."
 
 msgid "My Articles"
 msgstr "Meine Artikel"
@@ -3771,6 +3856,9 @@ msgstr "Neue Seite"
 msgid "New Password"
 msgstr "Neues Passwort"
 
+msgid "New Print Template"
+msgstr "Neue Druckvorlage"
+
 msgid "New Priority"
 msgstr "Neue Priorität"
 
@@ -3811,10 +3899,10 @@ msgid "New Ticket"
 msgstr "Neues Ticket"
 
 msgid "New Ticket (Contact)"
-msgstr ""
+msgstr "Neues Ticket (Kontakt)"
 
 msgid "New Ticket (Organisation)"
-msgstr ""
+msgstr "Neues Ticket (Organisation)"
 
 msgid "New Tickets"
 msgstr "Neue Tickets"
@@ -3873,6 +3961,9 @@ msgstr "Kein Artikel"
 msgid "No Channel"
 msgstr "Kein Kanal"
 
+msgid "No PDF generated for this FAQ Article"
+msgstr "Für diesen FAQ-Artikel wurde kein PDF erstellt"
+
 msgid "No article available."
 msgstr "Kein Artikel verfügbar."
 
@@ -3901,13 +3992,16 @@ msgid "No version available"
 msgstr "Keine Version verfügbar"
 
 msgid "No {0} found (add at least {1} characters)."
-msgstr "Keine {0} gefunden (mind. {1} Zeichen eingeben)."
+msgstr "Keine {0} gefunden (mind. {1} Zeichen hinzufügen)."
 
 msgid "No, thank you"
 msgstr "Nein, danke"
 
 msgid "No."
 msgstr "Nr."
+
+msgid "Not all Print Templates could be removed."
+msgstr "Es konnten nicht alle Druckvorlagen entfernt werden."
 
 msgid "Not available (not any more or not yet)"
 msgstr "Noch nicht verfügbar / nicht mehr verfügbar"
@@ -4038,9 +4132,6 @@ msgstr "Einmal pro Tag"
 msgid "Open"
 msgstr "Offen"
 
-msgid "Open Menu:"
-msgstr ""
-
 msgid "Open Sidebar"
 msgstr "Seitenleiste öffnen"
 
@@ -4052,6 +4143,9 @@ msgstr "Offene Tickets des Kontaktes"
 
 msgid "Open Tickets of Organisation"
 msgstr "Offene Tickets der Organisation"
+
+msgid "Open info modal"
+msgstr "Info-Modal öffnen"
 
 msgid "Open left sidebar"
 msgstr "Linke Sidebar Öffnen"
@@ -4066,13 +4160,13 @@ msgid "Open toolbar"
 msgstr "Toolbar Öffnen"
 
 msgid "Open with Enter"
-msgstr ""
+msgstr "Mit Enter öffnen"
 
 msgid "Opens a hint overlay"
-msgstr ""
+msgstr "Öffnet ein Hinweis-Overlay"
 
 msgid "Opens an overlay"
-msgstr ""
+msgstr "Öffnet ein Overlay"
 
 msgid "Operator"
 msgstr "Operator"
@@ -4093,7 +4187,7 @@ msgid "Organisation Information"
 msgstr "Organisations-Informationen"
 
 msgid "Organisation selection for new Ticket"
-msgstr ""
+msgstr "Organisationsauswahl für neues Ticket"
 
 msgid "Organisations"
 msgstr "Organisationen"
@@ -4135,7 +4229,7 @@ msgid "Overall"
 msgstr "Summe"
 
 msgid "Overlay section"
-msgstr ""
+msgstr "Overlay Bereich"
 
 msgid "Overview"
 msgstr "Übersicht"
@@ -4288,6 +4382,15 @@ msgstr "Plan Ende"
 msgid "Plan: {0} - {1}"
 msgstr "Plan: {0} - {1}"
 
+msgid ""
+"Please ensure that the following {0} PDF templates are not used by any "
+"object action or automation. Deleting a PDF template anyway will cause "
+"failure of such. Are you sure?"
+msgstr ""
+"Bitte stellen Sie sicher, dass die folgenden {0} PDF-Vorlagen nicht von "
+"Objektaktionen oder Jobs verwendet werden. Das Löschen einer PDF-Vorlage "
+"führt in diesem Fall zu einem Fehler. Sind Sie sicher?"
+
 msgid "Please enter a search term for an organisation."
 msgstr "Bitte geben Sie einen Suchbegriff für eine Organisation ein."
 
@@ -4330,6 +4433,9 @@ msgstr "Vorbereitung Anlagen ({0}/{0})"
 msgid "Prepare Attachments ({0}/{1})"
 msgstr "Vorbereitung Anlagen ({0}/{1})"
 
+msgid "Prepare FAQ Article for print"
+msgstr "FAQ-Artikel für den Druck vorbereiten"
+
 msgid "Prepare File Download"
 msgstr "Vorbereitung Datei-Download"
 
@@ -4356,6 +4462,15 @@ msgstr "Primäre Organisation"
 
 msgid "Print"
 msgstr "Drucken"
+
+msgid "Print Template"
+msgstr "Druckvorlage"
+
+msgid "Print Templates"
+msgstr "Druckvorlagen"
+
+msgid "Print Templates successfully removed."
+msgstr "Druckvorlagen wurden erfolgreich entfernt."
 
 msgid "Prio"
 msgstr "Prio"
@@ -4490,13 +4605,16 @@ msgid "References"
 msgstr "Verweise"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Aktualisieren"
 
 msgid "Refresh Application"
 msgstr "Anwendung aktualisieren"
 
 msgid "Refresh Interval(sec)"
 msgstr "Refresh-Intervall (sec)"
+
+msgid "Refresh Tab"
+msgstr "Tab aktualisieren"
 
 msgid "RegEx"
 msgstr "RegEx"
@@ -4550,7 +4668,7 @@ msgid "Remove FAQ Categories"
 msgstr "FAQ Kategorien entfernen"
 
 msgid "Remove Filter"
-msgstr "Filter löschen"
+msgstr "Filter entfernen"
 
 msgid "Remove Jobs"
 msgstr "Jobs Entfernen"
@@ -4560,6 +4678,9 @@ msgstr "E-Mail-Konten löschen"
 
 msgid "Remove Notifications"
 msgstr "Benachrichtigungen löschen"
+
+msgid "Remove Print Templates"
+msgstr ""
 
 msgid "Remove Priorities"
 msgstr "Prioritäten löschen"
@@ -4582,11 +4703,14 @@ msgstr "Textbausteine Entfernen"
 msgid "Remove Types"
 msgstr "Typen löschen"
 
+msgid "Remove Widget"
+msgstr "Widget entfernen"
+
 msgid "Remove dependency to organisation"
 msgstr "Abhängigkeit zur Organisation lösen"
 
 msgid "Remove field"
-msgstr ""
+msgstr "Feld entfernen"
 
 msgid "Remove from Affected Assets"
 msgstr "Aus betroffenen Assets entfernen"
@@ -4718,7 +4842,7 @@ msgid "Richtext"
 msgstr "Richtext"
 
 msgid "Right Sidebar"
-msgstr ""
+msgstr "Rechte Sidebar"
 
 msgid "Role"
 msgstr "Rolle"
@@ -4816,16 +4940,16 @@ msgid "Scroll tabs to the right"
 msgstr "Blättern Sie die Registerkarten nach rechts"
 
 msgid "Scroll to article"
-msgstr ""
+msgstr "Zum Artikel scrollen"
 
 msgid "Search"
-msgstr "Suchen"
+msgstr "Suche"
 
 msgid "Search Assets"
-msgstr ""
+msgstr "Nach Assets suchen"
 
 msgid "Search Criteria"
-msgstr ""
+msgstr "Suchkriterien"
 
 msgid "Search Limit"
 msgstr "Suchlimit"
@@ -4834,7 +4958,7 @@ msgid "Search Object"
 msgstr "Suchobjekt"
 
 msgid "Search Organisations and Contacts"
-msgstr ""
+msgstr "Nach Organisationen und Kontakte suchen"
 
 msgid "Search Results ({0})"
 msgstr "Suchergebnisse ({0})"
@@ -4855,13 +4979,13 @@ msgid "Search Results: Tickets"
 msgstr "Suchergebnisse: Tickets"
 
 msgid "Search Sort"
-msgstr ""
+msgstr "Suche sortieren"
 
 msgid "Search Templates"
 msgstr "Suchvorlagen"
 
 msgid "Search Tickets"
-msgstr "Suche Tickets"
+msgstr "Tickets suchen"
 
 msgid "Search Title"
 msgstr "Name der Suche"
@@ -4870,7 +4994,7 @@ msgid "Search by tag"
 msgstr "Suche anhand Tags"
 
 msgid "Search communication history"
-msgstr ""
+msgstr "Kommunikationsverlauf durchsuchen"
 
 msgid "Search defaults for {0} reseted."
 msgstr "Standard-Sucheinstellungen für {0} zurückgesetzt."
@@ -4912,16 +5036,16 @@ msgid "Select"
 msgstr "Wählen"
 
 msgid "Select All"
-msgstr "Alle auswählen"
+msgstr "Alles auswählen"
 
 msgid "Select None"
-msgstr "Keine Auswählen"
+msgstr "Nichts auswählen"
 
 msgid "Select all"
 msgstr "Alle auswählen"
 
 msgid "Select attribute"
-msgstr ""
+msgstr "Attribut auswählen"
 
 msgid "Select entry"
 msgstr "Eintrag auswählen"
@@ -4929,14 +5053,17 @@ msgstr "Eintrag auswählen"
 msgid "Select file"
 msgstr "Datei auswählen"
 
+msgid "Select icon"
+msgstr "Symbol auswählen"
+
 msgid "Select image file"
 msgstr "Bilddatei wählen"
 
 msgid "Select operator"
-msgstr ""
+msgstr "Operator auswählen"
 
 msgid "Select value"
-msgstr ""
+msgstr "Wert auswählen"
 
 msgid "Selected Search Criteria"
 msgstr "Gewählte Suchkriterien"
@@ -5023,7 +5150,7 @@ msgid "Show Links"
 msgstr "Zeige Links"
 
 msgid "Show all"
-msgstr "Alles anzeigen"
+msgstr "Alle anzeigen"
 
 msgid "Show filter"
 msgstr "Filter anzeigen"
@@ -5035,7 +5162,7 @@ msgid "Show in agent preferences"
 msgstr "Anzeige Agenteneinstellung"
 
 msgid "Show password"
-msgstr ""
+msgstr "Passwort anzeigen"
 
 msgid "Show title in form"
 msgstr "Titel im Formular anzeigen"
@@ -5059,7 +5186,7 @@ msgid "Skip & Continue"
 msgstr "Überspringen & Weiter"
 
 msgid "Skip to main content"
-msgstr ""
+msgstr "Zum Hauptinhalt springen"
 
 msgid "Small Headers"
 msgstr "Kleine Header"
@@ -5087,6 +5214,9 @@ msgstr "Sortierreihenfolge"
 
 msgid "Sort order:"
 msgstr "Sortierreihenfolge:"
+
+msgid "Sort {0} Column"
+msgstr "Spalte {0} sortieren"
 
 msgid "Sortable"
 msgstr "Sortierbar"
@@ -5176,7 +5306,7 @@ msgid "Subject with Ticketnumber"
 msgstr "Betreff mit Ticketnummer"
 
 msgid "Submit"
-msgstr "Übernehmen"
+msgstr "Absenden"
 
 msgid "Substitute"
 msgstr "Vertretung"
@@ -5251,7 +5381,7 @@ msgid "System: Sysconfig ({0})"
 msgstr "System: SysConfig ({0})"
 
 msgid "Tab bar"
-msgstr ""
+msgstr "Tab-Leiste"
 
 msgid "Table"
 msgstr "Tabelle"
@@ -5353,7 +5483,7 @@ msgid "The following {0} entries will be deleted. Are you sure?"
 msgstr "Die ausgewählten {0} Einträge werden gelöscht. Sind Sie sicher?"
 
 msgid "The number of days given is not a whole number."
-msgstr ""
+msgstr "Die angegebene Anzahl von Tagen ist keine ganze Zahl."
 
 msgid "The password is changed for Admin."
 msgstr "Das Passwort für Admin wurde geändert."
@@ -5390,7 +5520,7 @@ msgstr ""
 "Das eingegebene Jahr darf nur maximal {0} Jahre in der Vergangenheit liegen."
 
 msgid "Theme"
-msgstr ""
+msgstr "Design"
 
 msgid ""
 "There are open dialogs. Any data you may have entered will be lost. Continue?"
@@ -5403,6 +5533,10 @@ msgid ""
 "You can navigate within the submenu using the arrow keys. Pressing Enter "
 "executes the selected item from the submenu."
 msgstr ""
+"Diese Schaltfläche verfügt über ein Untermenü, das mit der Leertaste "
+"geöffnet oder geschlossen werden kann. Mit den Pfeiltasten können Sie "
+"innerhalb des Untermenüs navigieren. Durch Drücken der Eingabetaste wird der "
+"ausgewählte Eintrag aus dem Untermenü ausgeführt."
 
 msgid ""
 "This button has a submenu that can be opened or closed using the spacebar. "
@@ -5410,6 +5544,12 @@ msgid ""
 "executes the selected item from the submenu. If the submenu is not open, but "
 "you press Enter, the action linked to the button is executed immediately."
 msgstr ""
+"Diese Schaltfläche verfügt über ein Untermenü, das mit der Leertaste "
+"geöffnet oder geschlossen werden kann. Mit den Pfeiltasten können Sie "
+"innerhalb des Untermenüs navigieren. Durch Drücken der Eingabetaste wird der "
+"ausgewählte Eintrag aus dem Untermenü ausgeführt. Wenn das Untermenü nicht "
+"geöffnet ist und Sie die Eingabetaste drücken, wird die mit der Schaltfläche "
+"verknüpfte Aktion sofort ausgeführt."
 
 msgid ""
 "This is the administration panel. Please select a module from the explorer."
@@ -5421,6 +5561,8 @@ msgid ""
 "This list entry contains additional information that can be accessed by "
 "using the Tab key."
 msgstr ""
+"Dieser Listeneintrag enthält zusätzliche Informationen, die über die "
+"Tabulatortaste aufgerufen werden können."
 
 msgid "Thursday"
 msgstr "Donnerstag"
@@ -5539,7 +5681,7 @@ msgid "Today"
 msgstr "Heute"
 
 msgid "Toggle password visibility"
-msgstr "Passwort-Sichtbarkeit umschalten"
+msgstr "Anzeige des Passworts ein- und ausblenden"
 
 msgid "Toggle row"
 msgstr "Zeile umschalten"
@@ -5646,6 +5788,9 @@ msgstr "Nutzungskontext"
 msgid "Use KIX CSS"
 msgstr "KIX CSS verwenden"
 
+msgid "Use default icon"
+msgstr "Standard-Symbol verwenden"
+
 msgid "User"
 msgstr "Nutzer"
 
@@ -5710,10 +5855,10 @@ msgid "View"
 msgstr "Ansicht"
 
 msgid "View Log File"
-msgstr "Log File Anzeigen"
+msgstr "Log-Datei anzeigen"
 
 msgid "View Today"
-msgstr ""
+msgstr "Heute anzeigen"
 
 msgid "Viewable States"
 msgstr "Sichtbare Status"
@@ -5863,10 +6008,10 @@ msgid "between"
 msgstr "zwischen"
 
 msgid "change view to month"
-msgstr ""
+msgstr "Zur Monatsansicht wechseln"
 
 msgid "change view to week"
-msgstr ""
+msgstr "Zur Wochenansicht wechseln"
 
 msgid "checklist progress"
 msgstr "Fortschritt der Checkliste"
@@ -5887,7 +6032,7 @@ msgid "descending"
 msgstr "absteigend"
 
 msgid "disable calendar"
-msgstr ""
+msgstr "Kalender deaktivieren"
 
 msgid "download attachment"
 msgstr "Anhang herunterladen"
@@ -5902,7 +6047,7 @@ msgid "edited at {0} by {1}"
 msgstr "bearbeitet am {0} durch {1}"
 
 msgid "enable calendar"
-msgstr ""
+msgstr "Kalender aktivieren"
 
 msgid "ends with"
 msgstr "endet mit"
@@ -5953,7 +6098,7 @@ msgid "not modified"
 msgstr "********"
 
 msgid "out of 5 stars"
-msgstr ""
+msgstr "von 5 Sternen"
 
 msgid "owned by me"
 msgstr "in Bearbeitung durch mich"
@@ -5977,7 +6122,7 @@ msgid "search ..."
 msgstr "suchen ..."
 
 msgid "send to background"
-msgstr "im Hintergrund ausführen"
+msgstr "In den Hintergrund verschieben"
 
 msgid "setup_assistant_add_mail_account_text"
 msgstr ""
@@ -6102,6 +6247,9 @@ msgstr "{0}: hat keinen Wert."
 
 msgid "{0}: just white spaces as value is not allowed."
 msgstr "{0}: nur Leerzeichen als Wert sind nicht zulässig."
+
+#~ msgid "Calendar"
+#~ msgstr "Kalender"
 
 #~ msgid "CMDB"
 #~ msgstr "Assets"
@@ -7058,9 +7206,6 @@ msgstr "{0}: nur Leerzeichen als Wert sind nicht zulässig."
 
 #~ msgid "Templates"
 #~ msgstr "Vorlagen"
-
-#~ msgid "Calendar"
-#~ msgstr "Kalender"
 
 #~ msgid "Escalation time"
 #~ msgstr "Eskalationszeit"

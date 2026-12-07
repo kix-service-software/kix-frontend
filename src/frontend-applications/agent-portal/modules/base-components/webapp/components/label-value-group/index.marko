@@ -1,5 +1,5 @@
 <!--
-Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
 --
 This software comes with ABSOLUTELY NO WARRANTY. For details, see
 the enclosed file LICENSE for license information (GPL3). If you
@@ -10,115 +10,123 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
 <div class="label-value-groups-container">
     <if(state.groups && Array.isArray(state.groups) && !!state.groups.length)>
         <for|group, index| of=state.groups>
-            <div
-                key="label-value-group[]"
-                style=component.getGroupStyle(index)
-                class=[
-                    "group",
-                    {
-                        minimizable:
-                            group.sub &&
-                            Array.isArray(group.sub) &&
-                            !!group.sub.length,
-                    },
-                ]
-                on-click("minimizeGroup", index)
+            <if(
+                (group.value && group.value.value)
+                || (group.sub && Array.isArray(group.sub) && !!group.sub.length)
+                )
             >
-                <div title=group.label class="label">
-                    <span>
-                        <translation-string pattern=group.label/>
-                    </span>
-                </div>
-                <if(group.value && group.value.value)>
-                    <if(Array.isArray(group.value.labels))>
-                        <label-list
-                            labels=group.value.labels
-                            removeLabels=false
-                            interactable=true
-                            on-labelClicked("labelClicked")
-                        />
+                <div
+                    key="label-value-group[]"
+                    style=component.getGroupStyle(index)
+                    class=[
+                        "group",
+                        {
+                            minimizable:
+                                group.sub &&
+                                Array.isArray(group.sub) &&
+                                !!group.sub.length,
+                        }
+                    ]
+                    role="group"
+                    aria-labelledby=component.getLabelId(group)
+                    on-click("minimizeGroup", index)
+                >
+                    <div title=group.label class="label">
+                        <span id=component.getLabelId(group)>
+                            <translation-string pattern=group.label/>
+                        </span>
+                    </div>
+                    <if(group.value && group.value.value)>
+                        <if(Array.isArray(group.value.labels))>
+                            <label-list
+                                labels=group.value.labels
+                                removeLabels=false
+                                interactable=true
+                                on-labelClicked("labelClicked")
+                            />
+                        </if>
+                        <else-if(group.value.attachment)>
+                            <file-entry
+                                attachment=group.value.attachment
+                                on-fileClicked(
+                                    "fileClicked",
+                                    group.value.attachment
+                                )
+                            />
+                        </else-if>
+                        <else>
+                            <div title=group.value.value class="value">
+                                <if(group.value.multiline)>
+                                    // !! prevent whitespaces / breaks in pre (else it will cause unnecessary space) !!
+                                    <pre>${group.value.value}</pre>
+                                </if>
+                                <else>
+                                    <link-target routingConfiguration=group.value
+                                        .routingConfiguration>
+                                        <@content>${group.value.value}</@content>
+                                    </link-target>
+                                </else>
+                            </div>
+                        </else>
                     </if>
-                    <else-if(group.value.attachment)>
-                        <file-entry
-                            attachment=group.value.attachment
-                            on-fileClicked(
-                                "fileClicked",
-                                group.value.attachment,
-                            )
-                        />
-                    </else-if>
-                    <else>
-                        <div title=group.value.value class="value">
-                            <if(group.value.multiline)>
-                                // !! prevent whitespaces / breaks in pre (else it will cause unnecessary space) !!
-                                <pre>${group.value.value}</pre>
+                    <if(
+                        group.sub &&
+                            Array.isArray(group.sub) &&
+                            !!group.sub.length &&
+                            state.toggleButtonVisible,
+                    )>
+                        <div class="toggle">
+                            <div class=[
+                                "line",
+                                {
+                                    minimized: component.groupIsMinimized(index),
+                                },
+                            ]/>
+                            <if(component.groupIsMinimized(index))>
+                                <button
+                                    type="button"
+                                    class="kix-icon-sort-down as-button bg-transparent"
+                                    title=(
+                                        state.translations["Translatable#Expand"]
+                                    )
+                                    aria-label=(
+                                        state.translations["Translatable#Expand"]
+                                    )
+                                />
                             </if>
                             <else>
-                                <link-target routingConfiguration=group.value
-                                    .routingConfiguration>
-                                    <@content>${group.value.value}</@content>
-                                </link-target>
+                                <button
+                                    type="button"
+                                    class="kix-icon-triangle-up as-button bg-transparent"
+                                    title=(
+                                        state.translations["Translatable#Collapse"]
+                                    )
+                                    aria-label=(
+                                        state.translations["Translatable#Collapse"]
+                                    )
+                                >
+                                    <span class="path1"/><span class="path2"/>
+                                </button>
                             </else>
                         </div>
-                    </else>
-                </if>
+                    </if>
+                </div>
                 <if(
                     group.sub &&
                         Array.isArray(group.sub) &&
                         !!group.sub.length &&
-                        state.toggleButtonVisible,
+                        !component.groupIsMinimized(index),
                 )>
-                    <div class="toggle">
-                        <div class=[
-                            "line",
-                            {
-                                minimized: component.groupIsMinimized(index),
-                            },
-                        ]/>
-                        <if(component.groupIsMinimized(index))>
-                            <button
-                                type="button"
-                                class="kix-icon-sort-down as-button bg-transparent"
-                                title=(
-                                    state.translations["Translatable#Expand"]
-                                )
-                                aria-label=(
-                                    state.translations["Translatable#Expand"]
-                                )
-                            />
-                        </if>
-                        <else>
-                            <button
-                                type="button"
-                                class="kix-icon-triangle-up as-button bg-transparent"
-                                title=(
-                                    state.translations["Translatable#Collapse"]
-                                )
-                                aria-label=(
-                                    state.translations["Translatable#Collapse"]
-                                )
-                            >
-                                <span class="path1"/><span class="path2"/>
-                            </button>
-                        </else>
+                    <div class="sub" role="group" aria-labelledby=component.getLabelId(group)>
+                        <label-value-group
+                            toggleButtonVisible=state.toggleButtonVisible
+                            groups=group.sub
+                            level=state.level + 1
+                            on-fileClicked("fileClicked")
+                            on-labelClicked("labelClicked")
+                        />
                     </div>
                 </if>
-            </div>
-            <if(
-                group.sub &&
-                    Array.isArray(group.sub) &&
-                    !!group.sub.length &&
-                    !component.groupIsMinimized(index),
-            )>
-                <div class="sub">
-                    <label-value-group
-                        toggleButtonVisible=state.toggleButtonVisible
-                        groups=group.sub
-                        level=state.level + 1
-                        on-fileClicked("fileClicked")
-                        on-labelClicked("labelClicked")
-                    />
-                </div>
             </if>
         </for>
     </if>

@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -60,7 +60,7 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
         this.initialOpenDropdown = super.getInputValue(input.initialOpenDropdown);
         this.state.displayText = super.getInputValue(input.displayText, true);
 
-        this.actionList = input.list || [];
+        this.actionList = input.list?.filter((a) => typeof a !== 'undefined' && a !== null) || [];
 
         if (this.initialized && this.actionList?.length && this.actionListChanged()) {
             this.updateActionList();
