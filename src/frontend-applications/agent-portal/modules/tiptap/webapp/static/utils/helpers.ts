@@ -7,7 +7,13 @@
  * --
  */
 
-import type { ResolvedPos } from '@tiptap/pm/model';
+import type {
+    DOMParser as ProseMirrorDOMParser,
+    Node as ProseMirrorNode,
+    ResolvedPos,
+    Slice,
+} from '@tiptap/pm/model';
+import type { Selection, Transaction } from '@tiptap/pm/state';
 
 export function findTextmoduleSuggestionMatch({
     char,
@@ -34,12 +40,12 @@ export function findTextmoduleSuggestionMatch({
         0,
         $position.parentOffset,
         '',
-        '',
+        (node) => node.type.name === 'hardBreak' ? '\n' : '\uFFFC',
     );
 
     const escapedChar = char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const match = textBefore.match(
-        new RegExp(`(?:^|[\\s\\u00a0])(${escapedChar}[^\\s:]*)$`),
+        new RegExp(`(?:^|[\\s\\u00a0])(${escapedChar}[^\\s:\\uFFFC]*)$`),
     );
 
     if (!match) {
@@ -371,6 +377,175 @@ export function sanitizeTextmoduleHtml(html: string): string {
     } catch {
         return html;
     }
+}
+
+function canMergeTextmoduleParagraph(
+    source: ProseMirrorNode,
+    target: ProseMirrorNode,
+): boolean {
+    if (source.sameMarkup(target)) {
+        return true;
+    }
+
+    if (source.type !== target.type) {
+        return false;
+    }
+
+    const sourceStyle = document.createElement('span').style;
+    sourceStyle.cssText = source.attrs.style || '';
+
+    const sourceFontFamily = sourceStyle.getPropertyValue('font-family');
+    const sourceFontSize = sourceStyle.getPropertyValue('font-size');
+
+    if (!sourceFontFamily && !sourceFontSize) {
+        return false;
+    }
+
+    if (
+        sourceStyle.getPropertyPriority('font-family') ||
+        sourceStyle.getPropertyPriority('font-size')
+    ) {
+        return false;
+    }
+
+    const normalizeFontFamily = (value: string): string =>
+        value.replace(/['"]/g, '').trim().toLowerCase();
+
+    const normalizeFontSize = (value: string): string =>
+        value.trim().replace(/px$/i, '');
+
+    let typographyPreserved = true;
+
+    source.forEach((node) => {
+        if (!typographyPreserved) {
+            return;
+        }
+
+        if (node.type.name === 'hardBreak') {
+            return;
+        }
+
+        if (!node.isText) {
+            typographyPreserved = false;
+            return;
+        }
+
+        const textStyle = node.marks.find(
+            (mark) => mark.type.name === 'textStyle',
+        );
+
+        if (!textStyle) {
+            typographyPreserved = false;
+            return;
+        }
+
+        if (
+            sourceFontFamily &&
+            normalizeFontFamily(sourceFontFamily) !==
+            normalizeFontFamily(String(textStyle.attrs.fontFamily || ''))
+        ) {
+            typographyPreserved = false;
+        }
+
+        if (
+            sourceFontSize &&
+            normalizeFontSize(sourceFontSize) !==
+            normalizeFontSize(String(textStyle.attrs.fontSize || ''))
+        ) {
+            typographyPreserved = false;
+        }
+    });
+
+    if (!typographyPreserved) {
+        return false;
+    }
+
+    sourceStyle.removeProperty('font-family');
+    sourceStyle.removeProperty('font-size');
+
+    const normalizedSource = source.type.create(
+        {
+            ...source.attrs,
+            style: sourceStyle.cssText || null,
+        },
+        source.content,
+        source.marks,
+    );
+
+    return normalizedSource.sameMarkup(target);
+}
+
+export function insertTextmoduleAfterHardBreak(
+    tr: Transaction,
+    html: string,
+    position: number,
+    dependencies: {
+        ProseMirrorDOMParser: typeof ProseMirrorDOMParser;
+        Slice: typeof Slice;
+        Selection: typeof Selection;
+    },
+): boolean {
+    const $position = tr.doc.resolve(position);
+
+    if (
+        $position.parent.type.name !== 'paragraph' ||
+        $position.nodeBefore?.type.name !== 'hardBreak'
+    ) {
+        return false;
+    }
+
+    const container = document.createElement('div');
+    container.innerHTML = html;
+
+    const parsed = dependencies.ProseMirrorDOMParser
+        .fromSchema(tr.doc.type.schema)
+        .parse(container, {
+            preserveWhitespace: 'full',
+        });
+
+    const firstParagraph = parsed.firstChild;
+    const lastParagraph = parsed.lastChild;
+
+    if (
+        !firstParagraph ||
+        firstParagraph.type.name !== 'paragraph' ||
+        !firstParagraph.content.size
+    ) {
+        return false;
+    }
+
+    if (!canMergeTextmoduleParagraph(firstParagraph, $position.parent)) {
+        return false;
+    }
+
+    const openEnd =
+        lastParagraph?.type.name === 'paragraph' &&
+            lastParagraph.sameMarkup($position.parent)
+            ? 1
+            : 0;
+
+    const slice = new dependencies.Slice(
+        parsed.content,
+        1,
+        openEnd,
+    );
+
+    const mappingStart = tr.mapping.maps.length;
+
+    tr.replaceRange(position, position, slice);
+
+    const insertionEnd = tr.mapping
+        .slice(mappingStart)
+        .map(position, 1);
+
+    tr.setSelection(
+        dependencies.Selection.near(
+            tr.doc.resolve(insertionEnd),
+            -1,
+        ),
+    );
+
+    return true;
 }
 
 interface KixPlaceholderTextNode {

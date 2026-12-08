@@ -40,7 +40,8 @@
     const mergeAttributes = core.mergeAttributes || (core.default && core.default.mergeAttributes);
 
     // --- ProseMirror deps ---
-    const { NodeSelection } = require('@tiptap/pm/state');
+    const { NodeSelection, Selection } = require('@tiptap/pm/state');
+    const { DOMParser: ProseMirrorDOMParser, Slice } = require('@tiptap/pm/model');
     const pmView = require('@tiptap/pm/view');
 
     const serializeForClipboard =
@@ -610,6 +611,9 @@
         StarterKit,
         TextStyle,
         Editor,
+        ProseMirrorDOMParser,
+        Slice,
+        Selection,
         Underline,
         Link,
         Placeholder,

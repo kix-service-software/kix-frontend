@@ -30,10 +30,20 @@
  */
 
 import * as chai from 'chai';
+import {
+    DOMParser as ProseMirrorDOMParser,
+    Schema,
+    Slice,
+} from '@tiptap/pm/model';
+import { EditorState, Selection, TextSelection } from '@tiptap/pm/state';
+import type { Transaction } from '@tiptap/pm/state';
+import { JSDOM } from 'jsdom';
 
 import {
     applyDefaultsIntoEmptyBlock,
     applyLastUsedMarks,
+    findTextmoduleSuggestionMatch,
+    insertTextmoduleAfterHardBreak,
 } from '../../../../../../../../frontend-applications/agent-portal/modules/tiptap/webapp/static/utils/helpers';
 
 const expect = chai.expect;
@@ -151,6 +161,544 @@ function createEditorStub(config: {
 }
 
 describe('Agent Portal / Modules / Tiptap / helpers', () => {
+
+    describe('findTextmoduleSuggestionMatch (KIX-17741)', () => {
+
+        const schema = new Schema({
+            nodes: {
+                doc: { content: 'block+' },
+                paragraph: {
+                    content: 'inline*',
+                    group: 'block',
+                },
+                text: { group: 'inline' },
+                hardBreak: {
+                    inline: true,
+                    group: 'inline',
+                    selectable: false,
+                },
+                inlineAtom: {
+                    inline: true,
+                    group: 'inline',
+                    atom: true,
+                },
+            },
+        });
+
+        function findMatch(...parts: string[]): ReturnType<typeof findTextmoduleSuggestionMatch> {
+            return findMatchWithTrigger('::', ...parts);
+        }
+
+        function findMatchWithTrigger(char: string, ...parts: string[]): ReturnType<typeof findTextmoduleSuggestionMatch> {
+            const content = parts.map((part) => {
+                if (part === '\n') {
+                    return schema.node('hardBreak');
+                }
+
+                if (part === '\uFFFC') {
+                    return schema.node('inlineAtom');
+                }
+
+                return schema.text(part);
+            });
+
+            const paragraph = schema.node('paragraph', null, content);
+            const doc = schema.node('doc', null, [paragraph]);
+
+            return findTextmoduleSuggestionMatch({
+                char,
+                $position: doc.resolve(1 + paragraph.content.size),
+            });
+        }
+
+        it('Should match the trigger at the beginning of a paragraph', () => {
+            expect(findMatch('::')).to.deep.equal({
+                range: { from: 1, to: 3 },
+                query: '',
+                text: '::',
+            });
+        });
+
+        it('Should match the trigger after whitespace', () => {
+            expect(findMatch('Hello ::')).to.deep.equal({
+                range: { from: 7, to: 9 },
+                query: '',
+                text: '::',
+            });
+        });
+
+        it('Should match the trigger after a hard break', () => {
+            expect(findMatch('Hello', '\n', '::')).to.deep.equal({
+                range: { from: 7, to: 9 },
+                query: '',
+                text: '::',
+            });
+        });
+
+        it('Should match the trigger after multiple hard breaks', () => {
+            expect(findMatch('Hello', '\n', '\n', '\n', '::')).to.deep.equal({
+                range: { from: 9, to: 11 },
+                query: '',
+                text: '::',
+            });
+        });
+
+        it('Should extract the query after a hard break', () => {
+            expect(findMatch('Hello', '\n', '::search')).to.deep.equal({
+                range: { from: 7, to: 15 },
+                query: 'search',
+                text: '::search',
+            });
+        });
+
+        it('Should not match the trigger directly after text', () => {
+            expect(findMatch('Hello::')).to.equal(null);
+        });
+
+        it('Should not match a single colon', () => {
+            expect(findMatch(':')).to.equal(null);
+        });
+
+        it('Should not match a trigger split by a hard break', () => {
+            expect(findMatch(':', '\n', ':')).to.equal(null);
+        });
+
+        it('Should match the trigger after an inline atom followed by whitespace', () => {
+            expect(findMatch('A', '\uFFFC', ' ::')).to.deep.equal({
+                range: { from: 4, to: 6 },
+                query: '',
+                text: '::',
+            });
+        });
+
+        it('Should not match the trigger directly after an inline atom', () => {
+            expect(findMatch('A', '\uFFFC', '::')).to.equal(null);
+        });
+
+        it('Should not match a query spanning an inline atom', () => {
+            expect(findMatch('::sea', '\uFFFC', 'rch')).to.equal(null);
+        });
+
+        it('Should not match a trigger split by an inline atom', () => {
+            expect(findMatch(':', '\uFFFC', ':')).to.equal(null);
+        });
+
+        it('Should match the trigger after a hard break and non-breaking space', () => {
+            expect(findMatch('x', '\n', '\u00a0::')).to.deep.equal({
+                range: { from: 4, to: 6 },
+                query: '',
+                text: '::',
+            });
+        });
+
+        it('Should not match in an empty paragraph', () => {
+            expect(findMatch()).to.equal(null);
+        });
+
+        it('Should not match when the trigger is empty', () => {
+            expect(findMatchWithTrigger('', '::')).to.equal(null);
+        });
+
+        it('Should not match when the cursor parent is not a textblock', () => {
+            const paragraph = schema.node('paragraph');
+            const doc = schema.node('doc', null, [paragraph]);
+
+            expect(findTextmoduleSuggestionMatch({
+                char: '::',
+                $position: doc.resolve(0),
+            })).to.equal(null);
+        });
+
+        it('Should escape regex metacharacters in the trigger', () => {
+            expect(findMatchWithTrigger('*x', 'a *xy')).to.deep.equal({
+                range: { from: 3, to: 6 },
+                query: 'y',
+                text: '*xy',
+            });
+        });
+
+        it('Should match the trigger between existing content after a hard break', () => {
+            const paragraph = schema.node('paragraph', null, [
+                schema.text('Hello'),
+                schema.node('hardBreak'),
+                schema.text('::search'),
+                schema.node('hardBreak'),
+                schema.text('Signature'),
+            ]);
+
+            const doc = schema.node('doc', null, [paragraph]);
+
+            expect(findTextmoduleSuggestionMatch({
+                char: '::',
+                $position: doc.resolve(15),
+            })).to.deep.equal({
+                range: { from: 7, to: 15 },
+                query: 'search',
+                text: '::search',
+            });
+        });
+
+    });
+
+    describe('insertTextmoduleAfterHardBreak (KIX-17741)', () => {
+
+        const dependencies = {
+            ProseMirrorDOMParser,
+            Slice,
+            Selection,
+        };
+
+        const schema = new Schema({
+            nodes: {
+                doc: { content: 'block+' },
+                paragraph: {
+                    content: 'inline*',
+                    group: 'block',
+                    attrs: {
+                        textAlign: { default: null },
+                        style: { default: null },
+                    },
+                    parseDOM: [{
+                        tag: 'p',
+                        getAttrs: (element: HTMLElement) => ({
+                            textAlign: element.style.textAlign || null,
+                            style: (element.getAttribute('style') || '')
+                                .split(';')
+                                .map((style) => style.trim())
+                                .filter((style) =>
+                                    style && !/^text-align\s*:/i.test(style)
+                                )
+                                .join('; ') || null,
+                        }),
+                    }],
+                },
+                text: {
+                    group: 'inline',
+                },
+                hardBreak: {
+                    inline: true,
+                    group: 'inline',
+                    selectable: false,
+                    parseDOM: [{ tag: 'br' }],
+                },
+            },
+            marks: {
+                bold: {
+                    parseDOM: [{ tag: 'strong' }, { tag: 'b' }],
+                },
+                textStyle: {
+                    attrs: {
+                        color: { default: '' },
+                        fontFamily: { default: null },
+                        fontSize: { default: null },
+                    },
+                    parseDOM: [{
+                        tag: 'span[style]',
+                        getAttrs: (element: HTMLElement) => ({
+                            color: element.style.color || '',
+                            fontFamily: element.style.fontFamily || null,
+                            fontSize: element.style.fontSize
+                                .replace(/px$/i, '') || null,
+                        }),
+                    }],
+                },
+            },
+        });
+
+        let dom: JSDOM;
+        let originalDocument: PropertyDescriptor | undefined;
+
+        beforeEach(() => {
+            originalDocument = Object.getOwnPropertyDescriptor(
+                globalThis,
+                'document',
+            );
+
+            dom = new JSDOM('');
+
+            Object.defineProperty(globalThis, 'document', {
+                configurable: true,
+                writable: true,
+                value: dom.window.document,
+            });
+        });
+
+        afterEach(() => {
+            dom.window.close();
+
+            if (originalDocument) {
+                Object.defineProperty(
+                    globalThis,
+                    'document',
+                    originalDocument,
+                );
+            } else {
+                Reflect.deleteProperty(globalThis, 'document');
+            }
+        });
+
+        function createTransaction(
+            parts: string[],
+            position: number,
+        ): Transaction {
+            const content = parts.map((part) =>
+                part === '\n'
+                    ? schema.node('hardBreak')
+                    : schema.text(part)
+            );
+
+            const paragraph = schema.node('paragraph', null, content);
+            const doc = schema.node('doc', null, [paragraph]);
+
+            return EditorState.create({
+                schema,
+                doc,
+                selection: TextSelection.create(doc, position),
+            }).tr;
+        }
+
+        it('Should insert a text module after a hard break without creating another paragraph', () => {
+            const tr = createTransaction(['Hello', '\n', '::'], 9);
+
+            tr.deleteRange(7, 9);
+            tr.setStoredMarks(null);
+
+            expect(
+                insertTextmoduleAfterHardBreak(tr, '<p>Module</p>', 7, dependencies),
+            ).to.equal(true);
+
+            expect(tr.doc.toString()).to.equal(
+                'doc(paragraph("Hello", hardBreak, "Module"))',
+            );
+
+            expect(tr.doc.childCount).to.equal(1);
+            expect(tr.selection.from).to.equal(13);
+            expect(tr.selection.empty).to.equal(true);
+        });
+
+        it('Should preserve multiple existing hard breaks', () => {
+            const tr = createTransaction(
+                ['Hello', '\n', '\n', '\n'],
+                9,
+            );
+
+            expect(
+                insertTextmoduleAfterHardBreak(tr, '<p>Module</p>', 9, dependencies),
+            ).to.equal(true);
+
+            expect(tr.doc.toString()).to.equal(
+                'doc(paragraph("Hello", hardBreak, hardBreak, hardBreak, "Module"))',
+            );
+
+            expect(tr.doc.childCount).to.equal(1);
+        });
+
+        it('Should preserve existing content after the insertion position', () => {
+            const tr = createTransaction(
+                ['Hello', '\n', '\n', 'Signature'],
+                7,
+            );
+
+            expect(
+                insertTextmoduleAfterHardBreak(tr, '<p>Module</p>', 7, dependencies),
+            ).to.equal(true);
+
+            expect(tr.doc.toString()).to.equal(
+                'doc(paragraph("Hello", hardBreak, "Module", hardBreak, "Signature"))',
+            );
+
+            expect(tr.selection.from).to.equal(13);
+            expect(tr.selection.empty).to.equal(true);
+        });
+
+        it('Should preserve inline formatting and intentional paragraphs', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr,
+                    '<p><strong>First</strong></p><p>Second</p>',
+                    7,
+                    dependencies,
+                ),
+            ).to.equal(true);
+
+            expect(tr.doc.toString()).to.equal(
+                'doc(paragraph("Hello", hardBreak, bold("First")), paragraph("Second"))',
+            );
+
+            expect(tr.doc.childCount).to.equal(2);
+        });
+
+        it('Should not modify the transaction when no hard break precedes the insertion', () => {
+            const tr = createTransaction(['Hello'], 6);
+            const originalDoc = tr.doc;
+
+            expect(
+                insertTextmoduleAfterHardBreak(tr, '<p>Module</p>', 6, dependencies),
+            ).to.equal(false);
+
+            expect(tr.doc.eq(originalDoc)).to.equal(true);
+            expect(tr.steps.length).to.equal(0);
+            expect(tr.selection.from).to.equal(6);
+        });
+
+        it('Should not merge incompatible paragraph formatting', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+            const originalDoc = tr.doc;
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr,
+                    '<p style="text-align: center">Module</p>',
+                    7,
+                    dependencies,
+                ),
+            ).to.equal(false);
+
+            expect(tr.doc.eq(originalDoc)).to.equal(true);
+            expect(tr.steps.length).to.equal(0);
+            expect(tr.selection.from).to.equal(7);
+        });
+
+        it('Should merge redundant paragraph typography after a hard break', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+
+            const html =
+                '<p style="font-family:Arial; font-size:12px">' +
+                '<span style="font-family:Arial; font-size:12px">' +
+                'Module</span></p>';
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr, html, 7, dependencies,
+                ),
+            ).to.equal(true);
+
+            expect(tr.doc.childCount).to.equal(1);
+            expect(tr.doc.firstChild.attrs.style).to.equal(null);
+            expect(tr.doc.firstChild.textContent).to.equal('HelloModule');
+
+            const inserted = tr.doc.firstChild.lastChild;
+
+            expect(inserted.marks[0].attrs.fontFamily).to.equal('Arial');
+            expect(inserted.marks[0].attrs.fontSize).to.equal('12');
+        });
+
+        it('Should merge the first paragraph of a styled multiline KIX text module', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+
+            const firstText =
+                '\n\n+++ Textbaustein Asset-Platzhalter +++\n\n';
+
+            const html =
+                '<p style="font-family:Arial; font-size:12px">' +
+                '<span style="font-family:Arial; font-size:12px">' +
+                firstText +
+                '</span></p>' +
+                '<p style="font-family:Arial; font-size:12px">' +
+                '<span style="font-family:Arial; font-size:12px">' +
+                'KIX_TICKET_DynamicField_AffectAsset_Object_0_SectionGeneral_0_Criticality_0: ' +
+                '</span></p>';
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr, html, 7, dependencies,
+                ),
+            ).to.equal(true);
+
+            expect(tr.doc.childCount).to.equal(2);
+
+            expect(tr.doc.child(0).child(1).type.name)
+                .to.equal('hardBreak');
+
+            expect(tr.doc.child(0).lastChild.text)
+                .to.equal(firstText);
+
+            expect(tr.doc.child(1).attrs.style)
+                .to.equal('font-family:Arial; font-size:12px');
+
+            expect(tr.doc.child(1).textContent).to.equal(
+                'KIX_TICKET_DynamicField_AffectAsset_Object_0_SectionGeneral_0_Criticality_0: ',
+            );
+        });
+
+        it('Should not merge paragraph typography missing from inline marks', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+            const originalDoc = tr.doc;
+
+            const html =
+                '<p style="font-family:Arial; font-size:12px">' +
+                'Module</p>';
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr, html, 7, dependencies,
+                ),
+            ).to.equal(false);
+
+            expect(tr.doc.eq(originalDoc)).to.equal(true);
+            expect(tr.steps.length).to.equal(0);
+        });
+
+        it('Should not merge incompatible inline font sizes', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+            const originalDoc = tr.doc;
+
+            const html =
+                '<p style="font-family:Arial; font-size:12px">' +
+                '<span style="font-family:Arial; font-size:16px">' +
+                'Module</span></p>';
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr, html, 7, dependencies,
+                ),
+            ).to.equal(false);
+
+            expect(tr.doc.eq(originalDoc)).to.equal(true);
+            expect(tr.steps.length).to.equal(0);
+        });
+
+        it('Should not discard additional paragraph background styling', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+            const originalDoc = tr.doc;
+
+            const html =
+                '<p style="font-family:Arial; font-size:12px; background-color:yellow">' +
+                '<span style="font-family:Arial; font-size:12px">' +
+                'Module</span></p>';
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr, html, 7, dependencies,
+                ),
+            ).to.equal(false);
+
+            expect(tr.doc.eq(originalDoc)).to.equal(true);
+            expect(tr.steps.length).to.equal(0);
+        });
+
+        it('Should preserve paragraph alignment despite redundant typography', () => {
+            const tr = createTransaction(['Hello', '\n'], 7);
+            const originalDoc = tr.doc;
+
+            const html =
+                '<p style="font-family:Arial; font-size:12px; text-align:center">' +
+                '<span style="font-family:Arial; font-size:12px">' +
+                'Module</span></p>';
+
+            expect(
+                insertTextmoduleAfterHardBreak(
+                    tr, html, 7, dependencies,
+                ),
+            ).to.equal(false);
+
+            expect(tr.doc.eq(originalDoc)).to.equal(true);
+            expect(tr.steps.length).to.equal(0);
+        });
+
+    });
 
     describe('applyDefaultsIntoEmptyBlock', () => {
 
