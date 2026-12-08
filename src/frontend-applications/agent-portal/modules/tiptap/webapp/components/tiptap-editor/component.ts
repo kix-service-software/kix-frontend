@@ -49,7 +49,8 @@ import {
     moveCursorAfterRemovedLink,
     isEmptyTiptapHtml,
     prepareHtmlWithPreservedJobWhitespace,
-    findTextmoduleSuggestionMatch
+    findTextmoduleSuggestionMatch,
+    insertTextmoduleAfterHardBreak,
 } from '../../static/utils/helpers';
 import { TiptapEditorService } from '../../core/TipTapEditorService';
 import { EventService } from '../../../../base-components/webapp/core/EventService';
@@ -408,11 +409,15 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
                                         .chain()
                                         .focus()
                                         .deleteRange(range)
-                                        .command(({ tr }) => {
+                                        .command(({ tr, commands }) => {
                                             tr.setStoredMarks(null);
-                                            return true;
+
+                                            if (insertTextmoduleAfterHardBreak(tr, safeContent, range.from, Tiptap)) {
+                                                return true;
+                                            }
+
+                                            return commands.insertContent(safeContent);
                                         })
-                                        .insertContent(safeContent)
                                         .run();
 
                                     setTimeout(() => {
