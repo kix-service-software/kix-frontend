@@ -70,26 +70,41 @@
         }
     }
 
-    .header-right>.action-list-wrapper>.action-list button {
-        .action {
-            &:not(.inactive) {
-                &:not(.disabled) {
-                    color: @secondary-6;
+    .header-right>.action-list-wrapper>.action-list {
+        button {
+            &.dropdown-toggle::after {
+                color: @secondary-6;
+            }
+
+            .action {
+                &:not(.inactive) {
+                    &:not(.disabled) {
+                        color: @secondary-6;
+                    }
+
+                    &.disabled {
+                        color: @unnamed-color-d4d4d4;
+                    }
+                }
+            }
+
+            &:not(.disabled):hover {
+                background-color: @secondary-6;
+                border-color: @secondary-0;
+
+                &.dropdown-toggle::after {
+                    color: @secondary-0;
                 }
 
-                &.disabled {
-                    color: @unnamed-color-d4d4d4;
+                >.action {
+                    color: @secondary-0;
                 }
             }
         }
 
-        &:not(.disabled):hover {
-            background-color: @secondary-6;
-            border-color: @secondary-0;
-
-            >.action {
-                color: @secondary-0;
-            }
+        ul>li>button {
+            background-color: @secondary-0;
+            color: @secondary-6;
         }
     }
 }
