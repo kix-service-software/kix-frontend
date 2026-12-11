@@ -60,9 +60,9 @@ export class SysConfigService extends KIXObjectService<SysConfigOption> {
         return stateTypes && !!stateTypes.length ? stateTypes : ['new', 'open', 'pending reminder', 'pending auto'];
     }
 
-    public async getSysConfigOptionValue<T = string>(key: string): Promise<T> {
+    public async getSysConfigOptionValue<T = string>(key: string, silent?: boolean): Promise<T> {
         const config: SysConfigOption[] = await KIXObjectService.loadObjects<SysConfigOption>(
-            KIXObjectType.SYS_CONFIG_OPTION, [key]
+            KIXObjectType.SYS_CONFIG_OPTION, [key], undefined, undefined, silent
         ).catch((error): SysConfigOption[] => []);
 
         let value;
@@ -79,10 +79,10 @@ export class SysConfigService extends KIXObjectService<SysConfigOption> {
         return config as any;
     }
 
-    public async getUIConfiguration<T = any>(configurationId: string): Promise<T> {
+    public async getUIConfiguration<T = any>(configurationId: string, silent?: boolean): Promise<T> {
         let config: T;
 
-        const value = await this.getSysConfigOptionValue(configurationId)
+        const value = await this.getSysConfigOptionValue(configurationId, silent)
             .catch(() => null);
         if (value) {
             try {
