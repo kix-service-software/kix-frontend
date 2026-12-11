@@ -12,11 +12,14 @@ import { IActionListener } from './IActionListener';
 import { WidgetType } from '../../../../model/configuration/WidgetType';
 import { KIXObject } from '../../../../model/kix/KIXObject';
 import { Context } from '../../../../model/Context';
+import { ConfiguredWidget } from '../../../../model/configuration/ConfiguredWidget';
 import { EventService } from './EventService';
 import { TabContainerEvent } from './TabContainerEvent';
 import { TabContainerEventData } from './TabContainerEventData';
 import { ObjectIcon } from '../../../icon/model/ObjectIcon';
 import { Table } from '../../../table/model/Table';
+import { TranslationService } from '../../../translation/webapp/core/TranslationService';
+import { SysConfigService } from '../../../sysconfig/webapp/core/SysConfigService';
 
 export class WidgetService {
 
@@ -45,6 +48,32 @@ export class WidgetService {
 
     public getWidgetTitle(instanceId: string): string {
         return this.widgetTitle.get(instanceId);
+    }
+
+    public async resolveWidgetTitle(widget: ConfiguredWidget): Promise<string> {
+        const cached = this.widgetTitle.get(widget.instanceId);
+        if (cached) {
+            return cached;
+        }
+
+        let title = await TranslationService.translate(widget.configuration?.title);
+
+        // fall back to the UI configuration of the widget
+        if (!title && widget.configurationId) {
+            try {
+                const config = await SysConfigService.getInstance()
+                    .getUIConfiguration<{ title?: string }>(widget.configurationId, true);
+                title = await TranslationService.translate(config?.title ?? '');
+            } catch (e) {
+                console.warn(
+                    `[WidgetService] Could not load UI configuration for widget "${widget.configurationId}".`
+                );
+            }
+        }
+
+        const returnTitle = title || widget.instanceId;
+        this.widgetTitle.set(widget.instanceId, returnTitle);
+        return returnTitle;
     }
 
     public setWidgetType(instanceId: string, widgetType: WidgetType): void {
