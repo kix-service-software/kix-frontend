@@ -15,7 +15,17 @@ export class ComponentState extends AbstractComponentState {
     public constructor(
         public contextList: Context[] = [],
         public reloadSidebarId: string = null,
-        public showSidebarArea: boolean = false
+        /**
+         * Open state of the active context only. Kept for backwards compatibility,
+         * rendering must use `showSidebarAreaByContext`.
+         */
+        public showSidebarArea: boolean = false,
+        /**
+         * Open state per context instance id. The template renders one section per
+         * context, so a single global flag leaks the state of the active context
+         * onto all other sections.
+         */
+        public showSidebarAreaByContext: Record<string, boolean> = {}
     ) {
         super();
     }

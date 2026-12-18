@@ -17,7 +17,7 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
             `sidebar-${input.isLeft ? "left" : "right"}`,
             {
                 "d-none": !component.isActiveContext(context.instanceId),
-                "sidebars-shown": state.showSidebarArea,
+                "sidebars-shown": state.showSidebarAreaByContext[context.instanceId] === true,
             },
         ]
         aria-label=(input.isLeft ? state.translations["Translatable#Left Sidebar"] : state.translations["Translatable#Right Sidebar"])

@@ -53,6 +53,24 @@ export abstract class Context {
     public explorerMinimizedStates: Map<string, boolean> = new Map();
     public explorerBarExpanded: boolean = true;
 
+    /**
+     * Sidebar open state of THIS context instance, keyed by `left`. Holds both
+     * explicit user toggles and viewport derived state (auto collapse/expand when
+     * crossing the overlay breakpoint), so it always reflects what is shown now.
+     *
+     * Two tabs of the same context type (e.g. two ticket details) share
+     * `configuration.id`, so the persisted option alone cannot distinguish them.
+     */
+    private sidebarOpenStates: Map<boolean, boolean> = new Map();
+
+    /**
+     * Type level default captured once, when this instance got its configuration.
+     *
+     * Reading the shared option lazily instead would let a toggle of ANOTHER tab of
+     * the same context type leak in, because both tabs use one option key.
+     */
+    private sidebarBaselines: Map<boolean, boolean> = new Map();
+
     public contextId: string;
 
     public lastScrollPosition: number;
@@ -324,6 +342,28 @@ export abstract class Context {
 
     public setConfiguration(configuration: ContextConfiguration): void {
         this.configuration = configuration;
+        this.snapshotSidebarBaselines();
+    }
+
+    /**
+     * Captures the stored type level default for both sides, once per side.
+     *
+     * Runs on every (re)assignment of the configuration - including
+     * ContextService.reloadContextConfigurations() - but only fills sides that have
+     * not been captured yet, so a later reload cannot pick up another tab's toggle.
+     */
+    private snapshotSidebarBaselines(): void {
+        if (!this.configuration?.id) {
+            return;
+        }
+
+        [true, false].forEach((left) => {
+            if (this.sidebarBaselines.has(left) || this.sidebarOpenStates.has(left)) {
+                return;
+            }
+            const option = ClientStorageService.getOption(this.getSidebarOptionKey(left));
+            this.sidebarBaselines.set(left, option !== 'false' && option !== '0');
+        });
     }
 
     public setAdditionalInformation(key: string, value: any): void {
@@ -569,21 +609,54 @@ export abstract class Context {
     }
 
     public toggleSidebar(open: boolean = false, left: boolean = false, setOption: boolean = true): void {
+        // Remember the state on this instance BEFORE the shared option is written.
+        // The option is only a type level default for contexts that have no own
+        // state yet - it must never overwrite the state of another instance.
+        const previous = this.sidebarOpenStates.get(left);
+        this.sidebarOpenStates.set(left, open);
+
         if (setOption) {
-            ClientStorageService.setOption(
-                `${this.configuration.id}-context-opened-sidebar-${left ? 'left' : 'right'}`,
-                open.toString()
-            );
+            ClientStorageService.setOption(this.getSidebarOptionKey(left), open.toString());
         }
+
+        // Only notify on an actual change. Viewport driven transitions call this too,
+        // so an unconditional notify would re-measure charts and recompute table
+        // widths on every breakpoint crossing even when nothing changed.
+        if (previous === open) {
+            return;
+        }
+
         this.listeners.forEach((l) => left ? l.sidebarLeftToggled() : l.sidebarRightToggled());
     }
 
     public isSidebarOpen(left: boolean = false): boolean {
-        const option = ClientStorageService.getOption(`${this.configuration.id}-context-opened-sidebar-${left ? 'left' : 'right'}`);
-        if (option && (option === 'false' || option === '0')) {
-            return false;
+        // An explicit toggle of this instance wins over its creation time default.
+        if (this.sidebarOpenStates.has(left)) {
+            return this.sidebarOpenStates.get(left);
         }
+
+        // The baseline is captured in setConfiguration(), the single place that parses
+        // the stored option. There is deliberately no second live read here: a context
+        // without configuration has no baseline and defaults to open.
+        if (this.sidebarBaselines.has(left)) {
+            return this.sidebarBaselines.get(left);
+        }
+
         return true;
+    }
+
+    /**
+     * Open state of this instance only, ignoring the persisted type level option.
+     *
+     * Used while the sidebar is rendered as an overlay: there the state is transient
+     * and driven by the viewport, so a stored wide screen preference must not leak in.
+     */
+    public isSidebarOpenTransient(left: boolean = false): boolean {
+        return this.sidebarOpenStates.get(left) === true;
+    }
+
+    private getSidebarOptionKey(left: boolean): string {
+        return `${this.configuration.id}-context-opened-sidebar-${left ? 'left' : 'right'}`;
     }
 
     public async getConfiguredWidget(instanceId: string): Promise<ConfiguredWidget> {

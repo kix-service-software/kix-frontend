@@ -1213,19 +1213,38 @@ describe('Frontend / Agent Portal / Model / Context', () => {
         });
 
         it('Should determine sidebar open state from options', () => {
-            const { context } = createContext();
-
+            // A fresh context per value: the type level option is captured when the
+            // context gets its configuration. Mutating it afterwards must not affect
+            // an already created instance, because that live read is what leaked the
+            // state between two tabs of the same context type.
             clientStorageOptions['config-id-context-opened-sidebar-left'] = 'false';
-            expect(context.isSidebarOpen(true), 'false option must close sidebar').to.be.false;
+            expect(createContext().context.isSidebarOpen(true), 'false option must close sidebar').to.be.false;
 
             clientStorageOptions['config-id-context-opened-sidebar-left'] = '0';
-            expect(context.isSidebarOpen(true), 'zero option must close sidebar').to.be.false;
+            expect(createContext().context.isSidebarOpen(true), 'zero option must close sidebar').to.be.false;
 
             clientStorageOptions['config-id-context-opened-sidebar-left'] = 'true';
-            expect(context.isSidebarOpen(true), 'true option must open sidebar').to.be.true;
+            expect(createContext().context.isSidebarOpen(true), 'true option must open sidebar').to.be.true;
 
             delete clientStorageOptions['config-id-context-opened-sidebar-left'];
-            expect(context.isSidebarOpen(true), 'missing option must default to open').to.be.true;
+            expect(createContext().context.isSidebarOpen(true), 'missing option must default to open').to.be.true;
+        });
+
+        it('Should keep an untouched instance isolated from another instance toggle', () => {
+            const first = createContext({ instanceId: 'instance-1' }).context;
+            const second = createContext({ instanceId: 'instance-2' }).context;
+
+            first.toggleSidebar(false, false, true);
+
+            expect(
+                clientStorageOptions['config-id-context-opened-sidebar-right'],
+                'both instances of one context type share a single option key'
+            ).to.equal('false');
+            expect(first.isSidebarOpen(false), 'the toggling instance must be closed').to.be.false;
+            expect(
+                second.isSidebarOpen(false),
+                'an instance that never toggled must keep its creation time default'
+            ).to.be.true;
         });
 
     });
