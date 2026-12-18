@@ -751,6 +751,130 @@ describe('Agent Portal / Model / Context', () => {
             expect(ctx.isSidebarOpen(true), 'must return true').to.be.true;
         });
 
+        it('Should prefer the own instance state over the stored option', () => {
+            ClientStorageService.getOption = () => 'true';
+            const config = createConfiguration({ id: 'cfg-1' });
+            const ctx = createContext(undefined, undefined, config);
+
+            ctx.toggleSidebar(false, true, false);
+
+            expect(ctx.isSidebarOpen(true), 'instance state must win over stored option').to.be.false;
+        });
+
+        it('Should keep the sidebar state per context instance', () => {
+            const stored: Record<string, string> = {};
+            ClientStorageService.getOption = (key: string) => stored[key];
+            ClientStorageService.setOption = (key: string, value: string) => {
+                stored[key] = value;
+            };
+
+            const config = createConfiguration({ id: 'cfg-1' });
+            const ctxA = createContext(undefined, 1, config, 'instance-a');
+            const ctxB = createContext(undefined, 2, config, 'instance-b');
+
+            ctxA.toggleSidebar(true, false);
+            ctxB.toggleSidebar(false, false);
+
+            expect(
+                stored['cfg-1-context-opened-sidebar-right'],
+                'both instances of one context type share a single option key'
+            ).to.equal('false');
+            expect(ctxA.isSidebarOpen(false), 'instance A must keep its own open state').to.be.true;
+            expect(ctxB.isSidebarOpen(false), 'instance B must keep its own closed state').to.be.false;
+        });
+
+        it('Should use the creation time snapshot for an untouched instance', () => {
+            const stored: Record<string, string> = { 'cfg-1-context-opened-sidebar-left': 'false' };
+            ClientStorageService.getOption = (key: string) => stored[key];
+
+            const config = createConfiguration({ id: 'cfg-1' });
+            const ctx = createContext(undefined, undefined, config);
+
+            // A later write by another tab of the same context type must not affect
+            // this instance: the default was captured when the context was created.
+            stored['cfg-1-context-opened-sidebar-left'] = 'true';
+
+            expect(
+                ctx.isSidebarOpen(true),
+                'the creation time snapshot must win over a later write'
+            ).to.be.false;
+        });
+
+        it('Should default to open when the context has no configuration', () => {
+            ClientStorageService.getOption = () => 'false';
+
+            const ctx = new TestContext(createDescriptor(), null, null, 'inst-1');
+
+            expect(ctx.isSidebarOpen(true), 'without configuration the left side defaults open').to.be.true;
+            expect(ctx.isSidebarOpen(false), 'without configuration the right side defaults open').to.be.true;
+        });
+
+        it('Should return false from the transient state when nothing was toggled', () => {
+            ClientStorageService.getOption = () => undefined;
+            const config = createConfiguration({ id: 'cfg-1' });
+            const ctx = createContext(undefined, undefined, config);
+
+            expect(
+                ctx.isSidebarOpenTransient(true),
+                'a new context must start collapsed in overlay mode'
+            ).to.be.false;
+            expect(
+                ctx.isSidebarOpenTransient(false),
+                'the right side must start collapsed too'
+            ).to.be.false;
+        });
+
+        it('Should ignore the stored option in the transient state', () => {
+            // A stored wide screen preference must not leak into overlay mode,
+            // otherwise a newly opened context would start expanded.
+            const stored: Record<string, string> = {
+                'cfg-1-context-opened-sidebar-left': 'true',
+                'cfg-1-context-opened-sidebar-right': 'true'
+            };
+            ClientStorageService.getOption = (key: string) => stored[key];
+
+            const config = createConfiguration({ id: 'cfg-1' });
+            const ctx = createContext(undefined, undefined, config);
+
+            expect(
+                ctx.isSidebarOpenTransient(true),
+                'the stored option must be ignored on the left side'
+            ).to.be.false;
+            expect(
+                ctx.isSidebarOpenTransient(false),
+                'the stored option must be ignored on the right side'
+            ).to.be.false;
+            expect(
+                ctx.isSidebarOpen(true),
+                'the regular read must still honour the stored option'
+            ).to.be.true;
+        });
+
+        it('Should report an explicit toggle from the transient state', () => {
+            ClientStorageService.getOption = () => undefined;
+            const config = createConfiguration({ id: 'cfg-1' });
+            const ctx = createContext(undefined, undefined, config);
+
+            ctx.toggleSidebar(true, false, false);
+            expect(ctx.isSidebarOpenTransient(false), 'the explicit open must be reported').to.be.true;
+
+            ctx.toggleSidebar(false, false, false);
+            expect(ctx.isSidebarOpenTransient(false), 'the explicit close must be reported').to.be.false;
+        });
+
+        it('Should keep the transient state per side and per instance', () => {
+            ClientStorageService.getOption = () => undefined;
+            const config = createConfiguration({ id: 'cfg-1' });
+            const ctxA = createContext(undefined, 1, config, 'instance-a');
+            const ctxB = createContext(undefined, 2, config, 'instance-b');
+
+            ctxA.toggleSidebar(true, false, false);
+
+            expect(ctxA.isSidebarOpenTransient(false), 'instance A right must be open').to.be.true;
+            expect(ctxA.isSidebarOpenTransient(true), 'instance A left must stay closed').to.be.false;
+            expect(ctxB.isSidebarOpenTransient(false), 'instance B must not inherit A').to.be.false;
+        });
+
     });
 
     describe('getContextSpecificWidgetType', () => {

@@ -15,6 +15,7 @@ import { MobileShowEvent } from '../../../../../agent-portal/model/MobileShowEve
 import { MobileShowEventData } from '../../../../../agent-portal/model/MobileShowEventData';
 import { KIXStyle } from '../../../../model/KIXStyle';
 import { AbstractMarkoComponent } from '../../../core/AbstractMarkoComponent';
+import { ContextEvents } from '../../../core/ContextEvents';
 
 class Component extends AbstractMarkoComponent<ComponentState> {
 
@@ -43,6 +44,12 @@ class Component extends AbstractMarkoComponent<ComponentState> {
         if (isLeft !== this.state.isLeft) {
             this.state.isLeft = isLeft;
             this.sidebarRetryCount = 0;
+
+            // Breakpoints and the read source depend on the side, so refresh both
+            // before reloading the widgets. Otherwise isSmall/showSidebarArea keep the
+            // previous side's values until the next resize or CONTEXT_CHANGED.
+            this.updateViewportFlags();
+            this.applySidebarState();
             this.prepareSidebars();
         }
         this.sidebarContextInstanceId = typeof input?.contextInstanceId === 'string'
@@ -52,6 +59,24 @@ class Component extends AbstractMarkoComponent<ComponentState> {
 
     public async onMount(): Promise<void> {
         await super.onMount();
+
+        // The viewport flags must be known BEFORE the persisted state is applied,
+        // because the default open state depends on isSmall. resizeHandling() is
+        // debounced and would set them too late for the first render.
+        this.updateViewportFlags();
+
+        // Apply the state before the async widget loading, otherwise the container
+        // already renders the section expanded while this instance still holds the
+        // ComponentState default and shows an empty sidebar.
+        this.applySidebarState();
+
+        // Report the initial state so the container's per-context slot is populated
+        // for every rendered section, not only after the first toggle or a
+        // CONTEXT_CHANGED. Keeps the container map the single render truth.
+        this.emitSidebarState();
+
+        this.registerSidebarSubscribers();
+
         await this.prepareSidebars();
 
         this.state.translations = await TranslationService.createTranslationObject(
@@ -60,17 +85,45 @@ class Component extends AbstractMarkoComponent<ComponentState> {
 
         window.addEventListener('resize', this.boundResizeHandler, false);
         this.resizeHandling();
+    }
 
+    private registerSidebarSubscribers(): void {
         super.registerEventSubscriber(
-            function (data, eventId: MobileShowEvent | string): void {
-                this.state.showMobile =
-                    (this.state.isLeft && data === MobileShowEventData.SHOW_LEFT_SIDEBAR)
-                    || (!this.state.isLeft && data === MobileShowEventData.SHOW_RIGHT_SIDEBAR);
+            function (data: any, eventId: string): void {
+                if (eventId === MobileShowEvent.SHOW_MOBILE) {
+                    this.handleMobileShowEvent(data);
+                    return;
+                }
 
-                (this as any).setStateDirty('showMobile');
+                // The container re-reads the state on CONTEXT_CHANGED. This instance
+                // has to do the same, otherwise both diverge after a tab switch.
+                if (eventId === ContextEvents.CONTEXT_CHANGED && this.isOwnContext(data)) {
+                    // A context activated after a window resize must not apply a stale
+                    // isSmall, so refresh the flags before reading the state.
+                    this.updateViewportFlags();
+                    this.applySidebarState();
+                    this.emitSidebarState();
+                }
             },
-            [MobileShowEvent.SHOW_MOBILE]
+            [MobileShowEvent.SHOW_MOBILE, ContextEvents.CONTEXT_CHANGED]
         );
+    }
+
+    private handleMobileShowEvent(data: any): void {
+        this.state.showMobile =
+            (this.state.isLeft && data === MobileShowEventData.SHOW_LEFT_SIDEBAR)
+            || (!this.state.isLeft && data === MobileShowEventData.SHOW_RIGHT_SIDEBAR);
+
+        (this as any).setStateDirty('showMobile');
+    }
+
+    private getOwnContextInstanceId(): string {
+        return this.sidebarContextInstanceId || this.contextInstanceId || '';
+    }
+
+    private isOwnContext(data: any): boolean {
+        const ownInstanceId = this.getOwnContextInstanceId();
+        return Boolean(ownInstanceId) && data?.instanceId === ownInstanceId;
     }
 
     public onDestroy(): void {
@@ -94,22 +147,66 @@ class Component extends AbstractMarkoComponent<ComponentState> {
         }
         this.resizeDebounceTimeout = window.setTimeout(() => {
             this.resizeDebounceTimeout = null;
-            this.state.isMobile = Boolean(window.innerWidth <= KIXStyle.MOBILE_BREAKPOINT);
-            this.state.isSmall = this.state.isLeft
-                ? Boolean(window.innerWidth <= 1300)
-                : Boolean(window.innerWidth <= 1600);
-            this.syncLocalSidebarState();
+
+            const wasSmall = this.state.isSmall;
+            this.updateViewportFlags();
+            this.handleViewportModeChange(wasSmall);
         }, 100);
     }
 
-    private syncLocalSidebarState(): void {
+    private updateViewportFlags(): void {
+        // Guard window: onInput() can run during server rendering where window is
+        // undefined. isSmallViewport() is already SSR-safe.
+        const width = typeof window === 'undefined' ? 0 : window.innerWidth;
+        this.state.isMobile = Boolean(width && width <= KIXStyle.MOBILE_BREAKPOINT);
+        this.state.isSmall = KIXStyle.isSmallViewport(this.state.isLeft);
+    }
+
+    /**
+     * Crossing the overlay breakpoint drives the sidebar automatically: it collapses
+     * when it becomes an overlay and expands when it becomes inline again.
+     * Deliberately NOT persisted - the overlay state is transient by design.
+     */
+    private handleViewportModeChange(wasSmall: boolean): void {
+        if (wasSmall === this.state.isSmall) {
+            this.applySidebarState();
+            return;
+        }
+
+        this.setSidebarOpen(!this.state.isSmall, false);
+    }
+
+    private applySidebarState(): void {
         if (!this.context) {
             return;
         }
 
-        this.state.showSidebarArea = Boolean(this.context.isSidebarOpen(this.state.isLeft));
+        // In overlay mode the state is transient and is never read from localStorage,
+        // so a stored wide screen preference cannot leak into a newly opened context.
+        this.state.showSidebarArea = this.state.isSmall
+            ? this.context.isSidebarOpenTransient(this.state.isLeft)
+            : this.context.isSidebarOpen(this.state.isLeft);
+
         (this as any).setStateDirty('showSidebarArea');
 
+        this.scheduleRetryIfRequired();
+    }
+
+    /**
+     * Single write access to the open state. `persist` is false for every state that
+     * is derived from the viewport instead of an explicit user decision.
+     */
+    private setSidebarOpen(open: boolean, persist: boolean): void {
+        this.state.showSidebarArea = open;
+        this.context?.toggleSidebar(open, this.state.isLeft, persist);
+
+        this.emitSidebarState();
+        (this as any).setStateDirty('showSidebarArea');
+
+        this.scheduleRetryIfRequired();
+    }
+
+    private scheduleRetryIfRequired(): void {
         if (!this.state.isLeft && this.state.showSidebarArea && !this.state.sidebars?.length) {
             this.scheduleRightSidebarRetry();
         }
@@ -117,7 +214,7 @@ class Component extends AbstractMarkoComponent<ComponentState> {
 
     private emitSidebarState(): void {
         (this as any).emit('sidebarToggled', {
-            contextInstanceId: this.sidebarContextInstanceId,
+            contextInstanceId: this.getOwnContextInstanceId(),
             showSidebarArea: this.state.showSidebarArea
         });
     }
@@ -174,13 +271,11 @@ class Component extends AbstractMarkoComponent<ComponentState> {
             this.state.sidebars = previousSidebars;
         }
 
-        if (!this.state.isLeft && this.state.showSidebarArea && !this.state.sidebars.length) {
-            this.scheduleRightSidebarRetry();
-        }
-
         if (!this.state.isLeft && this.state.sidebars.length) {
             this.sidebarRetryCount = 0;
         }
+
+        this.scheduleRetryIfRequired();
 
         (this as any).setStateDirty('sidebars');
     }
@@ -207,18 +302,17 @@ class Component extends AbstractMarkoComponent<ComponentState> {
             return;
         }
 
-        this.sidebarRetryCount = 0; // Fix: reset Retry-Budget on manual toggle
+        // Only a real user decision re-arms the retry budget. Viewport driven
+        // transitions go through setSidebarOpen() as well and must not reset it,
+        // otherwise repeated resizing would re-trigger the capped widget retries.
+        this.sidebarRetryCount = 0;
 
-        this.state.showSidebarArea = !this.state.showSidebarArea;
-        this.context.toggleSidebar(this.state.showSidebarArea, this.state.isLeft, !this.state.isSmall);
-        this.emitSidebarState();
-        (this as any).setStateDirty('showSidebarArea');
+        // An explicit toggle is only persisted while the sidebar is inline. In
+        // overlay mode both sides share one type level option key, so writing there
+        // would overwrite the wide screen preference.
+        this.setSidebarOpen(!this.state.showSidebarArea, !this.state.isSmall);
 
         this.restoreSidebarToggleFocus();
-
-        if (!this.state.isLeft && this.state.showSidebarArea && !this.state.sidebars?.length) {
-            this.scheduleRightSidebarRetry();
-        }
     }
 
     private restoreSidebarToggleFocus(): void {
