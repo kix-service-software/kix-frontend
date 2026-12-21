@@ -19,6 +19,7 @@ export class ComponentState extends WidgetComponentState {
         public userString: string = '',
         public changeSlider: boolean = false,
         public kixReleaseVersions: KIXReleaseVersion[] = [
+            new KIXReleaseVersion('v38.1 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13466'),
             new KIXReleaseVersion('v38 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13448'),
             new KIXReleaseVersion('v37 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13374'),
             new KIXReleaseVersion('v36 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13208'),
