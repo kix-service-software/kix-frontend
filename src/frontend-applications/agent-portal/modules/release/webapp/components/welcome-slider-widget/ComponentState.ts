@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -19,9 +19,10 @@ export class ComponentState extends WidgetComponentState {
         public userString: string = '',
         public changeSlider: boolean = false,
         public kixReleaseVersions: KIXReleaseVersion[] = [
-            new KIXReleaseVersion('v37 - Release Notes ', 'https://forum.kixdesk.com/index.php?topic=13374'),
-            new KIXReleaseVersion('v36 - Release Notes ', 'https://forum.kixdesk.com/index.php?topic=13208.0 '),
-            new KIXReleaseVersion('v35.1 - Release Notes ', 'https://forum.kixdesk.com/index.php?topic=12911.0'),
+            new KIXReleaseVersion('v38.1 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13466'),
+            new KIXReleaseVersion('v38 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13448'),
+            new KIXReleaseVersion('v37 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13374'),
+            new KIXReleaseVersion('v36 - Release Notes', 'https://forum.kixdesk.com/index.php?topic=13208'),
         ],
         public baseRoute: string = ''
     ) {

@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -19,10 +19,10 @@ import { EventService } from '../../core/EventService';
 import { ApplicationEvent } from '../../core/ApplicationEvent';
 import { ContextEvents } from '../../core/ContextEvents';
 import { BrowserUtil } from '../../core/BrowserUtil';
-import { SysConfigService } from '../../../../sysconfig/webapp/core/SysConfigService';
 import { SearchService } from '../../../../search/webapp/core/SearchService';
 import { AbstractMarkoComponent } from '../../core/AbstractMarkoComponent';
 import { AdditionalContextInformation } from '../../core/AdditionalContextInformation';
+import { WidgetService } from '../../core/WidgetService';
 
 class Component extends AbstractMarkoComponent<ComponentState> {
 
@@ -60,7 +60,12 @@ class Component extends AbstractMarkoComponent<ComponentState> {
 
         this.state.translations = await TranslationService.createTranslationObject(
             [
-                'Translatable#Submit', 'Translatable#Save', 'Translatable#Cancel', 'Translatable#Add Table Widget'
+                'Translatable#Submit',
+                'Translatable#Save',
+                'Translatable#Cancel',
+                'Translatable#Add Table Widget',
+                'Translatable#Search Templates',
+                'Translatable#Available Dashboard Widgets'
             ]
         );
 
@@ -141,17 +146,20 @@ class Component extends AbstractMarkoComponent<ComponentState> {
     private async loadContextWidgets(): Promise<void> {
         let contextWidgets: ConfiguredWidget[] = this.context?.getConfiguration()[this.contextWidgetList];
 
+        if (this.contextWidgetList === 'content') {
+            contextWidgets = [
+                ...(contextWidgets || []),
+                ...(this.context?.getConfiguration().others || [])
+            ];
+        }
+
         const nodes: TreeNode[] = [];
         if (Array.isArray(contextWidgets)) {
             contextWidgets = contextWidgets.filter(
                 (cw) => !this.state.widgets.some((w) => w.instanceId === cw.instanceId)
             );
             for (const widget of contextWidgets) {
-                let title = await TranslationService.translate(widget.configuration?.title);
-                if (!title) {
-                    const config = await SysConfigService.getInstance().getUIConfiguration(widget.configurationId);
-                    title = await TranslationService.translate(config.title);
-                }
+                const title = await WidgetService.getInstance().resolveWidgetTitle(widget);
                 nodes.push(new TreeNode(widget.instanceId, title, widget.configuration?.icon));
             }
         }

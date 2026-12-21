@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -7,13 +7,20 @@
  * --
  */
 
+import { FormFieldConfiguration } from '../../../../../../model/configuration/FormFieldConfiguration';
+import { EventService } from '../../../../../base-components/webapp/core/EventService';
+import { IEventSubscriber } from '../../../../../base-components/webapp/core/IEventSubscriber';
+import { PlaceholderService } from '../../../../../base-components/webapp/core/PlaceholderService';
 import { FormValueProperty } from '../../../../../object-forms/model/FormValueProperty';
 import { RichTextFormValue } from '../../../../../object-forms/model/FormValues/RichTextFormValue';
+import { ObjectFormEvent } from '../../../../../object-forms/model/ObjectFormEvent';
+import { ObjectFormEventData } from '../../../../../object-forms/model/ObjectFormEventData';
 import { ArticleProperty } from '../../../../model/ArticleProperty';
 
 export class BodyFormValue extends RichTextFormValue {
 
-    objectBindingId: string;
+    private objectBindingId: string;
+    private initSubscriber: IEventSubscriber;
 
     public async initFormValue(): Promise<void> {
         await super.initFormValue();
@@ -28,11 +35,25 @@ export class BodyFormValue extends RichTextFormValue {
         this.objectBindingId = this.object?.addBinding(ArticleProperty.CHANNEL_ID, async (value: number) => {
             this.handleEnable(value);
         });
+
+        if (!this.applyPlaceholders) {
+            this.applyPlaceholders = true;
+            this.defaultValue = await this.handlePlaceholders(this.defaultValue);
+            this.setFormValue(this.defaultValue, true);
+
+        }
+        return super.postInitFormValue();
     }
 
     public destroy(): void {
         if (this.objectBindingId) {
             this.objectValueMapper.object.removeBindings([this.objectBindingId]);
+        }
+        if (this.initSubscriber) {
+            EventService.getInstance().unsubscribe(
+                ObjectFormEvent.OBJECT_FORM_VALUE_MAPPER_INITIALIZED,
+                this.initSubscriber
+            );
         }
         super.destroy();
     }
@@ -61,5 +82,14 @@ export class BodyFormValue extends RichTextFormValue {
             this.setNewInitialState(FormValueProperty.ENABLED, false);
             this.isConfigurable = false;
         }
+    }
+
+    public async initFormValueByField(field: FormFieldConfiguration): Promise<void> {
+        // replace placeholders when all other values are initialized (in postInit)
+        // TODO: wait for rules also?
+        if (PlaceholderService.getInstance().extractPlaceholders(field.defaultValue?.value)) {
+            this.applyPlaceholders = false;
+        }
+        return super.initFormValueByField(field);
     }
 }

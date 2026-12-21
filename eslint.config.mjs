@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
     tseslint.configs.recommended,
-    globalIgnores(['**/node_modules', '**/dist', '**/tests', '**/gulpfile.js', '**/*.js']),
+    globalIgnores(['**/node_modules', '**/dist', '**/tests', '**/gulpfile.js', '**/*.js', '**/bootstrap-build']),
     {
         rules: {
             '@typescript-eslint/no-explicit-any': 'warn',

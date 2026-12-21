@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -614,6 +614,60 @@ export abstract class KIXObjectAPIService implements IKIXObjectService {
         }
 
         return accepted;
+    }
+
+    public async getGenericObjectSearchCount(
+        token: string,
+        clientRequestId: string,
+        criteria: FilterCriteria[],
+        objectType: KIXObjectType | string
+    ): Promise<any> {
+
+        const query: any = {
+            ObjectType: objectType,
+            ResultType: 'COUNT'
+        };
+
+        const searchCriteria = (criteria || []).filter((c) =>
+            c?.property
+            && c.operator
+            && c.value !== null
+            && typeof c.value !== 'undefined'
+            && c.value !== ''
+            && (!Array.isArray(c.value) || c.value.length > 0)
+        );
+
+        const success = await this.buildFilter(
+            searchCriteria,
+            objectType.toString(),
+            query,
+            token,
+            objectType.toString()
+        );
+
+        if (!success) {
+            return { Count: 0 };
+        }
+
+        // COUNT is calculated from query.search, not query.filter.
+        // Never execute an unrestricted COUNT when the supplied
+        // criteria did not produce database search conditions.
+        if (!query.search) {
+            throw new Error(
+                'ObjectSearchInvalidFilter',
+                'ObjectSearch COUNT requires database search criteria.',
+                400
+            );
+        }
+
+        const response = await this.getObjectByUri<any>(
+            token,
+            this.buildUri('objectsearch'),
+            clientRequestId,
+            query
+        );
+
+        return response?.responseData;
     }
 
     public async prepareAPIFilter(

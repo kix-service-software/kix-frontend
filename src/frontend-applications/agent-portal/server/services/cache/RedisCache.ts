@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -40,6 +40,7 @@ export class RedisCache implements ICache {
 
         this.connect();
 
+        // SUSPECTED BUG: missing check for `this.redisClient` is not null
         this.redisClient.on('error', (err) => {
             LoggingService.getInstance().error('REDIS Error: ' + err);
         });
@@ -64,6 +65,7 @@ export class RedisCache implements ICache {
 
         const deletePromises = [];
         for (const key of keys) {
+            // SUSPECTED BUG: deletePromises is never filled
             this.redisClient.del(key);
         }
 
@@ -94,6 +96,7 @@ export class RedisCache implements ICache {
             if (Array.isArray(cachedVvalues)) {
                 for (const v of cachedVvalues) {
                     try {
+                        // SUSPECTED BUG: json parse error silently ignored
                         values.push(JSON.parse(v));
                         // tslint:disable-next-line:no-empty
                     } catch (error) {
@@ -139,11 +142,14 @@ export class RedisCache implements ICache {
     public async waitFor(key: string, cacheType: string): Promise<any> {
         let cachedObject: any;
         let retryCount = 0;
+        // SUSPECTED BUG: busy-poll
         while (!cachedObject && retryCount < 30) {
             retryCount++;
             const promise = new Promise<boolean>((resolve, reject) => {
+                // SUSPECTED BUG: initial wait for an cache value
                 setTimeout(async () => {
                     const result = await this.get(cacheType, key);
+                    // SUSPECTED BUG: missing differentiation between unset cache and error
                     resolve(result);
                 }, 50);
             });
@@ -170,6 +176,8 @@ export class RedisCache implements ICache {
         const redis = require('redis');
 
         try {
+            // SUSPECTED BUG: endless constant reconnect attempts of client.
+            //      Better use increasing backoff and max attempts
             this.redisClient = redis.createClient({
                 port, host, retry_strategy: (options) => 2000
             });
@@ -209,6 +217,9 @@ export class RedisCache implements ICache {
         const host = ConfigurationService.getEnvString('REDIS_CACHE_HOST');
 
         const redis = require('redis');
+        // SUSPECTED BUG: created clients by this function never quit or are purged
+        // SUSPECTED BUG: endless constant reconnect attempts of clients.
+        //      Better use increasing backoff and max attempts
         const subscriber = redis.createClient({
             port, host, retry_strategy: (options) => 2000
         });
@@ -217,6 +228,7 @@ export class RedisCache implements ICache {
             if (error) {
                 LoggingService.getInstance().error(error);
             }
+            // SUSPECTED BUG: info "Subscribed" also logged on error
             LoggingService.getInstance().info(`REDIS: Subscribed to channel ${message}`);
         });
 

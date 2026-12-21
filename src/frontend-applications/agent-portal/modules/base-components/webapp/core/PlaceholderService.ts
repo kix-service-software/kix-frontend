@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -11,6 +11,8 @@ import { IPlaceholderHandler } from './IPlaceholderHandler';
 import { KIXObject } from '../../../../model/kix/KIXObject';
 import { SortUtil } from '../../../../model/SortUtil';
 import { KIXObjectType } from '../../../../model/kix/KIXObjectType';
+import { KIXObjectProperty } from '../../../../model/kix/KIXObjectProperty';
+import { DynamicFieldValue } from '../../../dynamic-fields/model/DynamicFieldValue';
 export class PlaceholderService {
 
     private static INSTANCE: PlaceholderService;
@@ -164,5 +166,65 @@ export class PlaceholderService {
 
     public isDynamicFieldAttribute(attributeString: string): boolean {
         return attributeString && Boolean(attributeString.match(/^DynamicField$/));
+    }
+
+    public async replaceObjectValues(targetObject: KIXObject, sourceObject: KIXObject): Promise<void> {
+        if (!targetObject || !sourceObject) {
+            return;
+        }
+
+        for (const key in targetObject) {
+            if (targetObject[key]) {
+                if (key === KIXObjectProperty.DYNAMIC_FIELDS && Array.isArray(targetObject[key])) {
+                    await this.replaceDFObjectValues(targetObject[key], sourceObject);
+                }
+
+                const placeholders = PlaceholderService.getInstance().extractPlaceholders(targetObject[key]);
+                if (placeholders?.length) {
+                    targetObject[key] = await PlaceholderService.getInstance().replacePlaceholders(
+                        targetObject[key], sourceObject
+                    );
+                }
+            }
+        }
+    }
+
+    // eslint-disable-next-line max-lines-per-function
+    public async replaceDFObjectValues(
+        dynamicFieldValues: DynamicFieldValue[], sourceObject: KIXObject
+    ): Promise<void> {
+        if (!dynamicFieldValues?.length || !sourceObject) {
+            return;
+        }
+
+        for (const dfValue of dynamicFieldValues) {
+            if (typeof dfValue.Value === 'string') {
+                const placeholders = PlaceholderService.getInstance().extractPlaceholders(dfValue.Value);
+                if (placeholders?.length) {
+                    (dfValue.Value as any) = await PlaceholderService.getInstance().replacePlaceholders(
+                        dfValue.Value, sourceObject
+                    );
+                }
+            } else if (Array.isArray(dfValue.Value)) {
+                const promises = dfValue.Value.map((dfv) => {
+                    const placeholders = PlaceholderService.getInstance().extractPlaceholders(dfv);
+                    if (placeholders?.length) {
+                        return PlaceholderService.getInstance().replacePlaceholders(dfv, sourceObject);
+                    } else {
+                        return dfv;
+                    }
+                });
+
+                const result = await Promise.allSettled(promises);
+                dfValue.Value = result.map((v, i) => {
+                    if (v.status === 'rejected') {
+                        console.error('[PlaceholderService] Failed to replace placeholder in DF value:', v.reason);
+                        return undefined;
+                    }
+                    return v.value;
+                }).filter((v) => v !== undefined).flat();
+
+            }
+        }
     }
 }

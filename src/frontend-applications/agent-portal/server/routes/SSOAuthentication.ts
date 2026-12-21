@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -12,6 +12,7 @@ import { AuthenticationService } from '../../../../server/services/Authenticatio
 import { LoggingService } from '../../../../server/services/LoggingService';
 import { UserType } from '../../modules/user/model/UserType';
 import { APIUtil } from '../api/APIUtil';
+import { RedirectUtil } from '../api/RedirectUtil';
 
 // eslint-disable-next-line max-lines-per-function
 export async function doSSOLogin(
@@ -69,9 +70,10 @@ export async function doSSOLogin(
         });
         if (token) {
             AuthenticationService.setSessionCookie(req, application, token);
+            // CWE-601 (KIX-17681): Fastify already decoded the query value once, so it is
+            // validated as-is. An untrusted value falls back to the portal root.
             const url = APIUtil.getQueryValue(req, 'redirectUrl');
-            const redirectUrl = url ? decodeURIComponent(url) : '/';
-            reply.redirect(`${baseRoute}${redirectUrl}`);
+            reply.redirect(RedirectUtil.sanitize(url, baseRoute));
             return true;
         }
     }

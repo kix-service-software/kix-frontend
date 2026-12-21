@@ -1,5 +1,5 @@
 <!--
-Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
 --
 This software comes with ABSOLUTELY NO WARRANTY. For details, see
 the enclosed file LICENSE for license information (GPL3). If you
@@ -9,18 +9,18 @@ did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
 
 <if(state.matchManager)>
     <div.mail-filter-match-form-container>
-        <span title=state.translations.get("HeaderTitle")>
-            <span>${state.translations.get("HeaderTitle")}:</span>
-            <overlay-icon isHint=true content=state.translations.get("HeaderHint") title=state.translations.get("HeaderTitle")/>
+        <span>
+            <span>${state.translations["Translatable#Email Header"]}:</span>
+            <overlay-icon isHint=true content=state.translations["Translatable#Helptext_Admin_MailFilter_FilterConditions_EmailHeader"] title=state.translations["Translatable#Email Header"]/>
         </span>
         <div.mail-filter-match-value-container>
-            <span title=state.translations.get("NegateTitle")>
-                <span>${state.translations.get("NegateTitle")}:</span>
-                <overlay-icon isHint=true content=state.translations.get("NegateHint") title=state.translations.get("NegateTitle")/>
+            <span>
+                <span>${state.translations["Translatable#Negate"]}:</span>
+                <overlay-icon isHint=true content=state.translations["Translatable#Helptext_Admin_MailFilter_FilterConditions_Negate"] title=state.translations["Translatable#Negate"]/>
             </span>
-            <span title=state.translations.get("PatternTitle")>
-                <span>${state.translations.get("PatternTitle")}:</span>
-                <overlay-icon isHint=true content=state.translations.get("PatternHint") title=state.translations.get("PatternTitle")/>
+            <span>
+                <span>${state.translations["Translatable#Pattern"]}:</span>
+                <overlay-icon isHint=true content=state.translations["Translatable#Helptext_Admin_MailFilter_FilterConditions_Pattern"] title=state.translations["Translatable#Pattern"]/>
             </span>
         </div>
     </div>

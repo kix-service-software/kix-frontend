@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -25,7 +25,13 @@ export class TicketListContext extends Context {
     public getIcon(): string | ObjectIcon {
         return this.icon || 'kix-icon-ticket';
     }
-
+    // SUSPECTED BUG: loadTickets() swallows every loadObjects rejection via
+    // .catch(() => []) with no log and no user feedback, so a failed load
+    // is indistinguishable from "no tickets".
+    // SUSPECTED BUG: when TicketStatsProperty is not set, query is still set
+    // to [['Counter', undefined]] — the undefined component may be
+    // serialized by the API layer (e.g. "Counter=") instead of leaving the
+    // filter unset.
     public async loadTickets(limit?: number): Promise<void> {
         const ticketStatsProperty = this.getAdditionalInformation('TicketStatsProperty');
 
@@ -47,6 +53,10 @@ export class TicketListContext extends Context {
         this.setObjectList(KIXObjectType.TICKET, tickets);
     }
 
+    // SUSPECTED BUG: reloadObjectList() discards the silent flag in the
+    // TICKET branch (loadTickets has no silent parameter), so the TICKET
+    // path may behave inconsistently with the super path regarding
+    // UI feedback (spinner/toast).
     public async reloadObjectList(
         objectType: KIXObjectType | string, silent: boolean = false, limit?: number
     ): Promise<void> {
@@ -61,6 +71,10 @@ export class TicketListContext extends Context {
         await this.handleURLParams(urlParams);
     }
 
+    // SUSPECTED BUG: handleURLParams() stores urlParams.has('list') (boolean
+    // presence) instead of urlParams.get('list') (the value), so e.g.
+    // ?list=closed degrades to a boolean flag and loadTickets() builds
+    // query = [['Counter', true]] instead of the actual filter value.
     private async handleURLParams(urlParams: URLSearchParams): Promise<void> {
         if (urlParams) {
             this.setAdditionalInformation('TicketStatsProperty', urlParams.has('list'));

@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -20,6 +20,7 @@ import { RequestMethod } from '../../../../server/model/rest/RequestMethod';
 import { WindowListener } from '../../modules/base-components/webapp/core/WindowListener';
 import { ClientStorageService } from '../../modules/base-components/webapp/core/ClientStorageService';
 import { PasswordResetRequest } from '../../modules/user/model/PasswordResetRequest';
+import { RedirectUtil } from '../../server/api/RedirectUtil';
 
 export class SessionAPIClient extends APIClient {
 
@@ -43,13 +44,39 @@ export class SessionAPIClient extends APIClient {
             const result = await response.json();
             loginResult = new LoginResult(true);
             if (!fakeLogin) {
-                window.location.href = result?.redirectUrl || '/';
+                window.location.href = SessionAPIClient.sanitizeRedirectTarget(result?.redirectUrl);
             }
         } else {
             loginResult = new LoginResult(false, false);
         }
 
         return loginResult;
+    }
+
+    /**
+     * CWE-601 (KIX-17681): defense in depth at the navigation sink. The server side
+     * already validates the target, but this is the line that actually performs the
+     * navigation, so it applies the very same rule via RedirectUtil.sanitize instead
+     * of a weaker local copy that could drift apart.
+     *
+     * The configured base route is included so a rejected value on a sub path
+     * deployment falls back to `${BASE_ROUTE}/` rather than to '/', matching the
+     * server side fallback. RedirectUtil is pure string/URL logic without any Fastify
+     * dependency, so it is safe to bundle for the browser.
+     *
+     * NOTE: deliberately scoped to the login flow. Other flows such as the imposter
+     * login navigate to trusted, configuration derived absolute URLs and must not be
+     * routed through this guard.
+     */
+    private static sanitizeRedirectTarget(target: unknown): string {
+        let baseRoute = '';
+        try {
+            baseRoute = ClientStorageService.getBaseRoute() || '';
+        } catch {
+            // localStorage is unavailable in some privacy modes and throws. The plain
+            // portal root is still a safe same-origin fallback in that case.
+        }
+        return RedirectUtil.sanitize(target, baseRoute);
     }
 
     public static async logout(): Promise<void> {

@@ -144,6 +144,34 @@
             "cwd": "${workspaceFolder}",
             "protocol": "inspector",
             "console": "integratedTerminal"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "KIX Plugin Tests (Debug)",
+            "program": "${workspaceFolder}/node_modules/mocha/bin/mocha.js",
+            "args": [
+                "--no-timeouts",
+                "--reporter",
+                "spec",
+                "--require",
+                "source-map-support/register",
+                "--full-trace",
+                "--no-experimental-strip-types",
+                "--exit",
+                "src/plugins/KIXPro/object-action/tests/ContextFormValueHandler.test.ts"
+            ],
+            "env": {
+                "NODE_ENV": "test",
+                "NODE_OPTIONS": "--preserve-symlinks",
+                "http_proxy": "",
+                "https_proxy": ""
+            },
+            "sourceMaps": true,
+            "stopOnEntry": false,
+            "cwd": "${workspaceFolder}",
+            "protocol": "inspector",
+            "console": "integratedTerminal"
         }
     ]
 }

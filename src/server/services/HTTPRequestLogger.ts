@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -51,6 +51,7 @@ export class HTTPRequestLogger {
             const end = Date.now();
             const duration = end - entry.startTime;
 
+            // SUSPECTED BUG: TypeError when response is undefined
             if (response.isAxiosError) {
                 response = response.response;
             }
@@ -152,9 +153,11 @@ class RequestEntry {
         public parameter: string,
         public clientId: string
     ) {
+        // SUSPECTED BUG: possible id collision overrides metric entires
         this.id = `${Date.now()} - ${method} - ${resource}`;
         this.parameter = this.parameter.replace(/"((?:\\"|[^"]){100})(?:\\"|[^"])*?"/sg, '"$1..."');
 
+        // SUSPECTED BUG: insufficient clearing of Secrets/PII
         if (resource === 'clientregistrations' && method === 'POST') {
             this.parameter = '';
         }

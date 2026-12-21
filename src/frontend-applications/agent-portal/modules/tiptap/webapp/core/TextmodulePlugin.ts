@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -46,7 +46,7 @@ function ensureHtml(text: string): string {
 }
 
 const defaultFontFamily = 'Arial';
-const defaultFontSize = '14px';
+const defaultFontSize = '12px';
 
 function extractCss(style: string, prop: string): string | null {
     const m = (style || '').match(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`, 'i'));

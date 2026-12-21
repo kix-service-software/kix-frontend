@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -341,8 +341,7 @@ export class Extension extends KIXExtension implements IConfigurationExtension {
                         new DefaultColumnConfiguration(
                             null, null, null, '', false, false, false, false, 30,
                             false, false, false, null, false, 'add-to-affected-assets-cell',
-                            'Translatable#Contained in Affected Assets',
-                            undefined, undefined, undefined, undefined, undefined, true
+                            'Translatable#Contained in Affected Assets'
                         ),
                         new DefaultColumnConfiguration(
                             null, null, null, ConfigItemProperty.NUMBER, true, false, true, false, 120, true, true),

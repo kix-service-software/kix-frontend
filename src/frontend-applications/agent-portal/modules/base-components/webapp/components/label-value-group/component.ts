@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -7,6 +7,8 @@
  * --
  */
 
+import { IdService } from '../../../../../model/IdService';
+import { LabelValueGroup } from '../../../../../model/LabelValueGroup';
 import { TranslationService } from '../../../../translation/webapp/core/TranslationService';
 import { AbstractMarkoComponent } from '../../core/AbstractMarkoComponent';
 import { Label } from '../../core/Label';
@@ -14,6 +16,7 @@ import { ComponentState } from './ComponentState';
 
 export class Component extends AbstractMarkoComponent<ComponentState> {
     private minimizedGroups: number[] = [];
+    private labelIds: Array<[string, string]> = [];
 
     public onCreate(input: any): void {
         super.onCreate(input);
@@ -83,6 +86,24 @@ export class Component extends AbstractMarkoComponent<ComponentState> {
 
     public labelClicked(label: Label): void {
         (this as any).emit('labelClicked', label);
+    }
+
+    public getLabelId(group: LabelValueGroup): string {
+        let labelId: string = null;
+        if (group?.label) {
+            labelId = this.labelIds?.find((l) => l[0] === group.label)?.[1] ?? null;
+            if (!labelId) {
+                labelId = IdService.generateDateBasedId('label-');
+                if (Array.isArray(this.labelIds) && this.labelIds?.length) {
+                    this.labelIds.push([group.label, labelId]);
+                }
+                else {
+                    this.labelIds = [[group.label, labelId]];
+                }
+            }
+        }
+
+        return labelId;
     }
 
 }

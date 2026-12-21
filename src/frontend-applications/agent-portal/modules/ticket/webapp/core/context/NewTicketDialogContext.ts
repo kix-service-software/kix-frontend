@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -89,10 +89,11 @@ export class NewTicketDialogContext extends Context {
             const organisations = await KIXObjectService.loadObjects(
                 KIXObjectType.ORGANISATION, [organisationId],
                 undefined, undefined, true
-            );
-            if (organisations && organisations.length) {
-                this.organisation = organisations[0];
-            }
+            ).catch((error) => {
+                console.error(`Failed to load organisation ${organisationId}`, error);
+                return [];
+            });
+            this.organisation = organisations && organisations.length ? organisations[0] : null;
         } else {
             this.organisation = null;
         }
@@ -107,10 +108,11 @@ export class NewTicketDialogContext extends Context {
             const contacts = await KIXObjectService.loadObjects(
                 KIXObjectType.CONTACT, [contactId],
                 undefined, undefined, true
-            );
-            if (contacts && contacts.length) {
-                this.contact = contacts[0];
-            }
+            ).catch((error) => {
+                console.error(`Failed to load contact ${contactId}`, error);
+                return [];
+            });
+            this.contact = contacts && contacts.length ? contacts[0] : null;
         }
         else {
             this.contact = null;
@@ -126,8 +128,14 @@ export class NewTicketDialogContext extends Context {
         const kixPro = releaseInfo?.plugins?.some((p) => p.product === 'KIXPro');
 
         if (!kixPro) {
-            const formId = await FormService.getInstance().getFormIdByContext(FormContext.NEW, KIXObjectType.TICKET);
-            this.getFormManager().setFormId(formId, null, true, false);
+            try {
+                const formId = await FormService.getInstance().getFormIdByContext(
+                    FormContext.NEW, KIXObjectType.TICKET
+                );
+                this.getFormManager().setFormId(formId, null, true, false);
+            } catch (error) {
+                console.error('Failed to resolve form ID for new ticket dialog', error);
+            }
         }
         await super.postInit();
     }

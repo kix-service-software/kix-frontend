@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -23,5 +23,31 @@
             min-width: 100%;
             max-width: 100%;
         }
+    }
+}
+
+.search-template-icon-setting {
+    .search-template-icon-actions {
+        display: flex;
+        align-items: center;
+        gap: @margin-small;
+    }
+
+    .search-template-icon-preview {
+        min-width: 2.5rem;
+        min-height: 2.5rem;
+        display: grid;
+        place-items: center;
+        border: 1px solid @secondary-3;
+        border-radius: @border-radius;
+    }
+
+    .search-template-icon-chooser {
+        margin-top: @margin-small;
+        padding: @margin-small;
+        max-height: 20rem;
+        overflow: auto;
+        border: 1px solid @secondary-3;
+        border-radius: @border-radius;
     }
 }

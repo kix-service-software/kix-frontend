@@ -1,5 +1,5 @@
 {
     "taglibImports": [
-        "../../../../frontend-applications/agent-portal/modules/base-components/marko.json"
+        "../../base-components/marko.json"
     ]
 }

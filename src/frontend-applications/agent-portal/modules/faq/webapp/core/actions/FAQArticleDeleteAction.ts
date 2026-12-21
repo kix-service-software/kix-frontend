@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2006-2024 KIX Service Software GmbH, https://www.kixdesk.com
+ * Copyright (C) 2006-2026 KIX Service Software GmbH, https://www.kixdesk.com
  * --
  * This software comes with ABSOLUTELY NO WARRANTY. For details, see
  * the enclosed file LICENSE for license information (GPL3). If you
@@ -10,14 +10,13 @@
 import { KIXObjectType } from '../../../../../model/kix/KIXObjectType';
 import { AbstractAction } from '../../../../../modules/base-components/webapp/core/AbstractAction';
 import { ApplicationEvent } from '../../../../base-components/webapp/core/ApplicationEvent';
+import { BrowserUtil } from '../../../../base-components/webapp/core/BrowserUtil';
 import { ComponentContent } from '../../../../base-components/webapp/core/ComponentContent';
 import { ConfirmOverlayContent } from '../../../../base-components/webapp/core/ConfirmOverlayContent';
-import { ContextService } from '../../../../base-components/webapp/core/ContextService';
 import { EventService } from '../../../../base-components/webapp/core/EventService';
 import { KIXObjectService } from '../../../../base-components/webapp/core/KIXObjectService';
 import { OverlayService } from '../../../../base-components/webapp/core/OverlayService';
 import { OverlayType } from '../../../../base-components/webapp/core/OverlayType';
-import { ToastContent } from '../../../../base-components/webapp/core/ToastContent';
 import { Table } from '../../../../table/model/Table';
 import { TranslationService } from '../../../../translation/webapp/core/TranslationService';
 
@@ -75,13 +74,12 @@ export class FAQArticleDeleteAction extends AbstractAction<Table> {
             await this.context?.reloadObjectList(KIXObjectType.FAQ_ARTICLE);
 
             if (!failIds || failIds.length === 0) {
-                const content = new ComponentContent(
-                    'toast',
-                    new ToastContent('kix-icon-check', 'Translatable#FAQ Articles successfully removed.')
-                );
-                OverlayService.getInstance().openOverlay(OverlayType.SUCCESS_TOAST, null, content, '');
+                setTimeout(() => {
+                    BrowserUtil.openSuccessOverlay('Translatable#FAQ Articles successfully removed.');
+                }, 1000);
             }
 
+            // SUSPECTED BUG: UI blocked when code above throws an error
             EventService.getInstance().publish(ApplicationEvent.APP_LOADING, { loading: false });
         }
     }
