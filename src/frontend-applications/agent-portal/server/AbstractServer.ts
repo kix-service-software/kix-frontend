@@ -39,7 +39,9 @@ export abstract class AbstractServer implements IServer {
 
         await this.initPluginExtensions();
 
-        this.fastify.listen({ port: this.getPort(), host: '0.0.0.0' }, (err, address) => {
+        const host = ConfigurationService.getEnvString('HTTP_HOST', '0.0.0.0');
+
+        this.fastify.listen({ port: this.getPort(), host }, (err, address) => {
             if (err) {
                 this.fastify.log.error(err);
                 process.exit(1);

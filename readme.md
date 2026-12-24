@@ -32,6 +32,7 @@
 * each value can be overwritten by your environment
 ```json
 {
+    "HTTP_HOST": "0.0.0.0",
     "HTTP_PORT": 3000,
     "HTTPS_PORT": 3001,
     "USE_SSL": true,
